@@ -14,8 +14,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 |------:|------|--------|
 | 0 | Product Foundation | **Complete** |
 | 1 | Design System | **Complete** |
-| 2 | High-Fidelity Citizen Prototype | Next (awaiting approval) |
-| 3 | UX Review & Polish | Pending |
+| 2 | High-Fidelity Citizen Prototype | **Complete** |
+| 3 | UX Review & Polish | Next (awaiting approval) |
 | 4 | Backend Foundation | Pending |
 | 5 | Authentication | Pending |
 | 6 | User Profile Foundation | Pending |

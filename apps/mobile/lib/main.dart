@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'features/design_gallery/design_gallery_screen.dart';
+import 'package:citygen_mobile/app/app.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const DesignGalleryApp());
+  runApp(const ProviderScope(child: CityGenApp()));
 }

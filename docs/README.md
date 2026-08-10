@@ -6,7 +6,8 @@ Greenfield product and technical foundations.
 
 **Phase 0 — Product Foundation:** complete  
 **Phase 1 — Design System:** complete  
-**Phase 2 — High-Fidelity Citizen Prototype:** awaiting approval
+**Phase 2 — High-Fidelity Citizen Prototype:** complete  
+**Phase 3 — UX Review & Polish:** awaiting approval
 
 ## Index
 
@@ -50,4 +51,5 @@ Greenfield product and technical foundations.
 ### Phase docs
 - [Phase 0 Foundation](phase-0-foundation.md)
 - [Phase 1 Design System](phase-1-design-system.md)
+- [Phase 2 Citizen Prototype](phase-2-citizen-prototype.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

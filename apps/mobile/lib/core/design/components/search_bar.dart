@@ -22,6 +22,29 @@ class CgSearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.cgColors;
+    final field = TextField(
+      controller: controller,
+      onTap: onTap,
+      onChanged: onChanged,
+      readOnly: readOnly,
+      enableInteractiveSelection: !readOnly,
+      style: Theme.of(context).textTheme.bodyLarge,
+      decoration: InputDecoration(
+        hintText: hintText,
+        prefixIcon: Icon(
+          Icons.search,
+          color: colors.textSecondary,
+          semanticLabel: 'Search',
+        ),
+        border: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        filled: true,
+        fillColor: colors.surfaceElevated,
+        contentPadding: const EdgeInsets.symmetric(vertical: CgSpacing.sm),
+      ),
+    );
+
     return Material(
       elevation: 3,
       shadowColor: colors.scrim,
@@ -29,27 +52,14 @@ class CgSearchBar extends StatelessWidget {
       color: colors.surfaceElevated,
       child: SizedBox(
         height: CgSizing.searchBarHeight,
-        child: TextField(
-          controller: controller,
-          onTap: onTap,
-          onChanged: onChanged,
-          readOnly: readOnly,
-          style: Theme.of(context).textTheme.bodyLarge,
-          decoration: InputDecoration(
-            hintText: hintText,
-            prefixIcon: Icon(
-              Icons.search,
-              color: colors.textSecondary,
-              semanticLabel: 'Search',
-            ),
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            filled: true,
-            fillColor: colors.surfaceElevated,
-            contentPadding: const EdgeInsets.symmetric(vertical: CgSpacing.sm),
-          ),
-        ),
+        child: readOnly && onTap != null
+            ? InkWell(
+                key: const Key('destination-search'),
+                borderRadius: BorderRadius.circular(CgRadius.lg),
+                onTap: onTap,
+                child: IgnorePointer(child: field),
+              )
+            : field,
       ),
     );
   }

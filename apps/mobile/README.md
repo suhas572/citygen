@@ -4,8 +4,9 @@ Flutter citizen application (Android + iOS).
 
 ## Phase status
 
-- **Phase 1:** Design system theme, tokens, components, marker visuals, gallery
-- **Phase 2 (next):** High-fidelity SEE / REPORT / GO SAFER prototype with mocks
+- Phase 1: Design system
+- **Phase 2: Citizen prototype (mock data)** — default `flutter run` experience
+- Phase 3+: UX polish, then backend
 
 ## Run
 
@@ -14,12 +15,7 @@ flutter pub get
 flutter run
 ```
 
-Opens the Phase 1 design gallery (not the final map home).
-
-## Design system
-
-Source: `lib/core/design/`  
-Tokens mirror: `../../design/tokens/tokens.json` and `assets/design/tokens.json`
+Primary nav: **Map · Activity · Profile** + **Report**.
 
 ## Test
 
