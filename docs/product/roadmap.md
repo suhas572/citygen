@@ -31,8 +31,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 16 | Hazard Aging + Expiry | **Complete** |
 | 17 | Confidence Engine | **Complete** |
 | 18 | Duplicate Detection | **Complete** |
-| 19 | Destination Search | Next |
-| 20 | Routing Foundation | Pending |
+| 19 | Destination Search | **Complete** |
+| 20 | Routing Foundation | Next |
 | 21 | Route Hazard Evaluator | Pending |
 | 22 | Alternative Routes + Safer Route Selector | Pending (major) |
 | 23 | Active Navigation | Pending |

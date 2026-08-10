@@ -67,4 +67,9 @@ return [
         'lookback_hours' => (int) env('CITYGEN_DUPLICATE_LOOKBACK_HOURS', 48),
     ],
 
+    'navigation' => [
+        'provider' => env('CITYGEN_NAVIGATION_PROVIDER', 'mock'),
+        'places_limit' => (int) env('CITYGEN_NAVIGATION_PLACES_LIMIT', 10),
+    ],
+
 ];

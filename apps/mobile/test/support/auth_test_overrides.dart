@@ -9,6 +9,8 @@ import 'package:citygen_mobile/features/auth/data/auth_repository.dart';
 import 'package:citygen_mobile/features/auth/domain/auth_user.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/map/application/map_reports_controller.dart';
+import 'package:citygen_mobile/features/navigation/application/destination_search_controller.dart';
+import 'package:citygen_mobile/features/navigation/application/recent_destinations_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/profile/domain/citizen_profile.dart';
 import 'package:citygen_mobile/features/report/application/categories_controller.dart';
@@ -167,6 +169,43 @@ class TestLocationController extends LocationController {
   Future<void> refresh({LocationAccessState? access}) async {}
 }
 
+class TestDestinationSearchController extends DestinationSearchController {
+  @override
+  DestinationSearchState build() {
+    return DestinationSearchState(
+      suggested: List.unmodifiable(MockCity.places),
+    );
+  }
+
+  @override
+  Future<void> updateQuery(String query) async {
+    final results = query.isEmpty
+        ? <PlaceSuggestion>[]
+        : MockCity.places
+              .where(
+                (place) =>
+                    place.name.toLowerCase().contains(query.toLowerCase()),
+              )
+              .toList(growable: false);
+
+    state = state.copyWith(
+      query: query,
+      results: results,
+      isSearching: false,
+    );
+  }
+}
+
+class TestRecentDestinationsController extends RecentDestinationsController {
+  @override
+  Future<List<PlaceSuggestion>> build() async {
+    return List.unmodifiable(MockCity.recentDestinations);
+  }
+
+  @override
+  Future<void> remember(PlaceSuggestion place) async {}
+}
+
 List<Override> authenticatedAppOverrides() {
   return [
     authBootstrapProvider.overrideWith((ref) async {}),
@@ -176,6 +215,12 @@ List<Override> authenticatedAppOverrides() {
     mapReportsControllerProvider.overrideWith(TestMapReportsController.new),
     reportDetailControllerProvider.overrideWith(TestReportDetailController.new),
     locationControllerProvider.overrideWith((ref) => TestLocationController()),
+    destinationSearchControllerProvider.overrideWith(
+      TestDestinationSearchController.new,
+    ),
+    recentDestinationsControllerProvider.overrideWith(
+      TestRecentDestinationsController.new,
+    ),
     locationPrimerSeenProvider.overrideWith((ref) => true),
   ];
 }

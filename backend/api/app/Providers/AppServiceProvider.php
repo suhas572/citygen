@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Contracts\Auth\OtpSender;
-use App\Contracts\Auth\SocialIdentityVerifier;
+use App\Contracts\Navigation\PlaceSearchProvider;
 use App\Contracts\Storage\ObjectStorageGateway;
 use App\Models\User;
 use App\Services\Admin\AuditLogService;
@@ -12,6 +12,8 @@ use App\Services\Auth\LogOtpSender;
 use App\Services\Auth\SocialIdentityVerifierService;
 use App\Services\Categories\CategoryService;
 use App\Services\Media\ReportMediaService;
+use App\Services\Navigation\MockPlaceSearchProvider;
+use App\Services\Navigation\NavigationPlaceService;
 use App\Services\Reports\DuplicateReportDetector;
 use App\Services\Reports\ReportAgingService;
 use App\Services\Reports\ReportConfidenceService;
@@ -42,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(ReportService::class);
         $this->app->singleton(ReportAgingService::class);
         $this->app->singleton(ReportConfidenceService::class);
+        $this->app->singleton(PlaceSearchProvider::class, MockPlaceSearchProvider::class);
+        $this->app->singleton(NavigationPlaceService::class);
         $this->app->singleton(DuplicateReportDetector::class);
         $this->app->singleton(ReportMediaService::class);
     }

@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 18 — Duplicate Detection (complete).
+**Current phase:** Phase 19 — Destination Search (complete).
 
-**Next:** Phase 19 — Destination Search.
+**Next:** Phase 20 — Routing Foundation.
 
 ---
 

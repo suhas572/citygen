@@ -171,6 +171,24 @@ class PlaceSuggestion {
   final String subtitle;
   final double lat;
   final double lng;
+
+  factory PlaceSuggestion.fromJson(Map<String, dynamic> json) {
+    return PlaceSuggestion(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      subtitle: json['subtitle'] as String? ?? '',
+      lat: (json['latitude'] as num).toDouble(),
+      lng: (json['longitude'] as num).toDouble(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'subtitle': subtitle,
+    'latitude': lat,
+    'longitude': lng,
+  };
 }
 
 class RouteCandidate {

@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\NavigationPlaceController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
 use App\Http\Controllers\Api\V1\ReportCommentController;
@@ -53,6 +54,13 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.reports.verifications.store');
         Route::post('/reports/{report}/duplicate-link', [ReportDuplicateController::class, 'store'])
             ->name('api.v1.reports.duplicate-link');
+
+        Route::post('/navigation/places/search', [NavigationPlaceController::class, 'search'])
+            ->name('api.v1.navigation.places.search');
+        Route::get('/navigation/places/suggested', [NavigationPlaceController::class, 'suggested'])
+            ->name('api.v1.navigation.places.suggested');
+        Route::post('/navigation/geocode', [NavigationPlaceController::class, 'geocode'])
+            ->name('api.v1.navigation.geocode');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])
