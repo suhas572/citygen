@@ -106,8 +106,8 @@ it('includes evaluated hazard counts when calculating routes', function () {
         'reporter_id' => $user->id,
         'report_category_id' => $category->id,
         'severity' => 'high',
-        'latitude' => (12.9716 + 12.9750) / 2,
-        'longitude' => (77.5946 + 77.6063) / 2,
+        'latitude' => 12.9716,
+        'longitude' => 77.5946,
         'status' => ReportStatus::CommunityVerified,
         'confidence' => 50,
     ]);
