@@ -5,11 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:citygen_mobile/app/app.dart';
 import 'package:citygen_mobile/core/design/design.dart';
-import 'package:citygen_mobile/shared/mock/mock_city.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import 'package:citygen_mobile/core/design/theme/cg_theme.dart';
 import 'package:citygen_mobile/features/onboarding/welcome_sheet.dart';
+import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import '../support/auth_test_overrides.dart';
 
 Future<void> pumpCitizenApp(WidgetTester tester) async {

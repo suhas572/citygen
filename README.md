@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 5 — Authentication (complete).
+**Current phase:** Phase 6 — User Profile Foundation (complete).
 
-**Next:** Phase 6 — User Profile Foundation (requires approval).
+**Next:** Phase 7 — Map + Location Foundation (requires approval).
 
 ---
 

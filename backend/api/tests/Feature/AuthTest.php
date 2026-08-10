@@ -18,7 +18,13 @@ it('registers a user with email and returns a sanctum token', function () {
     $response
         ->assertCreated()
         ->assertJsonPath('data.user.email', 'asha@example.com')
-        ->assertJsonStructure(['data' => ['token', 'token_type', 'user' => ['uuid']]]);
+        ->assertJsonStructure([
+            'data' => [
+                'token',
+                'token_type',
+                'user' => ['uuid', 'profile' => ['display_name']],
+            ],
+        ]);
 
     $this->assertDatabaseHas('users', ['email' => 'asha@example.com']);
     $this->assertDatabaseHas('auth_providers', [
@@ -89,7 +95,8 @@ it('returns current user from me endpoint', function () {
         ->getJson('/api/v1/me')
         ->assertOk()
         ->assertJsonPath('data.uuid', $user->uuid)
-        ->assertJsonPath('data.name', $user->name);
+        ->assertJsonPath('data.name', $user->name)
+        ->assertJsonStructure(['data' => ['profile' => ['display_name', 'bio', 'home_city']]]);
 });
 
 it('logs out and invalidates the current token', function () {

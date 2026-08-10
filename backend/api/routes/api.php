@@ -2,11 +2,12 @@
 
 use App\Http\Controllers\Api\V1\Auth\LoginController;
 use App\Http\Controllers\Api\V1\Auth\LogoutController;
-use App\Http\Controllers\Api\V1\Auth\MeController;
 use App\Http\Controllers\Api\V1\Auth\OtpController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Profile\ImpactController;
+use App\Http\Controllers\Api\V1\Profile\MeController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -26,7 +27,9 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.auth.logout');
     });
 
-    Route::get('/me', MeController::class)
-        ->middleware('auth:sanctum')
-        ->name('api.v1.me');
+    Route::middleware('auth:sanctum')->group(function (): void {
+        Route::get('/me', [MeController::class, 'show'])->name('api.v1.me');
+        Route::patch('/me', [MeController::class, 'update'])->name('api.v1.me.update');
+        Route::get('/me/impact', ImpactController::class)->name('api.v1.me.impact');
+    });
 });

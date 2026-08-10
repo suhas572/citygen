@@ -10,7 +10,8 @@ Greenfield product and technical foundations.
 **Phase 3 — UX Review & Polish:** complete  
 **Phase 4 — Backend Foundation:** complete  
 **Phase 5 — Authentication:** complete  
-**Phase 6 — User Profile Foundation:** awaiting approval
+**Phase 6 — User Profile Foundation:** complete  
+**Phase 7 — Map + Location Foundation:** awaiting approval
 
 ## Index
 

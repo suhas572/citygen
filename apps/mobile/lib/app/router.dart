@@ -15,6 +15,7 @@ import 'package:citygen_mobile/features/map/presentation/map_home_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/active_navigation_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/destination_search_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/route_preview_screen.dart';
+import 'package:citygen_mobile/features/profile/presentation/edit_profile_screen.dart';
 import 'package:citygen_mobile/features/profile/presentation/profile_screen.dart';
 import 'package:citygen_mobile/features/report/presentation/report_detail_screen.dart';
 import 'package:citygen_mobile/features/report/presentation/report_flow_screen.dart';
@@ -111,6 +112,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/profile/edit',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => const EditProfileScreen(),
       ),
       GoRoute(
         path: '/report',
