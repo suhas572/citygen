@@ -1,4 +1,6 @@
 import 'package:citygen_mobile/core/design/tokens/cg_enums.dart';
+import 'package:citygen_mobile/core/location/user_position.dart';
+import 'package:citygen_mobile/features/map/domain/map_coordinate_mapper.dart';
 
 /// Backend-shaped category — Flutter must not hardcode the catalog.
 class ReportCategory {
@@ -200,6 +202,7 @@ class RouteCandidate {
     required this.hazardCount,
     required this.isSafer,
     required this.polyline,
+    this.geoPolyline = const [],
   });
 
   final String id;
@@ -209,6 +212,50 @@ class RouteCandidate {
   final int hazardCount;
   final bool isSafer;
   final List<OffsetPoint> polyline;
+  final List<GeoPoint> geoPolyline;
+
+  factory RouteCandidate.fromJson(Map<String, dynamic> json) {
+    final polyline = (json['polyline'] as List<dynamic>? ?? [])
+        .cast<Map<String, dynamic>>();
+
+    return RouteCandidate(
+      id: json['id'] as String,
+      label: json['label'] as String,
+      durationMinutes: json['duration_minutes'] as int,
+      distanceKm: (json['distance_km'] as num).toDouble(),
+      hazardCount: json['hazard_count'] as int? ?? 0,
+      isSafer: json['is_safer'] as bool? ?? false,
+      polyline: const [],
+      geoPolyline: polyline
+          .map(
+            (point) => GeoPoint(
+              latitude: (point['latitude'] as num).toDouble(),
+              longitude: (point['longitude'] as num).toDouble(),
+            ),
+          )
+          .toList(growable: false),
+    );
+  }
+
+  List<OffsetPoint> displayPolyline(UserPosition center) {
+    if (geoPolyline.isNotEmpty) {
+      final mapper = MapCoordinateMapper(center: center);
+      return geoPolyline
+          .map(
+            (point) => mapper.toNormalized(point.latitude, point.longitude),
+          )
+          .toList(growable: false);
+    }
+
+    return polyline;
+  }
+}
+
+class GeoPoint {
+  const GeoPoint({required this.latitude, required this.longitude});
+
+  final double latitude;
+  final double longitude;
 }
 
 class OffsetPoint {

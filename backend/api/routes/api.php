@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\NavigationPlaceController;
+use App\Http\Controllers\Api\V1\NavigationRouteController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
 use App\Http\Controllers\Api\V1\ReportCommentController;
@@ -61,6 +62,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.navigation.places.suggested');
         Route::post('/navigation/geocode', [NavigationPlaceController::class, 'geocode'])
             ->name('api.v1.navigation.geocode');
+        Route::post('/navigation/routes', [NavigationRouteController::class, 'store'])
+            ->name('api.v1.navigation.routes.store');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])

@@ -10,6 +10,7 @@ import 'package:citygen_mobile/features/auth/domain/auth_user.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/map/application/map_reports_controller.dart';
 import 'package:citygen_mobile/features/navigation/application/destination_search_controller.dart';
+import 'package:citygen_mobile/features/navigation/application/navigation_repository_provider.dart';
 import 'package:citygen_mobile/features/navigation/application/recent_destinations_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/profile/domain/citizen_profile.dart';
@@ -21,6 +22,7 @@ import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
 
 import 'fake_location_service.dart';
+import 'test_navigation_repository.dart';
 
 class InMemorySecureTokenStorage extends SecureTokenStorage {
   InMemorySecureTokenStorage() : super(storage: const FlutterSecureStorage());
@@ -220,6 +222,9 @@ List<Override> authenticatedAppOverrides() {
     ),
     recentDestinationsControllerProvider.overrideWith(
       TestRecentDestinationsController.new,
+    ),
+    navigationRepositoryProvider.overrideWith(
+      (ref) => TestNavigationRepository(),
     ),
     locationPrimerSeenProvider.overrideWith((ref) => true),
   ];

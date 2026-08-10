@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/design/design.dart';
+import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/map/presentation/mock_map_canvas.dart';
-import 'package:citygen_mobile/shared/mock/mock_city.dart';
+import 'package:citygen_mobile/features/navigation/application/route_preview_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
 
@@ -18,112 +19,133 @@ class RoutePreviewScreen extends ConsumerStatefulWidget {
 }
 
 class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
-  late List<RouteCandidate> _routes;
-  late RouteCandidate _selected;
+  RouteCandidate? _selected;
   bool _offerSafer = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _routes = MockCity.routesTo(widget.destination);
-    _selected = _routes.firstWhere(
-      (r) => !r.isSafer,
-      orElse: () => _routes.first,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.cgColors;
-    final safer = _routes.where((r) => r.isSafer).firstOrNull;
-    final meaningfulSafer =
-        safer != null &&
-        safer.hazardCount < _selected.hazardCount &&
-        (safer.durationMinutes - _selected.durationMinutes) <= 10;
+    final routesAsync = ref.watch(routePreviewProvider(widget.destination));
+    final center = ref.watch(locationControllerProvider).position;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.destination.name)),
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: MockMapCanvas(
-              child: CustomPaint(
-                painter: _RoutePainter(
-                  polyline: _selected.polyline,
-                  color: _selected.isSafer
-                      ? colors.saferRoute
-                      : colors.navigationRoute,
-                ),
-                child: const SizedBox.expand(),
-              ),
-            ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(CgSpacing.md),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (_offerSafer && meaningfulSafer && !_selected.isSafer)
-                      SaferRouteCard(
-                        hazardsAvoided:
-                            _selected.hazardCount - safer.hazardCount,
-                        extraMinutes:
-                            safer.durationMinutes - _selected.durationMinutes,
-                        onUseSafer: () => setState(() {
-                          _selected = safer;
-                          _offerSafer = false;
-                        }),
-                        onKeepFastest: () =>
-                            setState(() => _offerSafer = false),
-                      )
-                    else
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(CgSpacing.md),
-                        decoration: BoxDecoration(
-                          color: colors.surfaceElevated,
-                          borderRadius: BorderRadius.circular(CgRadius.lg),
-                          border: Border.all(color: colors.borderSubtle),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${_selected.durationMinutes} min · ${_selected.distanceKm.toStringAsFixed(1)} km',
-                              style: Theme.of(context).textTheme.headlineMedium,
-                            ),
-                            Text(
-                              _selected.hazardCount == 0
-                                  ? 'No serious hazards on this route'
-                                  : '${_selected.hazardCount} hazards on route',
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(color: colors.textSecondary),
-                            ),
-                            const SizedBox(height: CgSpacing.md),
-                            PrimaryButton(
-                              label: 'Start',
-                              onPressed: () {
-                                ref
-                                    .read(navigationSessionProvider.notifier)
-                                    .state = NavigationSession(
-                                  destination: widget.destination,
-                                  route: _selected,
-                                );
-                                context.push('/navigation');
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
+      body: routesAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => EmptyState(
+          title: 'Could not load routes',
+          message: 'Check your connection and try again.',
+          icon: Icons.route_outlined,
+          actionLabel: 'Back',
+          onAction: () => context.pop(),
+        ),
+        data: (routes) {
+          if (routes.isEmpty) {
+            return const EmptyState(
+              title: 'No routes found',
+              message: 'Try another destination.',
+              icon: Icons.route_outlined,
+            );
+          }
+
+          _selected ??= routes.firstWhere(
+            (route) => !route.isSafer,
+            orElse: () => routes.first,
+          );
+
+          final selected = _selected!;
+          final safer = routes.where((route) => route.isSafer).firstOrNull;
+          final meaningfulSafer = safer != null &&
+              safer.hazardCount < selected.hazardCount &&
+              (safer.durationMinutes - selected.durationMinutes) <= 10;
+          final polyline = selected.displayPolyline(center);
+
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: MockMapCanvas(
+                  child: CustomPaint(
+                    painter: _RoutePainter(
+                      polyline: polyline,
+                      color: selected.isSafer
+                          ? colors.saferRoute
+                          : colors.navigationRoute,
+                    ),
+                    child: const SizedBox.expand(),
+                  ),
                 ),
               ),
-            ),
-          ),
-        ],
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.all(CgSpacing.md),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (_offerSafer && meaningfulSafer && !selected.isSafer)
+                          SaferRouteCard(
+                            hazardsAvoided:
+                                selected.hazardCount - safer.hazardCount,
+                            extraMinutes:
+                                safer.durationMinutes - selected.durationMinutes,
+                            onUseSafer: () => setState(() {
+                              _selected = safer;
+                              _offerSafer = false;
+                            }),
+                            onKeepFastest: () =>
+                                setState(() => _offerSafer = false),
+                          )
+                        else
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(CgSpacing.md),
+                            decoration: BoxDecoration(
+                              color: colors.surfaceElevated,
+                              borderRadius: BorderRadius.circular(CgRadius.lg),
+                              border: Border.all(color: colors.borderSubtle),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${selected.durationMinutes} min · ${selected.distanceKm.toStringAsFixed(1)} km',
+                                  style:
+                                      Theme.of(context).textTheme.headlineMedium,
+                                ),
+                                Text(
+                                  selected.hazardCount == 0
+                                      ? 'No serious hazards on this route'
+                                      : '${selected.hazardCount} hazards on route',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(color: colors.textSecondary),
+                                ),
+                                const SizedBox(height: CgSpacing.md),
+                                PrimaryButton(
+                                  label: 'Start',
+                                  onPressed: () {
+                                    ref
+                                        .read(navigationSessionProvider.notifier)
+                                        .state = NavigationSession(
+                                      destination: widget.destination,
+                                      route: selected,
+                                    );
+                                    context.push('/navigation');
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

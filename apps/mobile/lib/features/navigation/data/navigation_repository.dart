@@ -59,4 +59,32 @@ class NavigationRepository {
         .where((place) => place.name.toLowerCase().contains(needle))
         .toList(growable: false);
   }
+
+  Future<List<RouteCandidate>> calculateRoutes({
+    required double originLatitude,
+    required double originLongitude,
+    required PlaceSuggestion destination,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/navigation/routes',
+        data: {
+          'origin_latitude': originLatitude,
+          'origin_longitude': originLongitude,
+          'destination_latitude': destination.lat,
+          'destination_longitude': destination.lng,
+          'destination_id': destination.id,
+          'destination_name': destination.name,
+        },
+      );
+
+      final data = response.data?['data'] as Map<String, dynamic>? ?? {};
+      final routes = (data['routes'] as List<dynamic>? ?? [])
+          .cast<Map<String, dynamic>>();
+
+      return routes.map(RouteCandidate.fromJson).toList(growable: false);
+    } catch (_) {
+      return MockCity.routesTo(destination);
+    }
+  }
 }

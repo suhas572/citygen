@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 19 — Destination Search (complete).
+**Current phase:** Phase 20 — Routing Foundation (complete).
 
-**Next:** Phase 20 — Routing Foundation.
+**Next:** Phase 21 — Route Hazard Evaluator.
 
 ---
 
