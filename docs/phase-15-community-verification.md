@@ -43,10 +43,10 @@ CITYGEN_VERIFICATION_COMMUNITY_THRESHOLD=3
 
 ## Explicitly not in Phase 15
 
-- Scheduled revalidation / expiry (Phase 16)
+- Scheduled revalidation / expiry (delivered in Phase 16)
 - Confidence score changes from verification (Phase 17)
 - XP or reputation rewards for verifying (Phase 26–27)
 
 ## Next
 
-**PHASE 16 — HAZARD AGING + EXPIRY**
+**PHASE 17 — CONFIDENCE ENGINE**

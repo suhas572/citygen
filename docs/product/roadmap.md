@@ -28,8 +28,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 13 | Report Details | **Complete** |
 | 14 | Comments | **Complete** |
 | 15 | Community Verification | **Complete** |
-| 16 | Hazard Aging + Expiry | Next |
-| 17 | Confidence Engine | Pending |
+| 16 | Hazard Aging + Expiry | **Complete** |
+| 17 | Confidence Engine | Next |
 | 18 | Duplicate Detection | Pending |
 | 19 | Destination Search | Pending |
 | 20 | Routing Foundation | Pending |

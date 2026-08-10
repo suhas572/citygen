@@ -70,7 +70,12 @@ final class ReportVerificationService
             );
         });
 
-        $this->recalculateReportStatus($report->fresh(), $verifier);
+        $report = $report->fresh(['category']);
+        $this->recalculateReportStatus($report, $verifier);
+
+        if ($response === VerificationResponse::StillThere) {
+            $this->extendVerificationDueAt($report);
+        }
 
         return $verification;
     }
@@ -116,6 +121,19 @@ final class ReportVerificationService
             'to_status' => $nextStatus,
             'actor_id' => $actor->id,
             'note' => 'Status updated from community verification.',
+        ]);
+    }
+
+    private function extendVerificationDueAt(Report $report): void
+    {
+        $interval = $report->category?->verification_interval_hours;
+
+        if (! $interval) {
+            return;
+        }
+
+        $report->update([
+            'verification_due_at' => now()->addHours($interval),
         ]);
     }
 

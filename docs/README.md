@@ -20,7 +20,8 @@ Greenfield product and technical foundations.
 **Phase 13 — Report Details:** complete  
 **Phase 14 — Comments:** complete  
 **Phase 15 — Community Verification:** complete  
-**Phase 16 — Hazard Aging + Expiry:** in progress
+**Phase 16 — Hazard Aging + Expiry:** complete  
+**Phase 17 — Confidence Engine:** in progress
 
 ## Index
 
@@ -75,4 +76,5 @@ Greenfield product and technical foundations.
 - [Phase 13 Report Details](phase-13-report-details.md)
 - [Phase 14 Comments](phase-14-comments.md)
 - [Phase 15 Community Verification](phase-15-community-verification.md)
+- [Phase 16 Hazard Aging + Expiry](phase-16-hazard-aging-expiry.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

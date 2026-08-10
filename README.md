@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 15 — Community Verification (complete).
+**Current phase:** Phase 16 — Hazard Aging + Expiry (complete).
 
-**Next:** Phase 16 — Hazard Aging + Expiry.
+**Next:** Phase 17 — Confidence Engine.
 
 ---
 
