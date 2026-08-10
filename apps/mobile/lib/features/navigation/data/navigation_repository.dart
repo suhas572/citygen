@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import 'package:citygen_mobile/features/navigation/domain/route_calculation_result.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
@@ -60,7 +61,7 @@ class NavigationRepository {
         .toList(growable: false);
   }
 
-  Future<List<RouteCandidate>> calculateRoutes({
+  Future<RouteCalculationResult> calculateRoutes({
     required double originLatitude,
     required double originLongitude,
     required PlaceSuggestion destination,
@@ -82,9 +83,25 @@ class NavigationRepository {
       final routes = (data['routes'] as List<dynamic>? ?? [])
           .cast<Map<String, dynamic>>();
 
-      return routes.map(RouteCandidate.fromJson).toList(growable: false);
+      return RouteCalculationResult(
+        routes: routes.map(RouteCandidate.fromJson).toList(growable: false),
+        recommendedRouteId: data['recommended_route_id'] as String?,
+      );
     } catch (_) {
-      return MockCity.routesTo(destination);
+      final routes = MockCity.routesTo(destination);
+      String? recommendedRouteId;
+
+      for (final route in routes) {
+        if (route.isSafer) {
+          recommendedRouteId = route.id;
+          break;
+        }
+      }
+
+      return RouteCalculationResult(
+        routes: routes,
+        recommendedRouteId: recommendedRouteId,
+      );
     }
   }
 }

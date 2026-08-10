@@ -10,6 +10,7 @@ final class NavigationRouteService
     public function __construct(
         private readonly RouteProvider $provider,
         private readonly RouteHazardEvaluator $evaluator,
+        private readonly SaferRouteSelector $selector,
     ) {}
 
     /**
@@ -21,25 +22,22 @@ final class NavigationRouteService
      *     destination_id?: string|null,
      *     destination_name?: string|null
      * }  $payload
-     * @return Collection<int, array{
-     *     id: string,
-     *     label: string,
-     *     duration_minutes: int,
-     *     distance_km: float,
-     *     hazard_count: int,
-     *     is_safer: bool,
-     *     polyline: list<array{latitude: float, longitude: float}>
-     * }>
+     * @return array{
+     *     routes: Collection<int, array<string, mixed>>,
+     *     recommended_route_id: string|null
+     * }
      */
-    public function calculate(array $payload): Collection
+    public function calculate(array $payload): array
     {
-        return $this->provider->calculateRoutes($payload)
+        $routes = $this->provider->calculateRoutes($payload)
             ->map(function (array $route): array {
                 $evaluation = $this->evaluator->evaluate($route['polyline']);
                 $route['hazard_count'] = $evaluation['hazard_count'];
 
                 return $route;
             });
+
+        return $this->selector->apply($routes);
     }
 
     /**

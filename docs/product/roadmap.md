@@ -33,9 +33,9 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 18 | Duplicate Detection | **Complete** |
 | 19 | Destination Search | **Complete** |
 | 20 | Routing Foundation | **Complete** |
-| 21 | Route Hazard Evaluator | Next |
-| 22 | Alternative Routes + Safer Route Selector | Pending (major) |
-| 23 | Active Navigation | Pending |
+| 21 | Route Hazard Evaluator | **Complete** |
+| 22 | Alternative Routes + Safer Route Selector | **Complete** |
+| 23 | Active Navigation | Next |
 | 24 | Live Hazard Warnings + Rerouting | Pending (major) |
 | 25 | Notifications | Pending |
 | 26 | XP + Levels | Pending |

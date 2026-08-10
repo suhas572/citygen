@@ -49,7 +49,7 @@ final class MockRouteProvider implements RouteProvider
                 'duration_minutes' => $baseDuration + 3,
                 'distance_km' => round($directDistanceKm * 1.08, 1),
                 'hazard_count' => 0,
-                'is_safer' => true,
+                'is_safer' => false,
                 'polyline' => $saferPolyline,
             ],
         ]);

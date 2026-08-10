@@ -39,7 +39,8 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
           actionLabel: 'Back',
           onAction: () => context.pop(),
         ),
-        data: (routes) {
+        data: (result) {
+          final routes = result.routes;
           if (routes.isEmpty) {
             return const EmptyState(
               title: 'No routes found',

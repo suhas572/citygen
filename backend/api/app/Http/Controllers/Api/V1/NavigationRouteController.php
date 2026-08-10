@@ -16,10 +16,11 @@ class NavigationRouteController extends Controller
         CalculateRoutesRequest $request,
         NavigationRouteService $routes,
     ): JsonResponse {
-        $candidates = $routes->calculate($request->validated());
+        $result = $routes->calculate($request->validated());
 
         return ApiResponse::success([
-            'routes' => RouteCandidateResource::collection($candidates),
+            'routes' => RouteCandidateResource::collection($result['routes']),
+            'recommended_route_id' => $result['recommended_route_id'],
         ]);
     }
 

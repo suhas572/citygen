@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import 'package:citygen_mobile/features/navigation/data/navigation_repository.dart';
+import 'package:citygen_mobile/features/navigation/domain/route_calculation_result.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
@@ -29,11 +30,24 @@ class TestNavigationRepository extends NavigationRepository {
   }
 
   @override
-  Future<List<RouteCandidate>> calculateRoutes({
+  Future<RouteCalculationResult> calculateRoutes({
     required double originLatitude,
     required double originLongitude,
     required PlaceSuggestion destination,
   }) async {
-    return MockCity.routesTo(destination);
+    final routes = MockCity.routesTo(destination);
+    String? recommendedRouteId;
+
+    for (final route in routes) {
+      if (route.isSafer) {
+        recommendedRouteId = route.id;
+        break;
+      }
+    }
+
+    return RouteCalculationResult(
+      routes: routes,
+      recommendedRouteId: recommendedRouteId,
+    );
   }
 }

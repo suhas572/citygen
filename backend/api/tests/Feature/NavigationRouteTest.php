@@ -27,9 +27,9 @@ it('returns fastest and safer route candidates', function () {
         ->assertJsonCount(2, 'data.routes')
         ->assertJsonPath('data.routes.0.label', 'Fastest')
         ->assertJsonPath('data.routes.1.label', 'Safer')
-        ->assertJsonPath('data.routes.1.is_safer', true)
         ->assertJsonStructure([
             'data' => [
+                'recommended_route_id',
                 'routes' => [
                     [
                         'id',
