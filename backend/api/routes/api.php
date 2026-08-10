@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\Auth\LogoutController;
 use App\Http\Controllers\Api\V1\Auth\OtpController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
+use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', [HealthController::class, 'show'])->name('api.v1.health');
+    Route::get('/categories', [CategoryController::class, 'index'])->name('api.v1.categories.index');
 
     Route::prefix('auth')->group(function (): void {
         Route::middleware('throttle:auth')->group(function (): void {

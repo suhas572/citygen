@@ -17,6 +17,26 @@ class ReportCategory {
   final int sortOrder;
   final bool requiresMedia;
   final CgSeverity defaultSeverity;
+
+  factory ReportCategory.fromJson(Map<String, dynamic> json) {
+    return ReportCategory(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      iconKey: json['icon_key'] as String,
+      sortOrder: json['sort_order'] as int,
+      requiresMedia: json['requires_media'] as bool? ?? false,
+      defaultSeverity: _severityFromApi(json['default_severity'] as String?),
+    );
+  }
+
+  static CgSeverity _severityFromApi(String? value) {
+    return switch (value) {
+      'low' => CgSeverity.low,
+      'high' => CgSeverity.high,
+      'critical' => CgSeverity.critical,
+      _ => CgSeverity.medium,
+    };
+  }
 }
 
 class CivicReport {

@@ -10,6 +10,9 @@ import 'package:citygen_mobile/features/auth/domain/auth_user.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/profile/domain/citizen_profile.dart';
+import 'package:citygen_mobile/features/report/application/categories_controller.dart';
+import 'package:citygen_mobile/shared/mock/mock_city.dart';
+import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
 
 import 'fake_location_service.dart';
@@ -109,6 +112,16 @@ class TestProfileController extends ProfileController {
   }
 }
 
+class TestCategoriesController extends CategoriesController {
+  @override
+  Future<List<ReportCategory>> build() async {
+    return List.unmodifiable(MockCity.categories);
+  }
+
+  @override
+  Future<void> refresh() async {}
+}
+
 class TestLocationController extends LocationController {
   TestLocationController() : super(FakeLocationService()) {
     state = const LocationSnapshot(
@@ -132,6 +145,7 @@ List<Override> authenticatedAppOverrides() {
     authBootstrapProvider.overrideWith((ref) async {}),
     authControllerProvider.overrideWith((ref) => TestAuthController()),
     profileControllerProvider.overrideWith(TestProfileController.new),
+    categoriesControllerProvider.overrideWith(TestCategoriesController.new),
     locationControllerProvider.overrideWith((ref) => TestLocationController()),
     locationPrimerSeenProvider.overrideWith((ref) => true),
   ];

@@ -1,11 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:citygen_mobile/core/design/tokens/cg_enums.dart';
+import 'package:citygen_mobile/features/report/application/categories_controller.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
 final categoriesProvider = Provider<List<ReportCategory>>(
-  (ref) => List.unmodifiable(MockCity.categories),
+  (ref) => ref.watch(categoriesControllerProvider).maybeWhen(
+    data: (categories) => categories,
+    orElse: () => List.unmodifiable(MockCity.categories),
+  ),
 );
 
 final reportsProvider =

@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 8 — Admin Foundation + RBAC (complete).
+**Current phase:** Phase 9 — Backend-Configurable Report Categories (complete).
 
-**Next:** Phase 9 — Backend-Configurable Report Categories (requires approval).
+**Next:** Phase 10 — Report Creation (requires approval).
 
 ---
 
