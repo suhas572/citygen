@@ -22,8 +22,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 7 | Map + Location Foundation | **Complete** |
 | 8 | Admin Foundation + RBAC | **Complete** |
 | 9 | Backend-Configurable Report Categories | **Complete** |
-| 10 | Report Creation | Next (awaiting approval) |
-| 11 | Media Pipeline | Pending |
+| 10 | Report Creation | **Complete** |
+| 11 | Media Pipeline | Next (awaiting approval) |
 | 12 | Map Report Discovery | Pending |
 | 13 | Report Details | Pending |
 | 14 | Comments | Pending |

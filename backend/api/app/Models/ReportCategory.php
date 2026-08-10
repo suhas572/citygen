@@ -6,6 +6,7 @@ use App\Enums\NavigationImpact;
 use App\Enums\ReportSeverity;
 use App\Models\Concerns\HasPublicUuid;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ReportCategory extends BaseModel
 {
@@ -39,5 +40,10 @@ class ReportCategory extends BaseModel
     public function isArchived(): bool
     {
         return $this->archived_at !== null;
+    }
+
+    public function reports(): HasMany
+    {
+        return $this->hasMany(Report::class);
     }
 }

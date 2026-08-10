@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\NavigationImpact;
+use App\Enums\ReportSeverity;
+use App\Enums\ReportSource;
+use App\Enums\ReportStatus;
+use App\Enums\ReportVisibility;
+use App\Models\Concerns\HasPublicUuid;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Report extends BaseModel
+{
+    use HasPublicUuid;
+
+    protected $casts = [
+        'source' => ReportSource::class,
+        'status' => ReportStatus::class,
+        'visibility' => ReportVisibility::class,
+        'severity' => ReportSeverity::class,
+        'navigation_impact' => NavigationImpact::class,
+        'latitude' => 'float',
+        'longitude' => 'float',
+        'location_accuracy' => 'float',
+        'confidence' => 'integer',
+        'verification_due_at' => 'datetime',
+        'expires_at' => 'datetime',
+        'resolved_at' => 'datetime',
+    ];
+
+    public function reporter(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reporter_id');
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(ReportCategory::class, 'report_category_id');
+    }
+
+    public function statusHistories(): HasMany
+    {
+        return $this->hasMany(ReportStatusHistory::class);
+    }
+}

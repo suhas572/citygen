@@ -1,0 +1,160 @@
+<?php
+
+namespace App\Services\Reports;
+
+use App\Enums\ReportSource;
+use App\Enums\ReportStatus;
+use App\Enums\ReportVisibility;
+use App\Models\Report;
+use App\Models\ReportCategory;
+use App\Models\ReportStatusHistory;
+use App\Models\User;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+final class ReportService
+{
+    private const DUPLICATE_RADIUS_METERS = 100;
+
+    private const DUPLICATE_LOOKBACK_HOURS = 48;
+
+    /**
+     * @param  array{
+     *     category_slug: string,
+     *     severity: string,
+     *     latitude: float,
+     *     longitude: float,
+     *     location_accuracy?: float|null,
+     *     description?: string|null,
+     *     media_attached?: bool
+     * }  $payload
+     */
+    public function create(User $reporter, array $payload): Report
+    {
+        $category = $this->resolveCategory($payload['category_slug']);
+        $this->validateSeverity($category, $payload['severity']);
+        $this->validateMediaRequirement($category, (bool) ($payload['media_attached'] ?? false));
+
+        return DB::transaction(function () use ($reporter, $payload, $category): Report {
+            $now = now();
+
+            $report = Report::query()->create([
+                'reporter_id' => $reporter->id,
+                'report_category_id' => $category->id,
+                'source' => ReportSource::CitizenApp,
+                'status' => ReportStatus::Reported,
+                'visibility' => ReportVisibility::Public,
+                'severity' => $payload['severity'],
+                'description' => $payload['description'] ?? null,
+                'latitude' => $payload['latitude'],
+                'longitude' => $payload['longitude'],
+                'location_accuracy' => $payload['location_accuracy'] ?? null,
+                'navigation_impact' => $category->navigation_impact,
+                'verification_due_at' => $category->verification_interval_hours
+                    ? $now->copy()->addHours($category->verification_interval_hours)
+                    : null,
+                'expires_at' => $category->lifetime_hours
+                    ? $now->copy()->addHours($category->lifetime_hours)
+                    : null,
+            ]);
+
+            ReportStatusHistory::query()->create([
+                'report_id' => $report->id,
+                'from_status' => null,
+                'to_status' => ReportStatus::Reported,
+                'actor_id' => $reporter->id,
+                'note' => 'Report submitted by citizen.',
+            ]);
+
+            return $report->fresh(['category', 'reporter']);
+        });
+    }
+
+    /**
+     * @return Collection<int, Report>
+     */
+    public function findDuplicateCandidates(
+        string $categorySlug,
+        float $latitude,
+        float $longitude,
+    ): Collection {
+        $category = $this->resolveCategory($categorySlug);
+        $since = now()->subHours(self::DUPLICATE_LOOKBACK_HOURS);
+
+        return Report::query()
+            ->with('category')
+            ->where('report_category_id', $category->id)
+            ->where('created_at', '>=', $since)
+            ->whereIn('status', [
+                ReportStatus::Reported,
+                ReportStatus::NeedsVerification,
+                ReportStatus::CommunityVerified,
+            ])
+            ->get()
+            ->filter(function (Report $report) use ($latitude, $longitude): bool {
+                return $this->distanceMeters(
+                    $latitude,
+                    $longitude,
+                    $report->latitude,
+                    $report->longitude,
+                ) <= self::DUPLICATE_RADIUS_METERS;
+            })
+            ->values();
+    }
+
+    private function resolveCategory(string $slug): ReportCategory
+    {
+        $category = ReportCategory::query()
+            ->availableForClient()
+            ->where('slug', $slug)
+            ->first();
+
+        if ($category === null) {
+            throw ValidationException::withMessages([
+                'category_slug' => ['The selected category is not available.'],
+            ]);
+        }
+
+        return $category;
+    }
+
+    private function validateSeverity(ReportCategory $category, string $severity): void
+    {
+        $allowed = $category->allowed_severities ?? [];
+
+        if (! in_array($severity, $allowed, true)) {
+            throw ValidationException::withMessages([
+                'severity' => ['The selected severity is not allowed for this category.'],
+            ]);
+        }
+    }
+
+    private function validateMediaRequirement(ReportCategory $category, bool $mediaAttached): void
+    {
+        if ($category->requires_media && ! $mediaAttached) {
+            throw ValidationException::withMessages([
+                'media_attached' => ['A photo is required for this category.'],
+            ]);
+        }
+    }
+
+    private function distanceMeters(
+        float $lat1,
+        float $lng1,
+        float $lat2,
+        float $lng2,
+    ): float {
+        $earthRadius = 6371000;
+        $latFrom = deg2rad($lat1);
+        $latTo = deg2rad($lat2);
+        $latDelta = deg2rad($lat2 - $lat1);
+        $lngDelta = deg2rad($lng2 - $lng1);
+
+        $a = sin($latDelta / 2) ** 2
+            + cos($latFrom) * cos($latTo) * sin($lngDelta / 2) ** 2;
+        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+
+        return $earthRadius * $c;
+    }
+}

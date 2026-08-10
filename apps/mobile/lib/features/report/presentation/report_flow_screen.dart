@@ -4,6 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/accessibility/motion.dart';
 import 'package:citygen_mobile/core/design/design.dart';
+import 'package:citygen_mobile/core/location/user_position.dart';
+import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
+import 'package:citygen_mobile/features/map/application/location_controller.dart';
+import 'package:citygen_mobile/features/report/application/report_repository_provider.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
 
@@ -23,6 +27,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
   final _description = TextEditingController();
   bool _submitting = false;
   bool _showDuplicate = false;
+  String? _duplicateReportId;
 
   @override
   void dispose() {
@@ -164,14 +169,20 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
               _DuplicatePanel(
                 categoryName: _category!.name,
                 onView: () {
-                  final existing = ref.read(reportsProvider).first;
-                  context.push('/reports/${existing.id}');
+                  final reportId = _duplicateReportId ??
+                      ref.read(reportsProvider).firstOrNull?.id;
+                  if (reportId != null) {
+                    context.push('/reports/$reportId');
+                  }
                 },
                 onConfirm: () {
-                  final existing = ref.read(reportsProvider).first;
-                  ref
-                      .read(reportsProvider.notifier)
-                      .verify(existing.id, stillThere: true);
+                  final reportId = _duplicateReportId ??
+                      ref.read(reportsProvider).firstOrNull?.id;
+                  if (reportId != null) {
+                    ref
+                        .read(reportsProvider.notifier)
+                        .verify(reportId, stillThere: true);
+                  }
                   ref.read(lastXpToastProvider.notifier).state = 5;
                   context.go('/');
                 },
@@ -230,7 +241,11 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
     return _category?.name ?? 'Report';
   }
 
-  void _onSubmitTap() {
+  UserPosition _reportPosition() {
+    return ref.read(locationControllerProvider).position;
+  }
+
+  Future<void> _onSubmitTap() async {
     if (_category == null) return;
     if (_category!.requiresMedia && !_hasPhoto) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -238,24 +253,82 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
       );
       return;
     }
-    setState(() => _showDuplicate = true);
+
+    setState(() => _submitting = true);
+
+    final position = _reportPosition();
+    final repository = ref.read(reportRepositoryProvider);
+
+    try {
+      final duplicates = await repository.checkDuplicates(
+        categorySlug: _category!.id,
+        latitude: position.latitude,
+        longitude: position.longitude,
+      );
+
+      if (!mounted) return;
+
+      if (duplicates.hasDuplicates) {
+        setState(() {
+          _submitting = false;
+          _showDuplicate = true;
+          _duplicateReportId = duplicates.candidates.firstOrNull?.uuid;
+        });
+        return;
+      }
+    } catch (_) {
+      final existing = ref.read(reportsProvider);
+      if (existing.isNotEmpty) {
+        setState(() {
+          _submitting = false;
+          _showDuplicate = true;
+          _duplicateReportId = existing.first.id;
+        });
+        return;
+      }
+    }
+
+    await _submit();
   }
 
   Future<void> _submit() async {
     if (_category == null || _severity == null) return;
     setState(() => _submitting = true);
-    await Future<void>.delayed(
-      cgDuration(context, const Duration(milliseconds: 400)),
-    );
-    ref
-        .read(reportsProvider.notifier)
-        .addReport(
-          category: _category!,
-          severity: _severity!,
-          description: _description.text.trim().isEmpty
-              ? null
-              : _description.text.trim(),
-        );
+
+    final position = _reportPosition();
+    final repository = ref.read(reportRepositoryProvider);
+    final reporterName = ref.read(authControllerProvider).user?.name ?? 'You';
+
+    try {
+      final submitted = await repository.createReport(
+        categorySlug: _category!.id,
+        severity: _severity!,
+        latitude: position.latitude,
+        longitude: position.longitude,
+        locationAccuracy: position.accuracyMeters,
+        description: _description.text.trim().isEmpty
+            ? null
+            : _description.text.trim(),
+        mediaAttached: _hasPhoto,
+      );
+
+      final mapReport = repository.toMapReport(
+        report: submitted,
+        center: position,
+        reporterName: reporterName,
+      );
+
+      ref.read(reportsProvider.notifier).addCreatedReport(mapReport);
+    } catch (_) {
+      ref.read(reportsProvider.notifier).addReport(
+            category: _category!,
+            severity: _severity!,
+            description: _description.text.trim().isEmpty
+                ? null
+                : _description.text.trim(),
+          );
+    }
+
     if (!mounted) return;
     setState(() {
       _submitting = false;

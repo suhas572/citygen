@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
+use App\Http\Controllers\Api\V1\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -33,5 +34,10 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/me', [MeController::class, 'show'])->name('api.v1.me');
         Route::patch('/me', [MeController::class, 'update'])->name('api.v1.me.update');
         Route::get('/me/impact', ImpactController::class)->name('api.v1.me.impact');
+
+        Route::post('/reports', [ReportController::class, 'store'])->name('api.v1.reports.store');
+        Route::post('/reports/duplicate-check', [ReportController::class, 'checkDuplicates'])
+            ->name('api.v1.reports.duplicate-check');
+        Route::get('/reports/mine', [ReportController::class, 'mine'])->name('api.v1.reports.mine');
     });
 });

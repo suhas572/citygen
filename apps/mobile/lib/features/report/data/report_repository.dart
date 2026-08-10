@@ -1,0 +1,104 @@
+import 'package:dio/dio.dart';
+
+import 'package:citygen_mobile/core/design/tokens/cg_enums.dart';
+import 'package:citygen_mobile/core/location/user_position.dart';
+import 'package:citygen_mobile/features/map/domain/map_coordinate_mapper.dart';
+import 'package:citygen_mobile/features/report/domain/duplicate_check_result.dart';
+import 'package:citygen_mobile/features/report/domain/report_submission.dart';
+import 'package:citygen_mobile/shared/mock/models.dart';
+
+class ReportRepository {
+  ReportRepository(this._dio);
+
+  final Dio _dio;
+
+  Future<DuplicateCheckResult> checkDuplicates({
+    required String categorySlug,
+    required double latitude,
+    required double longitude,
+  }) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/reports/duplicate-check',
+      data: {
+        'category_slug': categorySlug,
+        'latitude': latitude,
+        'longitude': longitude,
+      },
+    );
+
+    final data = response.data?['data'] as Map<String, dynamic>? ?? {};
+    final candidates = (data['candidates'] as List<dynamic>? ?? [])
+        .cast<Map<String, dynamic>>();
+
+    return DuplicateCheckResult(
+      hasDuplicates: data['has_duplicates'] as bool? ?? false,
+      candidates: candidates.map(SubmittedReport.fromJson).toList(),
+    );
+  }
+
+  Future<SubmittedReport> createReport({
+    required String categorySlug,
+    required CgSeverity severity,
+    required double latitude,
+    required double longitude,
+    double? locationAccuracy,
+    String? description,
+    required bool mediaAttached,
+  }) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/reports',
+      data: {
+        'category_slug': categorySlug,
+        'severity': severity.name,
+        'latitude': latitude,
+        'longitude': longitude,
+        ...? (locationAccuracy != null
+            ? {'location_accuracy': locationAccuracy}
+            : null),
+        ...? (description?.isNotEmpty ?? false
+            ? {'description': description}
+            : null),
+        'media_attached': mediaAttached,
+      },
+    );
+
+    return SubmittedReport.fromJson(
+      response.data?['data'] as Map<String, dynamic>,
+    );
+  }
+
+  CivicReport toMapReport({
+    required SubmittedReport report,
+    required UserPosition center,
+    String reporterName = 'You',
+  }) {
+    final normalizedLat = 0.5 +
+        ((report.latitude - center.latitude) / MapCoordinateMapper.spanDegrees);
+    final normalizedLng = 0.5 +
+        ((report.longitude - center.longitude) / MapCoordinateMapper.spanDegrees);
+
+    return CivicReport(
+      id: report.uuid,
+      categoryId: report.categorySlug,
+      categoryName: report.categoryName,
+      iconKey: report.iconKey,
+      severity: _severityFromApi(report.severity),
+      lat: normalizedLat.clamp(0.0, 1.0),
+      lng: normalizedLng.clamp(0.0, 1.0),
+      reportedAt: report.createdAt ?? DateTime.now(),
+      confirmations: 0,
+      distanceMeters: 0,
+      description: report.description,
+      reporterName: reporterName,
+    );
+  }
+
+  CgSeverity _severityFromApi(String value) {
+    return switch (value) {
+      'low' => CgSeverity.low,
+      'high' => CgSeverity.high,
+      'critical' => CgSeverity.critical,
+      _ => CgSeverity.medium,
+    };
+  }
+}

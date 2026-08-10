@@ -70,6 +70,10 @@ class ReportsNotifier extends StateNotifier<List<CivicReport>> {
     state = [report, ...state];
     return report;
   }
+
+  void addCreatedReport(CivicReport report) {
+    state = [report, ...state];
+  }
 }
 
 final selectedReportIdProvider = StateProvider<String?>((ref) => null);
