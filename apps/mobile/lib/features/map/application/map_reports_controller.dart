@@ -47,6 +47,14 @@ class MapReportsController extends AsyncNotifier<List<CivicReport>> {
   }
 
   void verify(String id, {required bool stillThere}) {
+    applyVerification(id, stillThere: stillThere);
+  }
+
+  void applyVerification(
+    String id, {
+    required bool stillThere,
+    int? confirmations,
+  }) {
     final reports = state.valueOrNull;
     if (reports == null) return;
 
@@ -54,9 +62,8 @@ class MapReportsController extends AsyncNotifier<List<CivicReport>> {
       for (final report in reports)
         if (report.id == id)
           report.copyWith(
-            confirmations: stillThere
-                ? report.confirmations + 1
-                : report.confirmations,
+            confirmations: confirmations ??
+                (stillThere ? report.confirmations + 1 : report.confirmations),
             verification: stillThere
                 ? CgVerificationState.recentlyConfirmed
                 : CgVerificationState.unverified,

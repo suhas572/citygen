@@ -5,6 +5,7 @@ namespace App\Services\Reports;
 use App\Enums\ReportSource;
 use App\Enums\ReportStatus;
 use App\Enums\ReportVisibility;
+use App\Enums\VerificationResponse;
 use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\ReportStatusHistory;
@@ -86,6 +87,10 @@ final class ReportService
 
         $builder = Report::query()
             ->with('category')
+            ->withCount([
+                'verifications as confirmations_count' => fn ($query) => $query
+                    ->where('response', VerificationResponse::StillThere->value),
+            ])
             ->where('visibility', ReportVisibility::Public)
             ->whereIn('status', [
                 ReportStatus::Reported,

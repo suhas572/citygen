@@ -67,8 +67,8 @@ abstract final class MapReportMapper {
       longitude: longitude,
       reportedAt: DateTime.tryParse(json['created_at'] as String? ?? '') ??
           DateTime.now(),
-      confirmations: 0,
       distanceMeters: json['distance_meters'] as int? ?? 0,
+      confirmations: json['confirmations'] as int? ?? 0,
       description: json['description'] as String?,
       status: _statusFromApi(json['status'] as String?),
     );

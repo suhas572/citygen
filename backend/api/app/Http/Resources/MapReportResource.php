@@ -34,6 +34,10 @@ class MapReportResource extends JsonResource
                 isset($this->distance_meters),
                 (int) round((float) $this->distance_meters),
             ),
+            'confirmations' => $this->when(
+                isset($this->confirmations_count),
+                (int) $this->confirmations_count,
+            ),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

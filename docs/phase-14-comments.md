@@ -42,8 +42,8 @@ CITYGEN_COMMENT_MAX_LENGTH=1000
 - Comment replies/threading UI (schema ready via `parent_id`)
 - Moderation queue for comments (Phase 31)
 - Comment notifications (Phase 25)
-- Server-side community verification (Phase 15)
+- Server-side community verification (delivered in Phase 15)
 
 ## Next
 
-**PHASE 15 — COMMUNITY VERIFICATION**
+**PHASE 16 — HAZARD AGING + EXPIRY**

@@ -19,7 +19,8 @@ Greenfield product and technical foundations.
 **Phase 12 — Map Report Discovery:** complete  
 **Phase 13 — Report Details:** complete  
 **Phase 14 — Comments:** complete  
-**Phase 15 — Community Verification:** awaiting approval
+**Phase 15 — Community Verification:** complete  
+**Phase 16 — Hazard Aging + Expiry:** in progress
 
 ## Index
 
@@ -73,4 +74,5 @@ Greenfield product and technical foundations.
 - [Phase 12 Map Report Discovery](phase-12-map-report-discovery.md)
 - [Phase 13 Report Details](phase-13-report-details.md)
 - [Phase 14 Comments](phase-14-comments.md)
+- [Phase 15 Community Verification](phase-15-community-verification.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

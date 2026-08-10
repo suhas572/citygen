@@ -54,4 +54,9 @@ class Report extends BaseModel
     {
         return $this->hasMany(ReportComment::class);
     }
+
+    public function verifications(): HasMany
+    {
+        return $this->hasMany(ReportVerification::class);
+    }
 }

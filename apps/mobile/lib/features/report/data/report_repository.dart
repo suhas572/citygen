@@ -91,6 +91,25 @@ class ReportRepository {
     await _dio.delete<void>('/comments/$commentUuid');
   }
 
+  Future<int> verifyReport({
+    required String reportUuid,
+    required bool stillThere,
+    double? latitude,
+    double? longitude,
+  }) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/reports/$reportUuid/verifications',
+      data: {
+        'response': stillThere ? 'still_there' : 'not_there',
+        if (latitude != null) 'latitude': latitude,
+        if (longitude != null) 'longitude': longitude,
+      },
+    );
+
+    final data = response.data?['data'] as Map<String, dynamic>? ?? {};
+    return data['confirmations'] as int? ?? 0;
+  }
+
   Future<SubmittedReport> createReport({
     required String categorySlug,
     required CgSeverity severity,

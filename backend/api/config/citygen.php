@@ -47,4 +47,8 @@ return [
         'max_length' => (int) env('CITYGEN_COMMENT_MAX_LENGTH', 1000),
     ],
 
+    'verification' => [
+        'community_threshold' => (int) env('CITYGEN_VERIFICATION_COMMUNITY_THRESHOLD', 3),
+    ],
+
 ];

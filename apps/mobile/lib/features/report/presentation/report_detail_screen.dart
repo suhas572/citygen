@@ -5,6 +5,7 @@ import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/core/network/auth_network_image.dart';
 import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/report/application/report_detail_controller.dart';
+import 'package:citygen_mobile/features/report/application/report_verification_controller.dart';
 import 'package:citygen_mobile/features/report/domain/report_detail.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
@@ -78,6 +79,35 @@ class _ReportDetailBodyState extends ConsumerState<_ReportDetailBody> {
       }
     } finally {
       if (mounted) setState(() => _submittingComment = false);
+    }
+  }
+
+  Future<void> _verify({required bool stillThere}) async {
+    try {
+      final confirmations = await ref
+          .read(reportVerificationControllerProvider)
+          .verify(reportId: widget.reportId, stillThere: stillThere);
+      if (!mounted) return;
+      if (stillThere) {
+        ref.read(lastXpToastProvider.notifier).state = 5;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Thanks for confirming · +5 XP'
+              '${confirmations > 0 ? ' · $confirmations confirmations' : ''}',
+            ),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Thanks — we’ll update this report')),
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not submit verification')),
+      );
     }
   }
 
@@ -164,33 +194,14 @@ class _ReportDetailBodyState extends ConsumerState<_ReportDetailBody> {
               Expanded(
                 child: PrimaryButton(
                   label: 'Yes',
-                  onPressed: () {
-                    ref
-                        .read(reportsNotifierProvider)
-                        .verify(report.uuid, stillThere: true);
-                    ref.read(lastXpToastProvider.notifier).state = 5;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Thanks for confirming · +5 XP'),
-                      ),
-                    );
-                  },
+                  onPressed: () => _verify(stillThere: true),
                 ),
               ),
               const SizedBox(width: CgSpacing.xs),
               Expanded(
                 child: SecondaryButton(
                   label: 'No',
-                  onPressed: () {
-                    ref
-                        .read(reportsNotifierProvider)
-                        .verify(report.uuid, stillThere: false);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Thanks — we’ll update this report'),
-                      ),
-                    );
-                  },
+                  onPressed: () => _verify(stillThere: false),
                 ),
               ),
             ],

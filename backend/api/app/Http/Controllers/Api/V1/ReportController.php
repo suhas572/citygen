@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Enums\MediaModerationState;
 use App\Enums\MediaProcessingState;
+use App\Enums\VerificationResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Reports\CheckReportDuplicatesRequest;
 use App\Http\Requests\Reports\CreateReportRequest;
@@ -85,6 +86,11 @@ class ReportController extends Controller
                     MediaModerationState::Flagged,
                 ])
                 ->latest(),
+        ]);
+
+        $report->loadCount([
+            'verifications as confirmations_count' => fn ($query) => $query
+                ->where('response', VerificationResponse::StillThere->value),
         ]);
 
         $report->media->each->setRelation('report', $report);

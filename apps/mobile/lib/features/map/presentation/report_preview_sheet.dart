@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/core/network/auth_network_image.dart';
 import 'package:citygen_mobile/features/report/application/report_detail_controller.dart';
+import 'package:citygen_mobile/features/report/application/report_verification_controller.dart';
 import 'package:citygen_mobile/features/report/domain/report_detail.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
@@ -66,20 +67,37 @@ class ReportPreviewSheet extends ConsumerWidget {
             timeAgo: resolved.timeAgoLabel,
             distanceLabel: resolved.distanceLabel,
             confirmations: resolved.confirmations,
-            onYes: () {
-              ref
-                  .read(reportsNotifierProvider)
-                  .verify(resolved.id, stillThere: true);
-              ref.read(lastXpToastProvider.notifier).state = 5;
+            onYes: () async {
+              try {
+                await ref.read(reportVerificationControllerProvider).verify(
+                      reportId: resolved.id,
+                      stillThere: true,
+                    );
+                ref.read(lastXpToastProvider.notifier).state = 5;
+              } catch (_) {
+                ref
+                    .read(reportsNotifierProvider)
+                    .verify(resolved.id, stillThere: true);
+                ref.read(lastXpToastProvider.notifier).state = 5;
+              }
+              if (!context.mounted) return;
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Thanks for confirming · +5 XP')),
               );
             },
-            onNo: () {
-              ref
-                  .read(reportsNotifierProvider)
-                  .verify(resolved.id, stillThere: false);
+            onNo: () async {
+              try {
+                await ref.read(reportVerificationControllerProvider).verify(
+                      reportId: resolved.id,
+                      stillThere: false,
+                    );
+              } catch (_) {
+                ref
+                    .read(reportsNotifierProvider)
+                    .verify(resolved.id, stillThere: false);
+              }
+              if (!context.mounted) return;
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(

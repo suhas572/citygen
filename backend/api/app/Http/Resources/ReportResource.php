@@ -26,6 +26,10 @@ class ReportResource extends JsonResource
             'severity' => $this->severity?->value,
             'status' => $this->status?->value,
             'citizen_status_label' => $this->citizenStatusLabel(),
+            'confirmations' => $this->when(
+                isset($this->confirmations_count),
+                (int) $this->confirmations_count,
+            ),
             'description' => $this->description,
             'location' => [
                 'latitude' => $this->latitude,

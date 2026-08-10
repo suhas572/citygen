@@ -138,6 +138,8 @@ class ReportDetail {
           DateTime.now(),
       reporterDisplayName:
           reporter['display_name'] as String? ?? 'Citizen',
+      distanceMeters: null,
+      confirmations: json['confirmations'] as int? ?? 0,
       media: media.map(ReportMediaDetail.fromJson).toList(growable: false),
       comments: (json['comments'] as List<dynamic>? ?? [])
           .cast<Map<String, dynamic>>()
