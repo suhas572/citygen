@@ -188,7 +188,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
                   ref.read(lastXpToastProvider.notifier).state = 5;
                   context.go('/');
                 },
-                onReportAnyway: _submit,
+                onReportAnyway: () => _submit(linkedPrimaryUuid: _duplicateReportId),
               ),
             ],
             const SizedBox(height: CgSpacing.lg),
@@ -293,7 +293,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
     await _submit();
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit({String? linkedPrimaryUuid}) async {
     if (_category == null || _severity == null) return;
     setState(() => _submitting = true);
 
@@ -312,6 +312,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
             ? null
             : _description.text.trim(),
         mediaAttached: _hasPhoto,
+        linkedPrimaryUuid: linkedPrimaryUuid,
       );
 
       if (_photoFile != null) {

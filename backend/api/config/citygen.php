@@ -62,4 +62,9 @@ return [
         'discovery_min' => (int) env('CITYGEN_CONFIDENCE_DISCOVERY_MIN', 20),
     ],
 
+    'duplicates' => [
+        'radius_meters' => (int) env('CITYGEN_DUPLICATE_RADIUS_METERS', 100),
+        'lookback_hours' => (int) env('CITYGEN_DUPLICATE_LOOKBACK_HOURS', 48),
+    ],
+
 ];

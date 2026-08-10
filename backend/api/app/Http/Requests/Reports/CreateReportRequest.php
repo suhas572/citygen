@@ -26,6 +26,7 @@ class CreateReportRequest extends FormRequest
             'location_accuracy' => ['nullable', 'numeric', 'min:0'],
             'description' => ['nullable', 'string', 'max:1000'],
             'media_attached' => ['sometimes', 'boolean'],
+            'linked_primary_uuid' => ['nullable', 'uuid', 'exists:reports,uuid'],
         ];
     }
 }

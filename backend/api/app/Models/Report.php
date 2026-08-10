@@ -10,6 +10,7 @@ use App\Enums\ReportVisibility;
 use App\Models\Concerns\HasPublicUuid;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Report extends BaseModel
 {
@@ -58,5 +59,15 @@ class Report extends BaseModel
     public function verifications(): HasMany
     {
         return $this->hasMany(ReportVerification::class);
+    }
+
+    public function duplicateOf(): HasOne
+    {
+        return $this->hasOne(ReportDuplicate::class, 'duplicate_report_id');
+    }
+
+    public function duplicates(): HasMany
+    {
+        return $this->hasMany(ReportDuplicate::class, 'primary_report_id');
     }
 }

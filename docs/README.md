@@ -22,7 +22,8 @@ Greenfield product and technical foundations.
 **Phase 15 — Community Verification:** complete  
 **Phase 16 — Hazard Aging + Expiry:** complete  
 **Phase 17 — Confidence Engine:** complete  
-**Phase 18 — Duplicate Detection:** in progress
+**Phase 18 — Duplicate Detection:** complete  
+**Phase 19 — Destination Search:** in progress
 
 ## Index
 
@@ -79,4 +80,5 @@ Greenfield product and technical foundations.
 - [Phase 15 Community Verification](phase-15-community-verification.md)
 - [Phase 16 Hazard Aging + Expiry](phase-16-hazard-aging-expiry.md)
 - [Phase 17 Confidence Engine](phase-17-confidence-engine.md)
+- [Phase 18 Duplicate Detection](phase-18-duplicate-detection.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

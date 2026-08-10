@@ -118,6 +118,7 @@ class ReportRepository {
     double? locationAccuracy,
     String? description,
     required bool mediaAttached,
+    String? linkedPrimaryUuid,
   }) async {
     final response = await _dio.post<Map<String, dynamic>>(
       '/reports',
@@ -133,6 +134,9 @@ class ReportRepository {
             ? {'description': description}
             : null),
         'media_attached': mediaAttached,
+        ...? (linkedPrimaryUuid != null
+            ? {'linked_primary_uuid': linkedPrimaryUuid}
+            : null),
       },
     );
 

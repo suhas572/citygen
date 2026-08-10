@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\Profile\MeController;
 use App\Http\Controllers\Api\V1\ReportCommentController;
 use App\Http\Controllers\Api\V1\ReportVerificationController;
 use App\Http\Controllers\Api\V1\ReportController;
+use App\Http\Controllers\Api\V1\ReportDuplicateController;
 use App\Http\Controllers\Api\V1\ReportMediaController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +51,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.reports.comments.store');
         Route::post('/reports/{report}/verifications', [ReportVerificationController::class, 'store'])
             ->name('api.v1.reports.verifications.store');
+        Route::post('/reports/{report}/duplicate-link', [ReportDuplicateController::class, 'store'])
+            ->name('api.v1.reports.duplicate-link');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])

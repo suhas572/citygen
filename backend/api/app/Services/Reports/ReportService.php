@@ -16,12 +16,9 @@ use Illuminate\Validation\ValidationException;
 
 final class ReportService
 {
-    private const DUPLICATE_RADIUS_METERS = 100;
-
-    private const DUPLICATE_LOOKBACK_HOURS = 48;
-
     public function __construct(
         private readonly ReportConfidenceService $confidence,
+        private readonly DuplicateReportDetector $duplicates,
     ) {}
 
     /**
@@ -74,6 +71,13 @@ final class ReportService
 
             $this->confidence->recalculate($report);
 
+            if (! empty($payload['linked_primary_uuid'])) {
+                $primary = Report::query()
+                    ->where('uuid', $payload['linked_primary_uuid'])
+                    ->firstOrFail();
+                $this->duplicates->link($reporter, $report, $primary);
+            }
+
             return $report->fresh(['category', 'reporter', 'media']);
         });
     }
@@ -108,6 +112,7 @@ final class ReportService
                     ->orWhere('expires_at', '>', now());
             })
             ->where('confidence', '>=', (int) config('citygen.confidence.discovery_min', 20))
+            ->whereDoesntHave('duplicateOf')
             ->whereBetween('latitude', [$bounds['south'], $bounds['north']])
             ->whereBetween('longitude', [$bounds['west'], $bounds['east']]);
 
@@ -157,28 +162,7 @@ final class ReportService
         float $latitude,
         float $longitude,
     ): Collection {
-        $category = $this->resolveCategory($categorySlug);
-        $since = now()->subHours(self::DUPLICATE_LOOKBACK_HOURS);
-
-        return Report::query()
-            ->with('category')
-            ->where('report_category_id', $category->id)
-            ->where('created_at', '>=', $since)
-            ->whereIn('status', [
-                ReportStatus::Reported,
-                ReportStatus::NeedsVerification,
-                ReportStatus::CommunityVerified,
-            ])
-            ->get()
-            ->filter(function (Report $report) use ($latitude, $longitude): bool {
-                return $this->distanceMeters(
-                    $latitude,
-                    $longitude,
-                    $report->latitude,
-                    $report->longitude,
-                ) <= self::DUPLICATE_RADIUS_METERS;
-            })
-            ->values();
+        return $this->duplicates->findCandidates($categorySlug, $latitude, $longitude);
     }
 
     private function resolveCategory(string $slug): ReportCategory
