@@ -1,0 +1,51 @@
+# CityGen Documentation
+
+Greenfield product and technical foundations.
+
+## Phase status
+
+**Phase 0 — Product Foundation:** complete  
+**Phase 1 — Design System:** awaiting approval (do not start until approved)
+
+## Index
+
+### Product
+- [Vision](product/vision.md)
+- [MVP Feature Matrix](product/mvp-feature-matrix.md)
+- [Post-MVP Matrix](product/post-mvp-matrix.md)
+- [Information Architecture](product/information-architecture.md)
+- [Screen Inventory](product/screen-inventory.md)
+- [Citizen User Flows](product/citizen-user-flows.md)
+- [Admin User Flows](product/admin-user-flows.md)
+- [Government User Flows](product/government-user-flows.md)
+- [Roadmap](product/roadmap.md)
+
+### Architecture
+- [System Overview](architecture/system-overview.md)
+- [Flutter Architecture](architecture/flutter-architecture.md)
+- [Laravel Architecture](architecture/laravel-architecture.md)
+- [State Management](architecture/state-management.md)
+- [Admin Architecture](architecture/admin-architecture.md)
+- [RBAC Architecture](architecture/rbac-architecture.md)
+- [Media Architecture](architecture/media-architecture.md)
+- [Push Notifications](architecture/push-notification-architecture.md)
+- [Queue & Scheduler](architecture/queue-scheduler-architecture.md)
+- [Feature Flags](architecture/feature-flag-strategy.md)
+- [Backend Configuration](architecture/backend-configuration-strategy.md)
+
+### Data & API
+- [MySQL Domain Model](database/domain-model.md)
+- [API Resource Map](api/resource-map.md)
+
+### Navigation
+- [Map & Navigation Architecture](navigation/map-navigation-architecture.md)
+- [Provider Comparison](navigation/provider-comparison.md)
+
+### Cross-cutting
+- [Security Model](security/security-model.md)
+- [Testing Strategy](testing/testing-strategy.md)
+- [Deployment Architecture](deployment/deployment-architecture.md)
+
+### Phase 0 checklist
+
+See [phase-0-foundation.md](phase-0-foundation.md).

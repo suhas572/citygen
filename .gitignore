@@ -1,0 +1,55 @@
+# CityGen
+
+## Ignore
+.DS_Store
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/
+*.iml
+
+## Environment & secrets
+.env
+.env.*
+!.env.example
+credentials.json
+**/google-services.json
+**/GoogleService-Info.plist
+*.pem
+*.p12
+*.keystore
+*.jks
+
+## Flutter (future)
+apps/mobile/.dart_tool/
+apps/mobile/.packages
+apps/mobile/build/
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+apps/mobile/ios/Pods/
+apps/mobile/ios/.symlinks/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/**/Generated.xcconfig
+apps/mobile/**/flutter_export_environment.sh
+
+## Laravel (future)
+backend/api/vendor/
+backend/api/node_modules/
+backend/api/storage/*.key
+backend/api/storage/logs/*
+backend/api/storage/framework/cache/*
+backend/api/storage/framework/sessions/*
+backend/api/storage/framework/views/*
+backend/api/bootstrap/cache/*
+admin/vendor/
+admin/node_modules/
+
+## Node / tooling
+node_modules/
+dist/
+coverage/
+
+## OS
+Thumbs.db

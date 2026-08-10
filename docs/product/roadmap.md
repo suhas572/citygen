@@ -1,0 +1,65 @@
+# Development Roadmap
+
+Incremental phases. **Do not auto-continue** into the next phase without approval.
+
+At the start of every phase: read master spec · inspect repo · review prior work · state objective · plan · implement only that phase.
+
+At the end: format · static analysis · tests · fix · diff review · docs · summarize · state next · **STOP**.
+
+---
+
+## Phase sequence
+
+| Phase | Name | Status |
+|------:|------|--------|
+| 0 | Product Foundation | **Complete** (this documentation set) |
+| 1 | Design System | Next (awaiting approval) |
+| 2 | High-Fidelity Citizen Prototype | Pending |
+| 3 | UX Review & Polish | Pending |
+| 4 | Backend Foundation | Pending |
+| 5 | Authentication | Pending |
+| 6 | User Profile Foundation | Pending |
+| 7 | Map + Location Foundation | Pending |
+| 8 | Admin Foundation + RBAC | Pending |
+| 9 | Backend-Configurable Report Categories | Pending |
+| 10 | Report Creation | Pending |
+| 11 | Media Pipeline | Pending |
+| 12 | Map Report Discovery | Pending |
+| 13 | Report Details | Pending |
+| 14 | Comments | Pending |
+| 15 | Community Verification | Pending |
+| 16 | Hazard Aging + Expiry | Pending |
+| 17 | Confidence Engine | Pending |
+| 18 | Duplicate Detection | Pending |
+| 19 | Destination Search | Pending |
+| 20 | Routing Foundation | Pending |
+| 21 | Route Hazard Evaluator | Pending |
+| 22 | Alternative Routes + Safer Route Selector | Pending (major) |
+| 23 | Active Navigation | Pending |
+| 24 | Live Hazard Warnings + Rerouting | Pending (major) |
+| 25 | Notifications | Pending |
+| 26 | XP + Levels | Pending |
+| 27 | Reputation | Pending |
+| 28 | Badges | Pending |
+| 29 | Leaderboard + Your Impact | Pending |
+| 30 | Weekly Challenges + Civic Coins | Pending |
+| 31 | Moderation System | Pending |
+| 32 | Complete Super Admin Configuration | Pending |
+| 33 | Government Organization System | Pending |
+| 34 | Departments + Officers + Jurisdictions | Pending |
+| 35 | Government Report Workflow | Pending |
+| 36 | Public Transparency | Pending |
+| 37 | SOS | Pending |
+| 38 | Adopt-a-Street | Pending |
+| 39 | Civic Polls | Pending |
+| 40 | AI Enhancements | Pending |
+| 41 | Security Hardening | Pending |
+| 42 | Performance + Scalability | Pending |
+| 43 | Complete Regression | Pending |
+| 44 | Production Preparation | Pending |
+
+---
+
+## Definition of Done (every phase)
+
+Where applicable: UI · backend · database · validation · authorization · loading/empty/error · offline consideration · tests · formatting · static analysis · tests passing · documentation · diff review · no unrelated changes.
