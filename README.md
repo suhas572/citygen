@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 3 — UX Review & Polish (complete).
+**Current phase:** Phase 4 — Backend Foundation (complete).
 
-**Next:** Phase 4 — Backend Foundation (requires approval).
+**Next:** Phase 5 — Authentication (requires approval).
 
 ---
 

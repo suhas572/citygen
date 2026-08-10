@@ -8,7 +8,8 @@ Greenfield product and technical foundations.
 **Phase 1 — Design System:** complete  
 **Phase 2 — High-Fidelity Citizen Prototype:** complete  
 **Phase 3 — UX Review & Polish:** complete  
-**Phase 4 — Backend Foundation:** awaiting approval
+**Phase 4 — Backend Foundation:** complete  
+**Phase 5 — Authentication:** awaiting approval
 
 ## Index
 
@@ -54,4 +55,5 @@ Greenfield product and technical foundations.
 - [Phase 1 Design System](phase-1-design-system.md)
 - [Phase 2 Citizen Prototype](phase-2-citizen-prototype.md)
 - [Phase 3 UX Polish](phase-3-ux-polish.md)
+- [Phase 4 Backend Foundation](phase-4-backend-foundation.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)
