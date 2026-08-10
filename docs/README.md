@@ -25,7 +25,7 @@ Greenfield product and technical foundations.
 **Phase 18 — Duplicate Detection:** complete  
 **Phase 19 — Destination Search:** complete  
 **Phase 20 — Routing Foundation:** complete  
-**Phase 21 — Route Hazard Evaluator:** in progress
+**Phase 21 — Route Hazard Evaluator:** complete
 
 ## Index
 
@@ -85,4 +85,5 @@ Greenfield product and technical foundations.
 - [Phase 18 Duplicate Detection](phase-18-duplicate-detection.md)
 - [Phase 19 Destination Search](phase-19-destination-search.md)
 - [Phase 20 Routing Foundation](phase-20-routing-foundation.md)
+- [Phase 21 Route Hazard Evaluator](phase-21-route-hazard-evaluator.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

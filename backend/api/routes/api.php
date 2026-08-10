@@ -64,6 +64,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.navigation.geocode');
         Route::post('/navigation/routes', [NavigationRouteController::class, 'store'])
             ->name('api.v1.navigation.routes.store');
+        Route::post('/navigation/routes/evaluate', [NavigationRouteController::class, 'evaluate'])
+            ->name('api.v1.navigation.routes.evaluate');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])

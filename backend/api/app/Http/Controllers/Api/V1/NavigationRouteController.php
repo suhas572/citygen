@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Navigation\EvaluateRouteHazardsRequest;
 use App\Http\Requests\Navigation\CalculateRoutesRequest;
 use App\Http\Resources\RouteCandidateResource;
 use App\Services\Navigation\NavigationRouteService;
@@ -20,5 +21,14 @@ class NavigationRouteController extends Controller
         return ApiResponse::success([
             'routes' => RouteCandidateResource::collection($candidates),
         ]);
+    }
+
+    public function evaluate(
+        EvaluateRouteHazardsRequest $request,
+        NavigationRouteService $routes,
+    ): JsonResponse {
+        $evaluation = $routes->evaluatePolyline($request->validated('polyline'));
+
+        return ApiResponse::success($evaluation);
     }
 }
