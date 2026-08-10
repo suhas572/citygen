@@ -7,7 +7,7 @@ Laravel authoritative backend for CityGen.
 - Laravel 13
 - MySQL (production/local Docker)
 - Redis queues/cache
-- Sanctum (mobile auth — Phase 5)
+- Sanctum bearer-token auth (register, login, OTP, social, `/me`)
 - Pest tests
 
 ## Quick start (local)

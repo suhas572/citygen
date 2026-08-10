@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/design/design.dart';
+import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -11,12 +12,23 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileProvider);
+    final auth = ref.watch(authControllerProvider);
     final colors = context.cgColors;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Profile'),
         actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              await ref.read(authControllerProvider.notifier).logout();
+              if (context.mounted) {
+                context.go('/auth/welcome');
+              }
+            },
+          ),
           IconButton(
             tooltip: 'Design gallery',
             icon: const Icon(Icons.palette_outlined),
@@ -36,7 +48,7 @@ class ProfileScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      profile.name,
+                      auth.user?.name ?? profile.name,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     TrustBadge(tier: profile.trust),

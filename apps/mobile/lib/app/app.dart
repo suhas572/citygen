@@ -1,29 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/app/router.dart';
 import 'package:citygen_mobile/core/design/theme/cg_theme.dart';
 
-class CityGenApp extends StatefulWidget {
+class CityGenApp extends ConsumerWidget {
   const CityGenApp({super.key});
 
   @override
-  State<CityGenApp> createState() => _CityGenAppState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
 
-class _CityGenAppState extends State<CityGenApp> {
-  late final GoRouter _router = createRouter();
-
-  @override
-  Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'CityGen',
       debugShowCheckedModeBanner: false,
       theme: CgTheme.light(),
       darkTheme: CgTheme.dark(),
       themeMode: ThemeMode.system,
-      routerConfig: _router,
+      routerConfig: router,
     );
   }
 }

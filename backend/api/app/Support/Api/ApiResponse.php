@@ -2,6 +2,7 @@
 
 namespace App\Support\Api;
 
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -41,6 +42,14 @@ final class ApiResponse
 
     public static function fromException(Throwable $exception, Request $request): JsonResponse
     {
+        if ($exception instanceof AuthenticationException) {
+            return self::error(
+                message: 'Unauthenticated.',
+                code: 'unauthenticated',
+                status: Response::HTTP_UNAUTHORIZED,
+            );
+        }
+
         if ($exception instanceof ValidationException) {
             return self::error(
                 message: 'Validation failed.',

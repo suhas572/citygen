@@ -9,7 +9,8 @@ Greenfield product and technical foundations.
 **Phase 2 — High-Fidelity Citizen Prototype:** complete  
 **Phase 3 — UX Review & Polish:** complete  
 **Phase 4 — Backend Foundation:** complete  
-**Phase 5 — Authentication:** awaiting approval
+**Phase 5 — Authentication:** complete  
+**Phase 6 — User Profile Foundation:** awaiting approval
 
 ## Index
 

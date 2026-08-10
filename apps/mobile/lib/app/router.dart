@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/app/citizen_shell.dart';
 import 'package:citygen_mobile/features/activity/presentation/activity_screen.dart';
+import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
+import 'package:citygen_mobile/features/auth/presentation/auth_welcome_screen.dart';
+import 'package:citygen_mobile/features/auth/presentation/bootstrap_screen.dart';
+import 'package:citygen_mobile/features/auth/presentation/phone_otp_screen.dart';
+import 'package:citygen_mobile/features/auth/presentation/sign_in_screen.dart';
+import 'package:citygen_mobile/features/auth/presentation/sign_up_screen.dart';
 import 'package:citygen_mobile/features/design_gallery/design_gallery_screen.dart';
 import 'package:citygen_mobile/features/map/presentation/map_home_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/active_navigation_screen.dart';
@@ -15,11 +22,65 @@ import 'package:citygen_mobile/shared/mock/models.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
 
-GoRouter createRouter() {
+final routerProvider = Provider<GoRouter>((ref) {
+  final auth = ref.watch(authControllerProvider);
+  final bootstrap = ref.watch(authBootstrapProvider);
+
   return GoRouter(
     navigatorKey: _rootKey,
-    initialLocation: '/',
+    initialLocation: '/bootstrap',
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      final isBootstrap = location == '/bootstrap';
+      final isAuthRoute = location.startsWith('/auth');
+
+      if (bootstrap.isLoading) {
+        return isBootstrap ? null : '/bootstrap';
+      }
+
+      if (bootstrap.hasError) {
+        return isBootstrap ? null : '/bootstrap';
+      }
+
+      if (auth.status == AuthStatus.unknown) {
+        return isBootstrap ? null : '/bootstrap';
+      }
+
+      if (!auth.isAuthenticated) {
+        if (isAuthRoute) {
+          return null;
+        }
+
+        return '/auth/welcome';
+      }
+
+      if (isAuthRoute || isBootstrap) {
+        return '/';
+      }
+
+      return null;
+    },
     routes: [
+      GoRoute(
+        path: '/bootstrap',
+        builder: (context, state) => const BootstrapScreen(),
+      ),
+      GoRoute(
+        path: '/auth/welcome',
+        builder: (context, state) => const AuthWelcomeScreen(),
+      ),
+      GoRoute(
+        path: '/auth/sign-in',
+        builder: (context, state) => const SignInScreen(),
+      ),
+      GoRoute(
+        path: '/auth/sign-up',
+        builder: (context, state) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: '/auth/phone',
+        builder: (context, state) => const PhoneOtpScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return CitizenShell(navigationShell: navigationShell);
@@ -100,4 +161,4 @@ GoRouter createRouter() {
       ),
     ],
   );
-}
+});

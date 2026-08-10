@@ -15,4 +15,11 @@ return [
         'default_connection' => env('QUEUE_CONNECTION', 'redis'),
     ],
 
+    'auth' => [
+        'otp_ttl_minutes' => (int) env('CITYGEN_OTP_TTL_MINUTES', 10),
+        'otp_max_attempts' => (int) env('CITYGEN_OTP_MAX_ATTEMPTS', 5),
+        'google_client_id' => env('GOOGLE_CLIENT_ID'),
+        'apple_client_id' => env('APPLE_CLIENT_ID'),
+    ],
+
 ];
