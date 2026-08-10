@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:citygen_mobile/core/design/tokens/cg_enums.dart';
 import 'package:citygen_mobile/core/location/user_position.dart';
@@ -64,6 +65,25 @@ class ReportRepository {
 
     return SubmittedReport.fromJson(
       response.data?['data'] as Map<String, dynamic>,
+    );
+  }
+
+  Future<void> uploadReportMedia({
+    required String reportUuid,
+    required XFile file,
+  }) async {
+    final formData = FormData.fromMap({
+      'file': await MultipartFile.fromFile(
+        file.path,
+        filename: file.name,
+      ),
+      'media_type': 'photo',
+    });
+
+    await _dio.post<Map<String, dynamic>>(
+      '/reports/$reportUuid/media',
+      data: formData,
+      options: Options(contentType: 'multipart/form-data'),
     );
   }
 

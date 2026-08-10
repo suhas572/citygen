@@ -51,6 +51,10 @@
 	<string>CityGen uses your location to show nearby civic reports and help you report hazards accurately.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>CityGen uses your location to show nearby civic reports and help you report hazards accurately.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>CityGen uses the camera so you can attach photo evidence to civic reports.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>CityGen lets you choose photo evidence for civic reports.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

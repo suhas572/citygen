@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
 use App\Http\Controllers\Api\V1\ReportController;
+use App\Http\Controllers\Api\V1\ReportMediaController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -39,5 +40,11 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/reports/duplicate-check', [ReportController::class, 'checkDuplicates'])
             ->name('api.v1.reports.duplicate-check');
         Route::get('/reports/mine', [ReportController::class, 'mine'])->name('api.v1.reports.mine');
+        Route::post('/reports/{report}/media', [ReportMediaController::class, 'store'])
+            ->name('api.v1.reports.media.store');
+        Route::get('/reports/{report}/media', [ReportMediaController::class, 'index'])
+            ->name('api.v1.reports.media.index');
+        Route::get('/reports/{report}/media/{media}', [ReportMediaController::class, 'show'])
+            ->name('api.v1.reports.media.show');
     });
 });

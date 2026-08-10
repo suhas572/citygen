@@ -8,8 +8,10 @@ import 'package:citygen_mobile/core/location/user_position.dart';
 import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/report/application/report_repository_provider.dart';
+import 'package:citygen_mobile/features/report/presentation/photo_evidence_picker.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ReportFlowScreen extends ConsumerStatefulWidget {
   const ReportFlowScreen({super.key});
@@ -23,6 +25,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
   ReportCategory? _category;
   CgSeverity? _severity;
   bool _hasPhoto = false;
+  XFile? _photoFile;
   bool _showSeverity = false;
   final _description = TextEditingController();
   bool _submitting = false;
@@ -145,17 +148,16 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
             const SizedBox(height: CgSpacing.md),
             Text('Add a photo', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: CgSpacing.xs),
-            MediaPicker(onPick: (_) => setState(() => _hasPhoto = true)),
-            if (_hasPhoto)
-              Padding(
-                padding: const EdgeInsets.only(top: CgSpacing.xs),
-                child: Text(
-                  'Photo attached',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.success),
-                ),
-              ),
+            PhotoEvidencePicker(
+              onPhotoSelected: (file) => setState(() {
+                _photoFile = file;
+                _hasPhoto = true;
+              }),
+              onPhotoCleared: () => setState(() {
+                _photoFile = null;
+                _hasPhoto = false;
+              }),
+            ),
             const SizedBox(height: CgSpacing.md),
             TextField(
               controller: _description,
@@ -311,6 +313,13 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
             : _description.text.trim(),
         mediaAttached: _hasPhoto,
       );
+
+      if (_photoFile != null) {
+        await repository.uploadReportMedia(
+          reportUuid: submitted.uuid,
+          file: _photoFile!,
+        );
+      }
 
       final mapReport = repository.toMapReport(
         report: submitted,

@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 10 — Report Creation (complete).
+**Current phase:** Phase 11 — Media Pipeline (complete).
 
-**Next:** Phase 11 — Media Pipeline (requires approval).
+**Next:** Phase 12 — Map Report Discovery (requires approval).
 
 ---
 

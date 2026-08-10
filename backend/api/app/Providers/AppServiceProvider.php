@@ -11,6 +11,7 @@ use App\Services\Admin\RoleAssignmentService;
 use App\Services\Auth\LogOtpSender;
 use App\Services\Auth\SocialIdentityVerifierService;
 use App\Services\Categories\CategoryService;
+use App\Services\Media\ReportMediaService;
 use App\Services\Reports\ReportService;
 use App\Services\Storage\LaravelObjectStorageGateway;
 use App\Support\Rbac\AdminRole;
@@ -36,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(RoleAssignmentService::class);
         $this->app->singleton(CategoryService::class);
         $this->app->singleton(ReportService::class);
+        $this->app->singleton(ReportMediaService::class);
     }
 
     public function boot(): void

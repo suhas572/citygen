@@ -44,4 +44,9 @@ class Report extends BaseModel
     {
         return $this->hasMany(ReportStatusHistory::class);
     }
+
+    public function media(): HasMany
+    {
+        return $this->hasMany(ReportMedia::class);
+    }
 }

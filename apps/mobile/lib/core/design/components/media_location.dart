@@ -5,7 +5,7 @@ import '../tokens/cg_spacing.dart';
 
 enum CgMediaKind { photo, video, audio }
 
-/// Media entry control — full capture pipeline arrives with Phase 11.
+/// Media entry control — full capture pipeline for video/audio arrives later.
 class MediaPicker extends StatelessWidget {
   const MediaPicker({
     super.key,

@@ -15,7 +15,8 @@ Greenfield product and technical foundations.
 **Phase 8 — Admin Foundation + RBAC:** complete  
 **Phase 9 — Backend-Configurable Report Categories:** complete  
 **Phase 10 — Report Creation:** complete  
-**Phase 11 — Media Pipeline:** awaiting approval
+**Phase 11 — Media Pipeline:** complete  
+**Phase 12 — Map Report Discovery:** awaiting approval
 
 ## Index
 
@@ -65,4 +66,5 @@ Greenfield product and technical foundations.
 - [Phase 8 Admin Foundation + RBAC](phase-8-admin-foundation-rbac.md)
 - [Phase 9 Report Categories](phase-9-report-categories.md)
 - [Phase 10 Report Creation](phase-10-report-creation.md)
+- [Phase 11 Media Pipeline](phase-11-media-pipeline.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

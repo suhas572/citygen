@@ -67,7 +67,7 @@ final class ReportService
                 'note' => 'Report submitted by citizen.',
             ]);
 
-            return $report->fresh(['category', 'reporter']);
+            return $report->fresh(['category', 'reporter', 'media']);
         });
     }
 

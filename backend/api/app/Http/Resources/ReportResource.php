@@ -33,6 +33,7 @@ class ReportResource extends JsonResource
             'verification_due_at' => $this->verification_due_at?->toIso8601String(),
             'expires_at' => $this->expires_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),
+            'media' => ReportMediaResource::collection($this->whenLoaded('media')),
         ];
     }
 }

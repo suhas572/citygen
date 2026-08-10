@@ -23,8 +23,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 8 | Admin Foundation + RBAC | **Complete** |
 | 9 | Backend-Configurable Report Categories | **Complete** |
 | 10 | Report Creation | **Complete** |
-| 11 | Media Pipeline | Next (awaiting approval) |
-| 12 | Map Report Discovery | Pending |
+| 11 | Media Pipeline | **Complete** |
+| 12 | Map Report Discovery | Next (awaiting approval) |
 | 13 | Report Details | Pending |
 | 14 | Comments | Pending |
 | 15 | Community Verification | Pending |

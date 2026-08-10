@@ -28,4 +28,13 @@ return [
         'super_admin_password' => env('CITYGEN_SUPER_ADMIN_PASSWORD'),
     ],
 
+    'media' => [
+        'max_size_kb' => (int) env('CITYGEN_MEDIA_MAX_SIZE_KB', 10240),
+        'allowed_mimes' => [
+            'photo' => ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'],
+            'video' => ['video/mp4', 'video/quicktime'],
+            'audio' => ['audio/mpeg', 'audio/mp4', 'audio/aac', 'audio/wav'],
+        ],
+    ],
+
 ];
