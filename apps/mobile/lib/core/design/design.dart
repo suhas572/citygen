@@ -3,6 +3,7 @@ export 'components/bottom_sheet.dart';
 export 'components/buttons.dart';
 export 'components/media_location.dart';
 export 'components/navigation_cards.dart';
+export 'components/report_preview.dart';
 export 'components/report_and_profile.dart';
 export 'components/search_bar.dart';
 export 'components/states.dart';

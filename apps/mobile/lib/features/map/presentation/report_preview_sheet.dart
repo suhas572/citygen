@@ -13,15 +13,8 @@ class ReportPreviewSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final reports = ref.watch(reportsProvider);
-    CivicReport? found;
-    for (final report in reports) {
-      if (report.id == reportId) {
-        found = report;
-        break;
-      }
-    }
-    if (found == null) {
+    final report = _findReport(ref.watch(reportsProvider), reportId);
+    if (report == null) {
       return const Padding(
         padding: EdgeInsets.all(CgSpacing.lg),
         child: ErrorState(
@@ -30,7 +23,6 @@ class ReportPreviewSheet extends ConsumerWidget {
         ),
       );
     }
-    final report = found;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -39,13 +31,13 @@ class ReportPreviewSheet extends ConsumerWidget {
         CgSpacing.lg,
         CgSpacing.lg,
       ),
-      child: ReportCard(
+      child: ReportPreviewContent(
         category: report.categoryName,
         severity: report.severity,
         timeAgo: report.timeAgoLabel,
         distanceLabel: report.distanceLabel,
         confirmations: report.confirmations,
-        onStillThere: () {
+        onYes: () {
           ref
               .read(reportsProvider.notifier)
               .verify(report.id, stillThere: true);
@@ -55,11 +47,27 @@ class ReportPreviewSheet extends ConsumerWidget {
             const SnackBar(content: Text('Thanks for confirming · +5 XP')),
           );
         },
-        onView: () {
+        onNo: () {
+          ref
+              .read(reportsProvider.notifier)
+              .verify(report.id, stillThere: false);
+          Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Thanks — we’ll update this report')),
+          );
+        },
+        onViewDetails: () {
           Navigator.pop(context);
           context.push('/reports/${report.id}');
         },
       ),
     );
   }
+}
+
+CivicReport? _findReport(List<CivicReport> reports, String id) {
+  for (final report in reports) {
+    if (report.id == id) return report;
+  }
+  return null;
 }

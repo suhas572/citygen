@@ -127,3 +127,5 @@ final navigationSessionProvider = StateProvider<NavigationSession?>(
 );
 
 final lastXpToastProvider = StateProvider<int?>((ref) => null);
+
+final welcomeSeenProvider = StateProvider<bool>((ref) => false);
