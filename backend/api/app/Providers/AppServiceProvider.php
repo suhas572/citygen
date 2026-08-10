@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Contracts\Auth\OtpSender;
+use App\Contracts\Auth\SocialIdentityVerifier;
 use App\Contracts\Navigation\PlaceSearchProvider;
 use App\Contracts\Storage\ObjectStorageGateway;
 use App\Models\User;
