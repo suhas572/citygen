@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\MediaModerationState;
+use App\Enums\MediaProcessingState;
 use App\Enums\ReportMediaType;
+use App\Enums\ReportVisibility;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Reports\UploadReportMediaRequest;
 use App\Http\Resources\ReportMediaResource;
@@ -47,8 +50,8 @@ class ReportMediaController extends Controller
 
     public function show(Request $request, Report $report, ReportMedia $media): StreamedResponse
     {
-        abort_unless($report->reporter_id === $request->user()->id, 403);
         abort_unless($media->report_id === $report->id, 404);
+        abort_unless($this->canViewMedia($request, $report, $media), 403);
 
         $disk = Storage::disk($media->storage_disk);
 
@@ -57,5 +60,25 @@ class ReportMediaController extends Controller
         return $disk->response($media->storage_path, $media->original_filename, [
             'Content-Type' => $media->mime_type,
         ]);
+    }
+
+    private function canViewMedia(Request $request, Report $report, ReportMedia $media): bool
+    {
+        if ($report->reporter_id === $request->user()->id) {
+            return true;
+        }
+
+        if ($report->visibility !== ReportVisibility::Public) {
+            return false;
+        }
+
+        if ($media->processing_state !== MediaProcessingState::Ready) {
+            return false;
+        }
+
+        return ! in_array($media->moderation_state, [
+            MediaModerationState::Rejected,
+            MediaModerationState::Flagged,
+        ], true);
     }
 }

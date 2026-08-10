@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\MediaModerationState;
+use App\Enums\MediaProcessingState;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Reports\CheckReportDuplicatesRequest;
 use App\Http\Requests\Reports\CreateReportRequest;
 use App\Http\Requests\Reports\NearbyReportsRequest;
 use App\Http\Resources\MapReportResource;
 use App\Http\Resources\ReportResource;
+use App\Models\Report;
 use App\Services\Reports\ReportService;
 use App\Support\Api\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -59,5 +62,29 @@ class ReportController extends Controller
         $discovered = $reports->discoverNearby($request->validated());
 
         return ApiResponse::success(MapReportResource::collection($discovered));
+    }
+
+    public function show(
+        Request $request,
+        Report $report,
+        ReportService $reports,
+    ): JsonResponse {
+        $reports->findVisibleReport($request->user(), $report);
+
+        $report->load([
+            'category',
+            'reporter.profile',
+            'media' => fn ($query) => $query
+                ->where('processing_state', MediaProcessingState::Ready)
+                ->whereNotIn('moderation_state', [
+                    MediaModerationState::Rejected,
+                    MediaModerationState::Flagged,
+                ])
+                ->latest(),
+        ]);
+
+        $report->media->each->setRelation('report', $report);
+
+        return ApiResponse::success(new ReportResource($report));
     }
 }

@@ -41,6 +41,7 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/reports/duplicate-check', [ReportController::class, 'checkDuplicates'])
             ->name('api.v1.reports.duplicate-check');
         Route::get('/reports/mine', [ReportController::class, 'mine'])->name('api.v1.reports.mine');
+        Route::get('/reports/{report}', [ReportController::class, 'show'])->name('api.v1.reports.show');
         Route::post('/reports/{report}/media', [ReportMediaController::class, 'store'])
             ->name('api.v1.reports.media.store');
         Route::get('/reports/{report}/media', [ReportMediaController::class, 'index'])

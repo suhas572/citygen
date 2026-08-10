@@ -2,7 +2,6 @@
 
 namespace App\Services\Reports;
 
-use App\Enums\ReportSeverity;
 use App\Enums\ReportSource;
 use App\Enums\ReportStatus;
 use App\Enums\ReportVisibility;
@@ -73,17 +72,6 @@ final class ReportService
     }
 
     /**
-     * @param  array{
-     *     latitude: float,
-     *     longitude: float,
-     *     radius_meters?: int,
-     *     north?: float,
-     *     south?: float,
-     *     east?: float,
-     *     west?: float,
-     *     category_slugs?: list<string>,
-     *     severities?: list<string>
-     * }  $query
      * @return Collection<int, Report>
      */
     public function discoverNearby(array $query): Collection
@@ -137,6 +125,16 @@ final class ReportService
             ->sortBy('distance_meters')
             ->take($maxResults)
             ->values();
+    }
+
+    public function findVisibleReport(User $viewer, Report $report): Report
+    {
+        $visible = $report->visibility === ReportVisibility::Public
+            || $report->reporter_id === $viewer->id;
+
+        abort_unless($visible, 404);
+
+        return $report;
     }
 
     /**

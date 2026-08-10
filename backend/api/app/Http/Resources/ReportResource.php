@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\ReportStatus;
 use App\Models\Report;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -24,16 +25,38 @@ class ReportResource extends JsonResource
             ],
             'severity' => $this->severity?->value,
             'status' => $this->status?->value,
+            'citizen_status_label' => $this->citizenStatusLabel(),
             'description' => $this->description,
             'location' => [
                 'latitude' => $this->latitude,
                 'longitude' => $this->longitude,
                 'accuracy' => $this->location_accuracy,
             ],
+            'reporter' => $this->when($this->relationLoaded('reporter'), function (): array {
+                $profile = $this->reporter?->profile;
+
+                return [
+                    'display_name' => $profile?->display_name
+                        ?? $this->reporter?->name
+                        ?? 'Citizen',
+                ];
+            }),
             'verification_due_at' => $this->verification_due_at?->toIso8601String(),
             'expires_at' => $this->expires_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),
             'media' => ReportMediaResource::collection($this->whenLoaded('media')),
         ];
+    }
+
+    private function citizenStatusLabel(): string
+    {
+        return match ($this->status) {
+            ReportStatus::Reported => 'Reported',
+            ReportStatus::NeedsVerification => 'Needs verification',
+            ReportStatus::CommunityVerified => 'Community verified',
+            ReportStatus::Resolved => 'Resolved',
+            ReportStatus::Expired => 'Expired',
+            default => 'Reported',
+        };
     }
 }

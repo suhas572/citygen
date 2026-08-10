@@ -12,6 +12,8 @@ import 'package:citygen_mobile/features/map/application/map_reports_controller.d
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/profile/domain/citizen_profile.dart';
 import 'package:citygen_mobile/features/report/application/categories_controller.dart';
+import 'package:citygen_mobile/features/report/application/report_detail_controller.dart';
+import 'package:citygen_mobile/features/report/domain/report_detail.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
@@ -123,6 +125,20 @@ class TestCategoriesController extends CategoriesController {
   Future<void> refresh() async {}
 }
 
+class TestReportDetailController extends ReportDetailController {
+  @override
+  Future<ReportDetail> build(String reportId) async {
+    final report = MockCity.seedReports().firstWhere(
+      (item) => item.id == reportId,
+      orElse: () => MockCity.seedReports().first,
+    );
+    return ReportDetail.fromCivicReport(report);
+  }
+
+  @override
+  Future<void> refresh() async {}
+}
+
 class TestMapReportsController extends MapReportsController {
   @override
   Future<List<CivicReport>> build() async {
@@ -158,6 +174,7 @@ List<Override> authenticatedAppOverrides() {
     profileControllerProvider.overrideWith(TestProfileController.new),
     categoriesControllerProvider.overrideWith(TestCategoriesController.new),
     mapReportsControllerProvider.overrideWith(TestMapReportsController.new),
+    reportDetailControllerProvider.overrideWith(TestReportDetailController.new),
     locationControllerProvider.overrideWith((ref) => TestLocationController()),
     locationPrimerSeenProvider.overrideWith((ref) => true),
   ];

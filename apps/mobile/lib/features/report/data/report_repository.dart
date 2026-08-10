@@ -5,6 +5,7 @@ import 'package:citygen_mobile/core/design/tokens/cg_enums.dart';
 import 'package:citygen_mobile/core/location/user_position.dart';
 import 'package:citygen_mobile/features/map/domain/map_coordinate_mapper.dart';
 import 'package:citygen_mobile/features/report/domain/duplicate_check_result.dart';
+import 'package:citygen_mobile/features/report/domain/report_detail.dart';
 import 'package:citygen_mobile/features/report/domain/report_submission.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
@@ -34,6 +35,16 @@ class ReportRepository {
     return DuplicateCheckResult(
       hasDuplicates: data['has_duplicates'] as bool? ?? false,
       candidates: candidates.map(SubmittedReport.fromJson).toList(),
+    );
+  }
+
+  Future<ReportDetail> fetchReportDetail(String reportUuid) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/reports/$reportUuid',
+    );
+
+    return ReportDetail.fromJson(
+      response.data?['data'] as Map<String, dynamic>,
     );
   }
 
