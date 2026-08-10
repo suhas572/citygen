@@ -11,7 +11,8 @@ Greenfield product and technical foundations.
 **Phase 4 — Backend Foundation:** complete  
 **Phase 5 — Authentication:** complete  
 **Phase 6 — User Profile Foundation:** complete  
-**Phase 7 — Map + Location Foundation:** awaiting approval
+**Phase 7 — Map + Location Foundation:** complete  
+**Phase 8 — Admin Foundation + RBAC:** awaiting approval
 
 ## Index
 

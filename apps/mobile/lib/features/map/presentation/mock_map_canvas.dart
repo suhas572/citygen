@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:citygen_mobile/core/design/tokens/cg_colors.dart';
 
-/// Stylized mock city map — real map SDK arrives in later phases.
+/// Stylized mock city map — used when no Google Maps API key is configured.
 class MockMapCanvas extends StatelessWidget {
   const MockMapCanvas({super.key, required this.child});
 

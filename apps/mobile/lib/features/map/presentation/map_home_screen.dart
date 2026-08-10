@@ -4,8 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/accessibility/motion.dart';
 import 'package:citygen_mobile/core/design/design.dart';
-import 'package:citygen_mobile/features/map/presentation/mock_map_canvas.dart';
+import 'package:citygen_mobile/core/location/user_position.dart';
+import 'package:citygen_mobile/features/map/application/location_controller.dart';
+import 'package:citygen_mobile/features/map/presentation/citygen_map_view.dart';
 import 'package:citygen_mobile/features/map/presentation/report_preview_sheet.dart';
+import 'package:citygen_mobile/features/onboarding/location_primer_sheet.dart';
 import 'package:citygen_mobile/features/onboarding/welcome_sheet.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
@@ -21,77 +24,69 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) showWelcomeIfNeeded(context, ref);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await showWelcomeIfNeeded(context, ref);
+      if (!mounted) return;
+      await showLocationPrimerIfNeeded(context, ref);
+      if (!mounted) return;
+      await ref.read(locationControllerProvider.notifier).requestPermission();
     });
+  }
+
+  MapUiState _mapUiState(LocationSnapshot location, MapUiState manual) {
+    if (manual == MapUiState.offline || manual == MapUiState.empty) {
+      return manual;
+    }
+    if (manual == MapUiState.loading) return MapUiState.loading;
+
+    return switch (location.state) {
+      LocationAccessState.locating || LocationAccessState.unknown =>
+        MapUiState.locating,
+      LocationAccessState.serviceDisabled => MapUiState.locationDisabled,
+      LocationAccessState.permissionDenied ||
+      LocationAccessState.permissionDeniedForever =>
+        MapUiState.permissionDenied,
+      LocationAccessState.error => MapUiState.offline,
+      LocationAccessState.ready => MapUiState.normal,
+    };
+  }
+
+  Future<void> _handleEnableLocation() async {
+    final location = ref.read(locationControllerProvider);
+    if (location.state == LocationAccessState.permissionDeniedForever ||
+        location.state == LocationAccessState.serviceDisabled) {
+      await ref.read(locationControllerProvider.notifier).openSettings();
+      return;
+    }
+
+    await ref.read(locationControllerProvider.notifier).requestPermission();
+  }
+
+  Future<void> _handleRecenter() async {
+    await ref.read(locationControllerProvider.notifier).refresh();
+    await recenterMapOnUser(ref);
   }
 
   @override
   Widget build(BuildContext context) {
     final reports = ref.watch(reportsProvider);
-    final ui = ref.watch(mapUiStateProvider);
-    final colors = context.cgColors;
+    final manualUi = ref.watch(mapUiStateProvider);
+    final location = ref.watch(locationControllerProvider);
+    final ui = _mapUiState(location, manualUi);
     final xp = ref.watch(lastXpToastProvider);
+    final selectedReportId = ref.watch(selectedReportIdProvider);
     final showMarkers = ui != MapUiState.empty && reports.isNotEmpty;
 
     return Scaffold(
       body: Stack(
         children: [
           Positioned.fill(
-            child: MockMapCanvas(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  if (!showMarkers) return const SizedBox.expand();
-                  final size = Size(
-                    constraints.maxWidth,
-                    constraints.maxHeight,
-                  );
-                  return Stack(
-                    children: [
-                      for (final report in reports)
-                        Positioned(
-                          left: mapPoint(size, report.lat, report.lng).dx - 24,
-                          top: mapPoint(size, report.lat, report.lng).dy - 24,
-                          child: Semantics(
-                            button: true,
-                            label:
-                                '${report.categoryName}, ${report.severity.name} severity, ${report.distanceLabel}',
-                            child: GestureDetector(
-                              onTap: () => _openPreview(report),
-                              child: ReportMarker(
-                                iconKey: report.iconKey,
-                                severity: report.severity,
-                                status: report.status,
-                                selected:
-                                    ref.watch(selectedReportIdProvider) ==
-                                    report.id,
-                              ),
-                            ),
-                          ),
-                        ),
-                      Positioned(
-                        left: mapPoint(size, 0.5, 0.5).dx - 10,
-                        top: mapPoint(size, 0.5, 0.5).dy - 10,
-                        child: Semantics(
-                          label: 'Your location',
-                          child: Container(
-                            width: 20,
-                            height: 20,
-                            decoration: BoxDecoration(
-                              color: colors.information,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: colors.surfaceElevated,
-                                width: 3,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
+            child: CityGenMapView(
+              reports: reports,
+              selectedReportId: selectedReportId,
+              onReportTap: _openPreview,
+              showMarkers: showMarkers,
             ),
           ),
           SafeArea(
@@ -115,6 +110,7 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
                       onRetry: () {
                         ref.read(mapUiStateProvider.notifier).state =
                             MapUiState.loading;
+                        ref.read(locationControllerProvider.notifier).refresh();
                         Future<void>.delayed(
                           cgDuration(
                             context,
@@ -128,22 +124,7 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
                           },
                         );
                       },
-                      onEnableLocation: () {
-                        ref.read(mapUiStateProvider.notifier).state =
-                            MapUiState.locating;
-                        Future<void>.delayed(
-                          cgDuration(
-                            context,
-                            const Duration(milliseconds: 700),
-                          ),
-                          () {
-                            if (mounted) {
-                              ref.read(mapUiStateProvider.notifier).state =
-                                  MapUiState.normal;
-                            }
-                          },
-                        );
-                      },
+                      onEnableLocation: _handleEnableLocation,
                     ),
                   ],
                   if (xp != null) ...[
@@ -161,19 +142,7 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
               child: CgIconButton(
                 icon: Icons.my_location,
                 tooltip: 'Current location',
-                onPressed: () {
-                  ref.read(mapUiStateProvider.notifier).state =
-                      MapUiState.locating;
-                  Future<void>.delayed(
-                    cgDuration(context, const Duration(milliseconds: 700)),
-                    () {
-                      if (mounted) {
-                        ref.read(mapUiStateProvider.notifier).state =
-                            MapUiState.normal;
-                      }
-                    },
-                  );
-                },
+                onPressed: _handleRecenter,
               ),
             ),
           ),

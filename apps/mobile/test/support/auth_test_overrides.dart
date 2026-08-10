@@ -2,12 +2,17 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import 'package:citygen_mobile/core/location/user_position.dart';
 import 'package:citygen_mobile/core/storage/secure_token_storage.dart';
 import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/auth/data/auth_repository.dart';
 import 'package:citygen_mobile/features/auth/domain/auth_user.dart';
+import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/profile/domain/citizen_profile.dart';
+import 'package:citygen_mobile/shared/mock/providers.dart';
+
+import 'fake_location_service.dart';
 
 class InMemorySecureTokenStorage extends SecureTokenStorage {
   InMemorySecureTokenStorage() : super(storage: const FlutterSecureStorage());
@@ -104,11 +109,31 @@ class TestProfileController extends ProfileController {
   }
 }
 
+class TestLocationController extends LocationController {
+  TestLocationController() : super(FakeLocationService()) {
+    state = const LocationSnapshot(
+      state: LocationAccessState.ready,
+      position: UserPosition.fallback,
+    );
+  }
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<void> requestPermission() async {}
+
+  @override
+  Future<void> refresh({LocationAccessState? access}) async {}
+}
+
 List<Override> authenticatedAppOverrides() {
   return [
     authBootstrapProvider.overrideWith((ref) async {}),
     authControllerProvider.overrideWith((ref) => TestAuthController()),
     profileControllerProvider.overrideWith(TestProfileController.new),
+    locationControllerProvider.overrideWith((ref) => TestLocationController()),
+    locationPrimerSeenProvider.overrideWith((ref) => true),
   ];
 }
 
