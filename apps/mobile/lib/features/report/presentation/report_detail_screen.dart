@@ -123,7 +123,7 @@ class ReportDetailScreen extends ConsumerWidget {
                   label: 'Yes',
                   onPressed: () {
                     ref
-                        .read(reportsProvider.notifier)
+                        .read(reportsNotifierProvider)
                         .verify(report!.id, stillThere: true);
                     ref.read(lastXpToastProvider.notifier).state = 5;
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -140,7 +140,7 @@ class ReportDetailScreen extends ConsumerWidget {
                   label: 'No',
                   onPressed: () {
                     ref
-                        .read(reportsProvider.notifier)
+                        .read(reportsNotifierProvider)
                         .verify(report!.id, stillThere: false);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(

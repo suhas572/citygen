@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Reports\CheckReportDuplicatesRequest;
 use App\Http\Requests\Reports\CreateReportRequest;
+use App\Http\Requests\Reports\NearbyReportsRequest;
+use App\Http\Resources\MapReportResource;
 use App\Http\Resources\ReportResource;
 use App\Services\Reports\ReportService;
 use App\Support\Api\ApiResponse;
@@ -48,5 +50,14 @@ class ReportController extends Controller
             ->paginate(20);
 
         return ApiResponse::success(ReportResource::collection($reports));
+    }
+
+    public function nearby(
+        NearbyReportsRequest $request,
+        ReportService $reports,
+    ): JsonResponse {
+        $discovered = $reports->discoverNearby($request->validated());
+
+        return ApiResponse::success(MapReportResource::collection($discovered));
     }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:citygen_mobile/core/design/tokens/cg_enums.dart';
+import 'package:citygen_mobile/features/map/application/map_filters_controller.dart';
+import 'package:citygen_mobile/features/map/application/map_reports_controller.dart';
 import 'package:citygen_mobile/features/report/application/categories_controller.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
@@ -12,69 +13,26 @@ final categoriesProvider = Provider<List<ReportCategory>>(
   ),
 );
 
-final reportsProvider =
-    StateNotifierProvider<ReportsNotifier, List<CivicReport>>(
-      (ref) => ReportsNotifier(),
-    );
+final reportsProvider = Provider<List<CivicReport>>((ref) {
+  return ref.watch(mapReportsControllerProvider).maybeWhen(
+    data: (reports) => reports,
+    orElse: () => MockCity.seedReports(),
+  );
+});
 
-class ReportsNotifier extends StateNotifier<List<CivicReport>> {
-  ReportsNotifier() : super(MockCity.seedReports());
+final filteredReportsProvider = Provider<List<CivicReport>>((ref) {
+  final reports = ref.watch(reportsProvider);
+  final filters = ref.watch(mapFiltersProvider);
+  if (!filters.isActive) return reports;
+  return [
+    for (final report in reports)
+      if (filters.matches(report)) report,
+  ];
+});
 
-  CivicReport? byId(String id) {
-    for (final report in state) {
-      if (report.id == id) return report;
-    }
-    return null;
-  }
-
-  void verify(String id, {required bool stillThere}) {
-    state = [
-      for (final report in state)
-        if (report.id == id)
-          report.copyWith(
-            confirmations: stillThere
-                ? report.confirmations + 1
-                : report.confirmations,
-            verification: stillThere
-                ? CgVerificationState.recentlyConfirmed
-                : CgVerificationState.unverified,
-            status: stillThere
-                ? CgReportMarkerStatus.confirmed
-                : CgReportMarkerStatus.active,
-          )
-        else
-          report,
-    ];
-  }
-
-  CivicReport addReport({
-    required ReportCategory category,
-    required CgSeverity severity,
-    String? description,
-  }) {
-    final report = CivicReport(
-      id: 'r${state.length + 1}_${DateTime.now().millisecondsSinceEpoch}',
-      categoryId: category.id,
-      categoryName: category.name,
-      iconKey: category.iconKey,
-      severity: severity,
-      lat: 0.50,
-      lng: 0.52,
-      reportedAt: DateTime.now(),
-      confirmations: 0,
-      distanceMeters: 20,
-      description: description,
-      reporterName: MockCity.profile.name,
-      reporterTrust: MockCity.profile.trust,
-    );
-    state = [report, ...state];
-    return report;
-  }
-
-  void addCreatedReport(CivicReport report) {
-    state = [report, ...state];
-  }
-}
+final reportsNotifierProvider = Provider<MapReportsController>(
+  (ref) => ref.read(mapReportsControllerProvider.notifier),
+);
 
 final selectedReportIdProvider = StateProvider<String?>((ref) => null);
 

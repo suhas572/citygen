@@ -37,4 +37,10 @@ return [
         ],
     ],
 
+    'discovery' => [
+        'default_radius_meters' => (int) env('CITYGEN_DISCOVERY_DEFAULT_RADIUS_METERS', 2000),
+        'max_radius_meters' => (int) env('CITYGEN_DISCOVERY_MAX_RADIUS_METERS', 10000),
+        'max_results' => (int) env('CITYGEN_DISCOVERY_MAX_RESULTS', 100),
+    ],
+
 ];

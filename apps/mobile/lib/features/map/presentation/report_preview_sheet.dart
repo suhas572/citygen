@@ -39,7 +39,7 @@ class ReportPreviewSheet extends ConsumerWidget {
         confirmations: report.confirmations,
         onYes: () {
           ref
-              .read(reportsProvider.notifier)
+              .read(reportsNotifierProvider)
               .verify(report.id, stillThere: true);
           ref.read(lastXpToastProvider.notifier).state = 5;
           Navigator.pop(context);
@@ -49,7 +49,7 @@ class ReportPreviewSheet extends ConsumerWidget {
         },
         onNo: () {
           ref
-              .read(reportsProvider.notifier)
+              .read(reportsNotifierProvider)
               .verify(report.id, stillThere: false);
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(

@@ -24,8 +24,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 9 | Backend-Configurable Report Categories | **Complete** |
 | 10 | Report Creation | **Complete** |
 | 11 | Media Pipeline | **Complete** |
-| 12 | Map Report Discovery | Next (awaiting approval) |
-| 13 | Report Details | Pending |
+| 12 | Map Report Discovery | **Complete** |
+| 13 | Report Details | Next (awaiting approval) |
 | 14 | Comments | Pending |
 | 15 | Community Verification | Pending |
 | 16 | Hazard Aging + Expiry | Pending |

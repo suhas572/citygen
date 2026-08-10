@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:citygen_mobile/core/accessibility/motion.dart';
 import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/core/location/user_position.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
+import 'package:citygen_mobile/features/map/application/map_reports_controller.dart';
 import 'package:citygen_mobile/features/map/presentation/citygen_map_view.dart';
+import 'package:citygen_mobile/features/map/presentation/map_filter_bar.dart';
 import 'package:citygen_mobile/features/map/presentation/report_preview_sheet.dart';
 import 'package:citygen_mobile/features/onboarding/location_primer_sheet.dart';
 import 'package:citygen_mobile/features/onboarding/welcome_sheet.dart';
@@ -34,11 +35,20 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
     });
   }
 
-  MapUiState _mapUiState(LocationSnapshot location, MapUiState manual) {
-    if (manual == MapUiState.offline || manual == MapUiState.empty) {
-      return manual;
+  MapUiState _mapUiState(
+    LocationSnapshot location,
+    MapUiState manual,
+    AsyncValue<List<CivicReport>> reportsAsync,
+  ) {
+    if (manual == MapUiState.offline) return MapUiState.offline;
+    if (manual == MapUiState.loading || reportsAsync.isLoading) {
+      return MapUiState.loading;
     }
-    if (manual == MapUiState.loading) return MapUiState.loading;
+
+    if (manual == MapUiState.empty ||
+        (reportsAsync.hasValue && reportsAsync.requireValue.isEmpty)) {
+      return MapUiState.empty;
+    }
 
     return switch (location.state) {
       LocationAccessState.locating || LocationAccessState.unknown =>
@@ -68,12 +78,21 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
     await recenterMapOnUser(ref);
   }
 
+  Future<void> _refreshReports() async {
+    ref.read(mapUiStateProvider.notifier).state = MapUiState.loading;
+    await ref.read(mapReportsControllerProvider.notifier).refresh();
+    if (mounted) {
+      ref.read(mapUiStateProvider.notifier).state = MapUiState.normal;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final reports = ref.watch(reportsProvider);
+    final reportsAsync = ref.watch(mapReportsControllerProvider);
+    final reports = ref.watch(filteredReportsProvider);
     final manualUi = ref.watch(mapUiStateProvider);
     final location = ref.watch(locationControllerProvider);
-    final ui = _mapUiState(location, manualUi);
+    final ui = _mapUiState(location, manualUi, reportsAsync);
     final xp = ref.watch(lastXpToastProvider);
     final selectedReportId = ref.watch(selectedReportIdProvider);
     final showMarkers = ui != MapUiState.empty && reports.isNotEmpty;
@@ -107,23 +126,7 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
                     const SizedBox(height: CgSpacing.sm),
                     _MapBanner(
                       state: ui,
-                      onRetry: () {
-                        ref.read(mapUiStateProvider.notifier).state =
-                            MapUiState.loading;
-                        ref.read(locationControllerProvider.notifier).refresh();
-                        Future<void>.delayed(
-                          cgDuration(
-                            context,
-                            const Duration(milliseconds: 600),
-                          ),
-                          () {
-                            if (mounted) {
-                              ref.read(mapUiStateProvider.notifier).state =
-                                  MapUiState.normal;
-                            }
-                          },
-                        );
-                      },
+                      onRetry: _refreshReports,
                       onEnableLocation: _handleEnableLocation,
                     ),
                   ],
@@ -133,6 +136,15 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
                   ],
                 ],
               ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: CgSizing.bottomNav + CgSpacing.md,
+            child: const SafeArea(
+              top: false,
+              child: MapFilterBar(),
             ),
           ),
           Positioned(
@@ -155,10 +167,7 @@ class _MapHomeScreenState extends ConsumerState<MapHomeScreen> {
                     'When something needs attention, it will show up on your map.',
                 icon: Icons.map_outlined,
                 actionLabel: 'Refresh',
-                onAction: () {
-                  ref.read(mapUiStateProvider.notifier).state =
-                      MapUiState.normal;
-                },
+                onAction: _refreshReports,
               ),
             ),
         ],

@@ -16,7 +16,8 @@ Greenfield product and technical foundations.
 **Phase 9 — Backend-Configurable Report Categories:** complete  
 **Phase 10 — Report Creation:** complete  
 **Phase 11 — Media Pipeline:** complete  
-**Phase 12 — Map Report Discovery:** awaiting approval
+**Phase 12 — Map Report Discovery:** complete  
+**Phase 13 — Report Details:** awaiting approval
 
 ## Index
 
@@ -67,4 +68,5 @@ Greenfield product and technical foundations.
 - [Phase 9 Report Categories](phase-9-report-categories.md)
 - [Phase 10 Report Creation](phase-10-report-creation.md)
 - [Phase 11 Media Pipeline](phase-11-media-pipeline.md)
+- [Phase 12 Map Report Discovery](phase-12-map-report-discovery.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

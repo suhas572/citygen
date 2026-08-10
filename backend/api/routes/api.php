@@ -37,6 +37,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/me/impact', ImpactController::class)->name('api.v1.me.impact');
 
         Route::post('/reports', [ReportController::class, 'store'])->name('api.v1.reports.store');
+        Route::get('/reports/nearby', [ReportController::class, 'nearby'])->name('api.v1.reports.nearby');
         Route::post('/reports/duplicate-check', [ReportController::class, 'checkDuplicates'])
             ->name('api.v1.reports.duplicate-check');
         Route::get('/reports/mine', [ReportController::class, 'mine'])->name('api.v1.reports.mine');

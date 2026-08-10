@@ -2,6 +2,7 @@
 
 namespace App\Services\Reports;
 
+use App\Enums\ReportSeverity;
 use App\Enums\ReportSource;
 use App\Enums\ReportStatus;
 use App\Enums\ReportVisibility;
@@ -72,6 +73,73 @@ final class ReportService
     }
 
     /**
+     * @param  array{
+     *     latitude: float,
+     *     longitude: float,
+     *     radius_meters?: int,
+     *     north?: float,
+     *     south?: float,
+     *     east?: float,
+     *     west?: float,
+     *     category_slugs?: list<string>,
+     *     severities?: list<string>
+     * }  $query
+     * @return Collection<int, Report>
+     */
+    public function discoverNearby(array $query): Collection
+    {
+        $latitude = (float) $query['latitude'];
+        $longitude = (float) $query['longitude'];
+        $radiusMeters = (int) ($query['radius_meters']
+            ?? config('citygen.discovery.default_radius_meters'));
+        $maxResults = (int) config('citygen.discovery.max_results');
+
+        $bounds = $this->resolveDiscoveryBounds($query, $latitude, $longitude, $radiusMeters);
+
+        $builder = Report::query()
+            ->with('category')
+            ->where('visibility', ReportVisibility::Public)
+            ->whereIn('status', [
+                ReportStatus::Reported,
+                ReportStatus::NeedsVerification,
+                ReportStatus::CommunityVerified,
+            ])
+            ->where(function ($query): void {
+                $query->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', now());
+            })
+            ->whereBetween('latitude', [$bounds['south'], $bounds['north']])
+            ->whereBetween('longitude', [$bounds['west'], $bounds['east']]);
+
+        if (! empty($query['category_slugs'])) {
+            $builder->whereHas('category', function ($categoryQuery) use ($query): void {
+                $categoryQuery->whereIn('slug', $query['category_slugs']);
+            });
+        }
+
+        if (! empty($query['severities'])) {
+            $builder->whereIn('severity', $query['severities']);
+        }
+
+        return $builder
+            ->get()
+            ->map(function (Report $report) use ($latitude, $longitude): Report {
+                $report->distance_meters = $this->distanceMeters(
+                    $latitude,
+                    $longitude,
+                    $report->latitude,
+                    $report->longitude,
+                );
+
+                return $report;
+            })
+            ->filter(fn (Report $report): bool => $report->distance_meters <= $radiusMeters)
+            ->sortBy('distance_meters')
+            ->take($maxResults)
+            ->values();
+    }
+
+    /**
      * @return Collection<int, Report>
      */
     public function findDuplicateCandidates(
@@ -137,6 +205,43 @@ final class ReportService
                 'media_attached' => ['A photo is required for this category.'],
             ]);
         }
+    }
+
+    /**
+     * @param  array{
+     *     north?: float,
+     *     south?: float,
+     *     east?: float,
+     *     west?: float
+     * }  $query
+     * @return array{north: float, south: float, east: float, west: float}
+     */
+    private function resolveDiscoveryBounds(
+        array $query,
+        float $latitude,
+        float $longitude,
+        int $radiusMeters,
+    ): array {
+        if (
+            isset($query['north'], $query['south'], $query['east'], $query['west'])
+        ) {
+            return [
+                'north' => (float) $query['north'],
+                'south' => (float) $query['south'],
+                'east' => (float) $query['east'],
+                'west' => (float) $query['west'],
+            ];
+        }
+
+        $latDelta = $radiusMeters / 111_320;
+        $lngDelta = $radiusMeters / (111_320 * max(cos(deg2rad($latitude)), 0.01));
+
+        return [
+            'north' => $latitude + $latDelta,
+            'south' => $latitude - $latDelta,
+            'east' => $longitude + $lngDelta,
+            'west' => $longitude - $lngDelta,
+        ];
     }
 
     private function distanceMeters(

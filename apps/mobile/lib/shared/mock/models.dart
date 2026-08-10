@@ -51,6 +51,8 @@ class CivicReport {
     required this.reportedAt,
     required this.confirmations,
     required this.distanceMeters,
+    this.latitude,
+    this.longitude,
     this.description,
     this.status = CgReportMarkerStatus.active,
     this.verification = CgVerificationState.unverified,
@@ -66,6 +68,8 @@ class CivicReport {
   final CgSeverity severity;
   final double lat;
   final double lng;
+  final double? latitude;
+  final double? longitude;
   final DateTime reportedAt;
   final int confirmations;
   final int distanceMeters;
@@ -90,6 +94,8 @@ class CivicReport {
     return '${(distanceMeters / 1000).toStringAsFixed(1)} km away';
   }
 
+  bool get usesRealCoordinates => latitude != null && longitude != null;
+
   CivicReport copyWith({
     int? confirmations,
     CgVerificationState? verification,
@@ -104,6 +110,8 @@ class CivicReport {
       severity: severity,
       lat: lat,
       lng: lng,
+      latitude: latitude,
+      longitude: longitude,
       reportedAt: reportedAt,
       confirmations: confirmations ?? this.confirmations,
       distanceMeters: distanceMeters,

@@ -105,6 +105,8 @@ class ReportRepository {
       severity: _severityFromApi(report.severity),
       lat: normalizedLat.clamp(0.0, 1.0),
       lng: normalizedLng.clamp(0.0, 1.0),
+      latitude: report.latitude,
+      longitude: report.longitude,
       reportedAt: report.createdAt ?? DateTime.now(),
       confirmations: 0,
       distanceMeters: 0,

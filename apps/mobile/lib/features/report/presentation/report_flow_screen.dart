@@ -182,7 +182,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
                       ref.read(reportsProvider).firstOrNull?.id;
                   if (reportId != null) {
                     ref
-                        .read(reportsProvider.notifier)
+                        .read(reportsNotifierProvider)
                         .verify(reportId, stillThere: true);
                   }
                   ref.read(lastXpToastProvider.notifier).state = 5;
@@ -327,9 +327,9 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
         reporterName: reporterName,
       );
 
-      ref.read(reportsProvider.notifier).addCreatedReport(mapReport);
+      ref.read(reportsNotifierProvider).addCreatedReport(mapReport);
     } catch (_) {
-      ref.read(reportsProvider.notifier).addReport(
+      ref.read(reportsNotifierProvider).addReport(
             category: _category!,
             severity: _severity!,
             description: _description.text.trim().isEmpty
