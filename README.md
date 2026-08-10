@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 0 — Product Foundation (complete documentation; no app code yet).
+**Current phase:** Phase 1 — Design System (complete).
 
-**Next:** Phase 1 — Design System (requires approval).
+**Next:** Phase 2 — High-Fidelity Citizen Prototype (requires approval).
 
 ---
 
