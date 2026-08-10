@@ -20,6 +20,10 @@ final class ReportService
 
     private const DUPLICATE_LOOKBACK_HOURS = 48;
 
+    public function __construct(
+        private readonly ReportConfidenceService $confidence,
+    ) {}
+
     /**
      * @param  array{
      *     category_slug: string,
@@ -68,6 +72,8 @@ final class ReportService
                 'note' => 'Report submitted by citizen.',
             ]);
 
+            $this->confidence->recalculate($report);
+
             return $report->fresh(['category', 'reporter', 'media']);
         });
     }
@@ -101,6 +107,7 @@ final class ReportService
                 $query->whereNull('expires_at')
                     ->orWhere('expires_at', '>', now());
             })
+            ->where('confidence', '>=', (int) config('citygen.confidence.discovery_min', 20))
             ->whereBetween('latitude', [$bounds['south'], $bounds['north']])
             ->whereBetween('longitude', [$bounds['west'], $bounds['east']]);
 

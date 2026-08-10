@@ -25,6 +25,7 @@ it('returns nearby public reports within radius', function () {
         'latitude' => 12.9716,
         'longitude' => 77.5946,
         'status' => ReportStatus::Reported,
+        'confidence' => 30,
     ]);
 
     Report::query()->create([
@@ -34,6 +35,7 @@ it('returns nearby public reports within radius', function () {
         'latitude' => 13.0,
         'longitude' => 78.0,
         'status' => ReportStatus::Reported,
+        'confidence' => 30,
     ]);
 
     $this->withToken($token)
@@ -100,6 +102,7 @@ it('filters nearby reports by category and severity', function () {
         'latitude' => 12.9716,
         'longitude' => 77.5946,
         'status' => ReportStatus::Reported,
+        'confidence' => 30,
     ]);
 
     Report::query()->create([
@@ -109,6 +112,7 @@ it('filters nearby reports by category and severity', function () {
         'latitude' => 12.97161,
         'longitude' => 77.59461,
         'status' => ReportStatus::Reported,
+        'confidence' => 30,
     ]);
 
     $this->withToken($token)

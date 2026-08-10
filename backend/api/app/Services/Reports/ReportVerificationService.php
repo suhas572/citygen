@@ -17,6 +17,7 @@ final class ReportVerificationService
 
     public function __construct(
         private readonly ReportService $reports,
+        private readonly ReportConfidenceService $confidence,
     ) {}
 
     /**
@@ -76,6 +77,8 @@ final class ReportVerificationService
         if ($response === VerificationResponse::StillThere) {
             $this->extendVerificationDueAt($report);
         }
+
+        $this->confidence->recalculate($report->fresh(['category', 'media', 'verifications']));
 
         return $verification;
     }

@@ -29,8 +29,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 14 | Comments | **Complete** |
 | 15 | Community Verification | **Complete** |
 | 16 | Hazard Aging + Expiry | **Complete** |
-| 17 | Confidence Engine | Next |
-| 18 | Duplicate Detection | Pending |
+| 17 | Confidence Engine | **Complete** |
+| 18 | Duplicate Detection | Next |
 | 19 | Destination Search | Pending |
 | 20 | Routing Foundation | Pending |
 | 21 | Route Hazard Evaluator | Pending |

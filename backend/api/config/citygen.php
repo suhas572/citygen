@@ -51,4 +51,15 @@ return [
         'community_threshold' => (int) env('CITYGEN_VERIFICATION_COMMUNITY_THRESHOLD', 3),
     ],
 
+    'confidence' => [
+        'base' => (int) env('CITYGEN_CONFIDENCE_BASE', 25),
+        'media_bonus' => (int) env('CITYGEN_CONFIDENCE_MEDIA_BONUS', 15),
+        'verification_bonus' => (int) env('CITYGEN_CONFIDENCE_VERIFICATION_BONUS', 10),
+        'verification_cap' => (int) env('CITYGEN_CONFIDENCE_VERIFICATION_CAP', 30),
+        'community_verified_bonus' => (int) env('CITYGEN_CONFIDENCE_COMMUNITY_VERIFIED_BONUS', 20),
+        'not_there_penalty' => (int) env('CITYGEN_CONFIDENCE_NOT_THERE_PENALTY', 8),
+        'max_age_decay' => (int) env('CITYGEN_CONFIDENCE_MAX_AGE_DECAY', 25),
+        'discovery_min' => (int) env('CITYGEN_CONFIDENCE_DISCOVERY_MIN', 20),
+    ],
+
 ];

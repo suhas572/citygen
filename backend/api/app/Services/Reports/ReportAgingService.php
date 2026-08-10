@@ -9,6 +9,9 @@ use Illuminate\Support\Collection;
 
 final class ReportAgingService
 {
+    public function __construct(
+        private readonly ReportConfidenceService $confidence,
+    ) {}
     /**
      * @return array{expired: int, revalidation_flagged: int}
      */
@@ -30,6 +33,7 @@ final class ReportAgingService
                 ReportStatus::Expired,
                 'Report expired after category lifetime.',
             );
+            $this->confidence->recalculate($report->fresh(['category', 'media', 'verifications']));
             $count++;
         });
 
@@ -59,6 +63,7 @@ final class ReportAgingService
                 'note' => 'Revalidation due based on category verification interval.',
             ]);
 
+            $this->confidence->recalculate($report->fresh(['category', 'media', 'verifications']));
             $count++;
         });
 
