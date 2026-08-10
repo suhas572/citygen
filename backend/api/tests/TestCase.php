@@ -2,8 +2,8 @@
 
 namespace Tests;
 
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
-use Illuminate\Session\Middleware\StartSession;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -11,6 +11,6 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        $this->withoutMiddleware(StartSession::class);
+        $this->seed(RolesAndPermissionsSeeder::class);
     }
 }

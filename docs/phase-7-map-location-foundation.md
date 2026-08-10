@@ -34,4 +34,4 @@ Android: set `GOOGLE_MAPS_API_KEY` in `gradle.properties` or env for release bui
 
 ## Next
 
-**PHASE 8 — ADMIN FOUNDATION + RBAC**
+**PHASE 9 — BACKEND-CONFIGURABLE REPORT CATEGORIES**

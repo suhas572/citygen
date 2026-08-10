@@ -12,7 +12,8 @@ Greenfield product and technical foundations.
 **Phase 5 — Authentication:** complete  
 **Phase 6 — User Profile Foundation:** complete  
 **Phase 7 — Map + Location Foundation:** complete  
-**Phase 8 — Admin Foundation + RBAC:** awaiting approval
+**Phase 8 — Admin Foundation + RBAC:** complete  
+**Phase 9 — Backend-Configurable Report Categories:** awaiting approval
 
 ## Index
 
@@ -59,4 +60,5 @@ Greenfield product and technical foundations.
 - [Phase 2 Citizen Prototype](phase-2-citizen-prototype.md)
 - [Phase 3 UX Polish](phase-3-ux-polish.md)
 - [Phase 4 Backend Foundation](phase-4-backend-foundation.md)
+- [Phase 8 Admin Foundation + RBAC](phase-8-admin-foundation-rbac.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

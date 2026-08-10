@@ -22,4 +22,10 @@ return [
         'apple_client_id' => env('APPLE_CLIENT_ID'),
     ],
 
+    'admin' => [
+        'guard' => 'admin',
+        'super_admin_email' => env('CITYGEN_SUPER_ADMIN_EMAIL'),
+        'super_admin_password' => env('CITYGEN_SUPER_ADMIN_PASSWORD'),
+    ],
+
 ];

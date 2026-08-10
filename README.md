@@ -43,7 +43,7 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 | Mobile | Flutter (Android + iOS) |
 | API | Laravel + MySQL |
 | Cache / queues | Redis (when justified) + Laravel queues |
-| Admin | Laravel-compatible separate web app (Filament planned) |
+| Admin | Filament panel at `/admin` (session auth, RBAC) |
 | Object storage | Abstraction (local/S3-compatible) |
 | Push | Abstraction (FCM / APNs via provider) |
 
@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 7 — Map + Location Foundation (complete).
+**Current phase:** Phase 8 — Admin Foundation + RBAC (complete).
 
-**Next:** Phase 8 — Admin Foundation + RBAC (requires approval).
+**Next:** Phase 9 — Backend-Configurable Report Categories (requires approval).
 
 ---
 

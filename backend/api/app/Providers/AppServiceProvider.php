@@ -5,11 +5,16 @@ namespace App\Providers;
 use App\Contracts\Auth\OtpSender;
 use App\Contracts\Auth\SocialIdentityVerifier;
 use App\Contracts\Storage\ObjectStorageGateway;
+use App\Models\User;
+use App\Services\Admin\AuditLogService;
+use App\Services\Admin\RoleAssignmentService;
 use App\Services\Auth\LogOtpSender;
 use App\Services\Auth\SocialIdentityVerifierService;
 use App\Services\Storage\LaravelObjectStorageGateway;
+use App\Support\Rbac\AdminRole;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,10 +30,19 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton(OtpSender::class, LogOtpSender::class);
         $this->app->singleton(SocialIdentityVerifier::class, SocialIdentityVerifierService::class);
+        $this->app->singleton(AuditLogService::class);
+        $this->app->singleton(RoleAssignmentService::class);
     }
 
     public function boot(): void
     {
+        Gate::before(function (User $user, string $ability): ?bool {
+            if ($user->hasRole(AdminRole::SUPER_ADMIN, 'admin')) {
+                return true;
+            }
+
+            return null;
+        });
         RateLimiter::for('auth', function (Request $request) {
             $key = $request->ip().'|'.$request->input('email', $request->input('phone', 'guest'));
 

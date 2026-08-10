@@ -37,4 +37,11 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function withAdminRole(string $role = 'admin'): static
+    {
+        return $this->afterCreating(function (User $user) use ($role): void {
+            $user->assignAdminRole($role);
+        });
+    }
 }

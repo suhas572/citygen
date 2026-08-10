@@ -20,8 +20,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 5 | Authentication | **Complete** |
 | 6 | User Profile Foundation | **Complete** |
 | 7 | Map + Location Foundation | **Complete** |
-| 8 | Admin Foundation + RBAC | Next (awaiting approval) |
-| 9 | Backend-Configurable Report Categories | Pending |
+| 8 | Admin Foundation + RBAC | **Complete** |
+| 9 | Backend-Configurable Report Categories | Next (awaiting approval) |
 | 10 | Report Creation | Pending |
 | 11 | Media Pipeline | Pending |
 | 12 | Map Report Discovery | Pending |
