@@ -5,7 +5,8 @@ Greenfield product and technical foundations.
 ## Phase status
 
 **Phase 0 — Product Foundation:** complete  
-**Phase 1 — Design System:** awaiting approval (do not start until approved)
+**Phase 1 — Design System:** complete  
+**Phase 2 — High-Fidelity Citizen Prototype:** awaiting approval
 
 ## Index
 
@@ -46,6 +47,7 @@ Greenfield product and technical foundations.
 - [Testing Strategy](testing/testing-strategy.md)
 - [Deployment Architecture](deployment/deployment-architecture.md)
 
-### Phase 0 checklist
-
-See [phase-0-foundation.md](phase-0-foundation.md).
+### Phase docs
+- [Phase 0 Foundation](phase-0-foundation.md)
+- [Phase 1 Design System](phase-1-design-system.md)
+- Visual identity: [../design/visual-identity.md](../design/visual-identity.md)
