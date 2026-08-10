@@ -1,12 +1,19 @@
 # Design Workspace
 
-Phase 1 will populate:
+CityGen visual system — **Civic Horizon**.
 
 | Path | Contents |
 |------|----------|
-| `tokens/` | Color, type, spacing, shape tokens (light/dark foundations) |
-| `components/` | Specs for PrimaryButton, ReportCard, SaferRouteCard, etc. |
-| `markers/` | Hazard marker system (category/severity/status) |
-| `prototype/` | References for high-fidelity prototype |
+| [visual-identity.md](visual-identity.md) | Brand essence, type, motion |
+| [tokens/](tokens/) | Semantic color/type/spacing tokens (`tokens.json`) |
+| [components/](components/) | Component inventory & rules |
+| [markers/](markers/) | Map marker & hazard visuals |
+| `prototype/` | Reserved for Phase 2 journey references |
 
-No production Flutter theme code until Phase 1 approval.
+Flutter implementation: `apps/mobile/lib/core/design/`
+
+Run the Phase 1 gallery:
+
+```bash
+cd apps/mobile && flutter run
+```

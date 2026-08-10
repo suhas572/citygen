@@ -1,11 +1,24 @@
 # Infrastructure
 
-Deployment and local ops assets land here in later phases.
+Local development and CI assets for CityGen.
 
-| Path | Planned contents |
-|------|------------------|
-| `docker/` | Compose for API, MySQL, Redis, MinIO |
-| `ci/` | GitHub Actions / CI workflows |
-| `scripts/` | Dev bootstrap, backup helpers |
+## Docker (local dependencies)
 
-Phase 0 only reserves structure; no production compose yet.
+```bash
+docker compose -f infrastructure/docker/docker-compose.yml up -d
+```
+
+Services: MySQL · Redis · MinIO (S3-compatible)
+
+## API bootstrap
+
+```bash
+./infrastructure/scripts/bootstrap-api.sh
+cd backend/api && php artisan serve --port=8080
+```
+
+Health: `GET http://localhost:8080/api/v1/health`
+
+## CI
+
+GitHub Actions workflow: `.github/workflows/api.yml`

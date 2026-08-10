@@ -12,12 +12,12 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 
 | Phase | Name | Status |
 |------:|------|--------|
-| 0 | Product Foundation | **Complete** (this documentation set) |
-| 1 | Design System | Next (awaiting approval) |
-| 2 | High-Fidelity Citizen Prototype | Pending |
-| 3 | UX Review & Polish | Pending |
-| 4 | Backend Foundation | Pending |
-| 5 | Authentication | Pending |
+| 0 | Product Foundation | **Complete** |
+| 1 | Design System | **Complete** |
+| 2 | High-Fidelity Citizen Prototype | **Complete** |
+| 3 | UX Review & Polish | **Complete** |
+| 4 | Backend Foundation | **Complete** |
+| 5 | Authentication | Next (awaiting approval) |
 | 6 | User Profile Foundation | Pending |
 | 7 | Map + Location Foundation | Pending |
 | 8 | Admin Foundation + RBAC | Pending |

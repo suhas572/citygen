@@ -1,0 +1,350 @@
+import 'package:citygen_mobile/core/design/tokens/cg_enums.dart';
+import 'package:citygen_mobile/shared/mock/models.dart';
+
+/// In-memory CityGen world for Phase 2 prototype journeys.
+abstract final class MockCity {
+  static final now = DateTime.now();
+
+  static const categories = <ReportCategory>[
+    ReportCategory(
+      id: 'pothole',
+      name: 'Pothole',
+      iconKey: 'pothole',
+      sortOrder: 1,
+      requiresMedia: true,
+      defaultSeverity: CgSeverity.high,
+    ),
+    ReportCategory(
+      id: 'flood',
+      name: 'Flooding',
+      iconKey: 'flood',
+      sortOrder: 2,
+      defaultSeverity: CgSeverity.critical,
+    ),
+    ReportCategory(
+      id: 'accident',
+      name: 'Accident',
+      iconKey: 'accident',
+      sortOrder: 3,
+      defaultSeverity: CgSeverity.high,
+    ),
+    ReportCategory(
+      id: 'garbage',
+      name: 'Garbage',
+      iconKey: 'garbage',
+      sortOrder: 4,
+      defaultSeverity: CgSeverity.low,
+    ),
+    ReportCategory(
+      id: 'streetlight',
+      name: 'Streetlight Failure',
+      iconKey: 'streetlight',
+      sortOrder: 5,
+      defaultSeverity: CgSeverity.medium,
+    ),
+    ReportCategory(
+      id: 'tree',
+      name: 'Fallen Tree',
+      iconKey: 'tree',
+      sortOrder: 6,
+      defaultSeverity: CgSeverity.high,
+    ),
+    ReportCategory(
+      id: 'construction',
+      name: 'Construction Hazard',
+      iconKey: 'construction',
+      sortOrder: 7,
+    ),
+    ReportCategory(id: 'other', name: 'Other', iconKey: 'other', sortOrder: 99),
+  ];
+
+  static List<CivicReport> seedReports() => [
+    CivicReport(
+      id: 'r1',
+      categoryId: 'pothole',
+      categoryName: 'Pothole',
+      iconKey: 'pothole',
+      severity: CgSeverity.high,
+      lat: 0.42,
+      lng: 0.55,
+      reportedAt: now.subtract(const Duration(minutes: 18)),
+      confirmations: 12,
+      distanceMeters: 250,
+      description: 'Deep pothole in the left lane. Stay right.',
+      verification: CgVerificationState.communityConfirmed,
+      status: CgReportMarkerStatus.confirmed,
+      reporterName: 'Ravi',
+      reporterTrust: CgTrustTier.trusted,
+      comments: [
+        ReportComment(
+          id: 'c1',
+          author: 'Priya',
+          body: 'Still there this morning — large hole.',
+          createdAt: now.subtract(const Duration(minutes: 40)),
+        ),
+      ],
+    ),
+    CivicReport(
+      id: 'r2',
+      categoryId: 'flood',
+      categoryName: 'Flooding',
+      iconKey: 'flood',
+      severity: CgSeverity.critical,
+      lat: 0.62,
+      lng: 0.38,
+      reportedAt: now.subtract(const Duration(minutes: 45)),
+      confirmations: 8,
+      distanceMeters: 600,
+      description: 'Knee-deep water near the underpass.',
+      verification: CgVerificationState.recentlyConfirmed,
+      status: CgReportMarkerStatus.needsVerification,
+      reporterName: 'Arjun',
+      reporterTrust: CgTrustTier.reliable,
+    ),
+    CivicReport(
+      id: 'r3',
+      categoryId: 'garbage',
+      categoryName: 'Garbage',
+      iconKey: 'garbage',
+      severity: CgSeverity.low,
+      lat: 0.28,
+      lng: 0.30,
+      reportedAt: now.subtract(const Duration(hours: 3)),
+      confirmations: 2,
+      distanceMeters: 120,
+      reporterName: 'Meera',
+    ),
+    CivicReport(
+      id: 'r4',
+      categoryId: 'accident',
+      categoryName: 'Accident',
+      iconKey: 'accident',
+      severity: CgSeverity.critical,
+      lat: 0.70,
+      lng: 0.72,
+      reportedAt: now.subtract(const Duration(minutes: 8)),
+      confirmations: 5,
+      distanceMeters: 900,
+      description: 'Two-vehicle collision. Lane partially blocked.',
+      verification: CgVerificationState.communityConfirmed,
+      status: CgReportMarkerStatus.confirmed,
+      reporterName: 'Kiran',
+      reporterTrust: CgTrustTier.highlyTrusted,
+    ),
+    CivicReport(
+      id: 'r5',
+      categoryId: 'streetlight',
+      categoryName: 'Streetlight Failure',
+      iconKey: 'streetlight',
+      severity: CgSeverity.medium,
+      lat: 0.35,
+      lng: 0.78,
+      reportedAt: now.subtract(const Duration(hours: 20)),
+      confirmations: 0,
+      distanceMeters: 340,
+      reporterName: 'Dev',
+      reporterTrust: CgTrustTier.newbie,
+    ),
+    CivicReport(
+      id: 'r6',
+      categoryId: 'tree',
+      categoryName: 'Fallen Tree',
+      iconKey: 'tree',
+      severity: CgSeverity.high,
+      lat: 0.52,
+      lng: 0.22,
+      reportedAt: now.subtract(const Duration(hours: 2)),
+      confirmations: 4,
+      distanceMeters: 480,
+      verification: CgVerificationState.communityConfirmed,
+      status: CgReportMarkerStatus.confirmed,
+      reporterName: 'Sana',
+      reporterTrust: CgTrustTier.trusted,
+    ),
+  ];
+
+  static const places = <PlaceSuggestion>[
+    PlaceSuggestion(
+      id: 'p1',
+      name: 'City Hospital',
+      subtitle: 'MG Road',
+      lat: 0.80,
+      lng: 0.70,
+    ),
+    PlaceSuggestion(
+      id: 'p2',
+      name: 'Central Station',
+      subtitle: 'Railway Area',
+      lat: 0.75,
+      lng: 0.40,
+    ),
+    PlaceSuggestion(
+      id: 'p3',
+      name: 'Lake Park',
+      subtitle: 'North Lake',
+      lat: 0.25,
+      lng: 0.65,
+    ),
+    PlaceSuggestion(
+      id: 'p4',
+      name: 'Tech Hub',
+      subtitle: 'IT Corridor',
+      lat: 0.88,
+      lng: 0.55,
+    ),
+  ];
+
+  static const recentDestinations = <PlaceSuggestion>[
+    PlaceSuggestion(
+      id: 'p2',
+      name: 'Central Station',
+      subtitle: 'Recent',
+      lat: 0.75,
+      lng: 0.40,
+    ),
+    PlaceSuggestion(
+      id: 'p1',
+      name: 'City Hospital',
+      subtitle: 'Recent',
+      lat: 0.80,
+      lng: 0.70,
+    ),
+  ];
+
+  static List<RouteCandidate> routesTo(PlaceSuggestion place) => [
+    RouteCandidate(
+      id: 'fast',
+      label: 'Fastest',
+      durationMinutes: 20,
+      distanceKm: 8.4,
+      hazardCount: 3,
+      isSafer: false,
+      polyline: [
+        OffsetPoint(0.5, 0.5),
+        OffsetPoint(0.58, 0.48),
+        OffsetPoint(0.66, 0.55),
+        OffsetPoint(0.74, 0.62),
+        OffsetPoint(place.lng, place.lat),
+      ],
+    ),
+    RouteCandidate(
+      id: 'safer',
+      label: 'Safer',
+      durationMinutes: 23,
+      distanceKm: 9.1,
+      hazardCount: 0,
+      isSafer: true,
+      polyline: [
+        OffsetPoint(0.5, 0.5),
+        OffsetPoint(0.48, 0.58),
+        OffsetPoint(0.55, 0.68),
+        OffsetPoint(0.68, 0.72),
+        OffsetPoint(place.lng, place.lat),
+      ],
+    ),
+  ];
+
+  static List<ActivityItem> activity() => [
+    ActivityItem(
+      id: 'a1',
+      title: 'Is this still there?',
+      subtitle: 'Flooding · 600 m away',
+      createdAt: now.subtract(const Duration(minutes: 12)),
+      kind: ActivityKind.verificationRequest,
+    ),
+    ActivityItem(
+      id: 'a2',
+      title: 'Your pothole report was confirmed',
+      subtitle: '12 people confirmed · +5 XP',
+      createdAt: now.subtract(const Duration(hours: 1)),
+      kind: ActivityKind.myReport,
+    ),
+    ActivityItem(
+      id: 'a3',
+      title: 'Badge unlocked',
+      subtitle: 'Road Guardian',
+      createdAt: now.subtract(const Duration(hours: 5)),
+      kind: ActivityKind.achievement,
+    ),
+    ActivityItem(
+      id: 'a4',
+      title: 'Streetlight marked in progress',
+      subtitle: 'Sent to Department',
+      createdAt: now.subtract(const Duration(days: 1)),
+      kind: ActivityKind.resolution,
+    ),
+    ActivityItem(
+      id: 'a5',
+      title: 'New comment on your report',
+      subtitle: '“Stay left near the curve.”',
+      createdAt: now.subtract(const Duration(days: 1)),
+      kind: ActivityKind.comment,
+    ),
+  ];
+
+  static const profile = UserProfile(
+    name: 'Alex Citizen',
+    trust: CgTrustTier.trusted,
+    levelName: 'Guardian',
+    levelNumber: 4,
+    xp: 1240,
+    xpToNext: 260,
+    progress: 0.82,
+    reportsCount: 12,
+    verificationsCount: 38,
+    resolvedCount: 7,
+    peopleHelped: 146,
+    leaderboardRank: 18,
+    badges: [
+      BadgeInfo(
+        id: 'b1',
+        name: 'First Report',
+        description: 'Submitted your first report.',
+        earned: true,
+      ),
+      BadgeInfo(
+        id: 'b2',
+        name: 'Watchful Eye',
+        description: 'Verified 10 nearby reports.',
+        earned: true,
+      ),
+      BadgeInfo(
+        id: 'b3',
+        name: 'Road Guardian',
+        description: 'Helped report 10 verified road hazards.',
+        earned: true,
+      ),
+      BadgeInfo(
+        id: 'b4',
+        name: 'Community Helper',
+        description: 'Received 25 confirmations.',
+        earned: true,
+      ),
+      BadgeInfo(
+        id: 'b5',
+        name: 'Local Hero',
+        description: 'Helped resolve 5 issues.',
+        earned: false,
+      ),
+      BadgeInfo(
+        id: 'b6',
+        name: 'City Champion',
+        description: 'Reach Level 5.',
+        earned: false,
+      ),
+    ],
+  );
+
+  static const leaderboard = <LeaderboardEntry>[
+    LeaderboardEntry(rank: 1, name: 'Ravi', xp: 840),
+    LeaderboardEntry(rank: 2, name: 'Priya', xp: 720),
+    LeaderboardEntry(rank: 3, name: 'Arjun', xp: 680),
+    LeaderboardEntry(
+      rank: 4,
+      name: 'Alex Citizen',
+      xp: 610,
+      isCurrentUser: true,
+    ),
+    LeaderboardEntry(rank: 5, name: 'Meera', xp: 540),
+  ];
+}
