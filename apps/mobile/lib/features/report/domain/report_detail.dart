@@ -91,6 +91,30 @@ class ReportDetail {
     return '${(meters / 1000).toStringAsFixed(1)} km away';
   }
 
+  ReportDetail copyWith({
+    List<ReportComment>? comments,
+  }) {
+    return ReportDetail(
+      uuid: uuid,
+      categoryId: categoryId,
+      categoryName: categoryName,
+      iconKey: iconKey,
+      severity: severity,
+      status: status,
+      citizenStatusLabel: citizenStatusLabel,
+      latitude: latitude,
+      longitude: longitude,
+      reportedAt: reportedAt,
+      reporterDisplayName: reporterDisplayName,
+      description: description,
+      distanceMeters: distanceMeters,
+      media: media,
+      confirmations: confirmations,
+      verification: verification,
+      comments: comments ?? this.comments,
+    );
+  }
+
   factory ReportDetail.fromJson(Map<String, dynamic> json) {
     final category = json['category'] as Map<String, dynamic>? ?? {};
     final location = json['location'] as Map<String, dynamic>? ?? {};
@@ -115,6 +139,10 @@ class ReportDetail {
       reporterDisplayName:
           reporter['display_name'] as String? ?? 'Citizen',
       media: media.map(ReportMediaDetail.fromJson).toList(growable: false),
+      comments: (json['comments'] as List<dynamic>? ?? [])
+          .cast<Map<String, dynamic>>()
+          .map(ReportComment.fromJson)
+          .toList(growable: false),
     );
   }
 

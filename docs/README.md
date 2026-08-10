@@ -18,7 +18,8 @@ Greenfield product and technical foundations.
 **Phase 11 — Media Pipeline:** complete  
 **Phase 12 — Map Report Discovery:** complete  
 **Phase 13 — Report Details:** complete  
-**Phase 14 — Comments:** awaiting approval
+**Phase 14 — Comments:** complete  
+**Phase 15 — Community Verification:** awaiting approval
 
 ## Index
 
@@ -71,4 +72,5 @@ Greenfield product and technical foundations.
 - [Phase 11 Media Pipeline](phase-11-media-pipeline.md)
 - [Phase 12 Map Report Discovery](phase-12-map-report-discovery.md)
 - [Phase 13 Report Details](phase-13-report-details.md)
+- [Phase 14 Comments](phase-14-comments.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

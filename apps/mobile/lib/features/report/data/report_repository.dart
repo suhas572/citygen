@@ -48,6 +48,49 @@ class ReportRepository {
     );
   }
 
+  Future<List<ReportComment>> fetchComments(String reportUuid) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/reports/$reportUuid/comments',
+    );
+
+    final items = (response.data?['data'] as List<dynamic>? ?? [])
+        .cast<Map<String, dynamic>>();
+
+    return items.map(ReportComment.fromJson).toList(growable: false);
+  }
+
+  Future<ReportComment> createComment({
+    required String reportUuid,
+    required String body,
+  }) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/reports/$reportUuid/comments',
+      data: {'body': body},
+    );
+
+    return ReportComment.fromJson(
+      response.data?['data'] as Map<String, dynamic>,
+    );
+  }
+
+  Future<ReportComment> updateComment({
+    required String commentUuid,
+    required String body,
+  }) async {
+    final response = await _dio.patch<Map<String, dynamic>>(
+      '/comments/$commentUuid',
+      data: {'body': body},
+    );
+
+    return ReportComment.fromJson(
+      response.data?['data'] as Map<String, dynamic>,
+    );
+  }
+
+  Future<void> deleteComment(String commentUuid) async {
+    await _dio.delete<void>('/comments/$commentUuid');
+  }
+
   Future<SubmittedReport> createReport({
     required String categorySlug,
     required CgSeverity severity,

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
+use App\Http\Controllers\Api\V1\ReportCommentController;
 use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\ReportMediaController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,14 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.reports.duplicate-check');
         Route::get('/reports/mine', [ReportController::class, 'mine'])->name('api.v1.reports.mine');
         Route::get('/reports/{report}', [ReportController::class, 'show'])->name('api.v1.reports.show');
+        Route::get('/reports/{report}/comments', [ReportCommentController::class, 'index'])
+            ->name('api.v1.reports.comments.index');
+        Route::post('/reports/{report}/comments', [ReportCommentController::class, 'store'])
+            ->name('api.v1.reports.comments.store');
+        Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
+            ->name('api.v1.comments.update');
+        Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])
+            ->name('api.v1.comments.destroy');
         Route::post('/reports/{report}/media', [ReportMediaController::class, 'store'])
             ->name('api.v1.reports.media.store');
         Route::get('/reports/{report}/media', [ReportMediaController::class, 'index'])

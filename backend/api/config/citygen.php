@@ -43,4 +43,8 @@ return [
         'max_results' => (int) env('CITYGEN_DISCOVERY_MAX_RESULTS', 100),
     ],
 
+    'comments' => [
+        'max_length' => (int) env('CITYGEN_COMMENT_MAX_LENGTH', 1000),
+    ],
+
 ];

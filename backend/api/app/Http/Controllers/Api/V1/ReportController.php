@@ -74,6 +74,10 @@ class ReportController extends Controller
         $report->load([
             'category',
             'reporter.profile',
+            'comments' => fn ($query) => $query
+                ->with(['author.profile'])
+                ->whereNull('parent_id')
+                ->oldest(),
             'media' => fn ($query) => $query
                 ->where('processing_state', MediaProcessingState::Ready)
                 ->whereNotIn('moderation_state', [

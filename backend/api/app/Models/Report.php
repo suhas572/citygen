@@ -49,4 +49,9 @@ class Report extends BaseModel
     {
         return $this->hasMany(ReportMedia::class);
     }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(ReportComment::class);
+    }
 }

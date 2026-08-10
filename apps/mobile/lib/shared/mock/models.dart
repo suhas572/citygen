@@ -131,6 +131,7 @@ class ReportComment {
     required this.author,
     required this.body,
     required this.createdAt,
+    this.authorId,
     this.isOfficial = false,
   });
 
@@ -138,7 +139,22 @@ class ReportComment {
   final String author;
   final String body;
   final DateTime createdAt;
+  final String? authorId;
   final bool isOfficial;
+
+  factory ReportComment.fromJson(Map<String, dynamic> json) {
+    final author = json['author'] as Map<String, dynamic>? ?? {};
+
+    return ReportComment(
+      id: json['uuid'] as String,
+      author: author['display_name'] as String? ?? 'Citizen',
+      body: json['body'] as String,
+      createdAt: DateTime.tryParse(json['created_at'] as String? ?? '') ??
+          DateTime.now(),
+      authorId: author['uuid'] as String?,
+      isOfficial: json['is_official'] as bool? ?? false,
+    );
+  }
 }
 
 class PlaceSuggestion {

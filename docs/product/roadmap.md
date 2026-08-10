@@ -26,8 +26,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 11 | Media Pipeline | **Complete** |
 | 12 | Map Report Discovery | **Complete** |
 | 13 | Report Details | **Complete** |
-| 14 | Comments | Next (awaiting approval) |
-| 15 | Community Verification | Pending |
+| 14 | Comments | **Complete** |
+| 15 | Community Verification | Next (awaiting approval) |
 | 16 | Hazard Aging + Expiry | Pending |
 | 17 | Confidence Engine | Pending |
 | 18 | Duplicate Detection | Pending |

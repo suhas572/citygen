@@ -34,4 +34,4 @@ Authorization: Bearer <token>
 
 ## Next
 
-**PHASE 14 — COMMENTS**
+**PHASE 15 — COMMUNITY VERIFICATION**
