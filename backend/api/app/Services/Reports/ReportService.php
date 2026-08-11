@@ -11,6 +11,7 @@ use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\ReportStatusHistory;
 use App\Models\User;
+use App\Services\Reputation\ReputationService;
 use App\Services\Rewards\XpService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +25,7 @@ final class ReportService
         private readonly ReportConfidenceService $confidence,
         private readonly DuplicateReportDetector $duplicates,
         private readonly XpService $xp,
+        private readonly ReputationService $reputation,
     ) {}
 
     public function lastXpAwarded(): int
@@ -96,6 +98,7 @@ final class ReportService
                 "report_created:{$report->id}",
             );
             $this->lastXpAwarded = $entry?->amount ?? 0;
+            $this->reputation->recalculate($reporter);
 
             return $report->fresh(['category', 'reporter', 'media']);
         });

@@ -6,11 +6,17 @@ use App\Enums\ReportStatus;
 use App\Enums\VerificationResponse;
 use App\Models\Report;
 
+use App\Services\Reputation\ReputationService;
+
 final class ReportConfidenceService
 {
+    public function __construct(
+        private readonly ReputationService $reputation,
+    ) {}
+
     public function recalculate(Report $report): int
     {
-        $report->loadMissing(['category', 'media', 'verifications']);
+        $report->loadMissing(['category', 'media', 'verifications', 'reporter']);
 
         $score = $this->calculate($report);
         $report->update(['confidence' => $score]);
@@ -47,6 +53,10 @@ final class ReportConfidenceService
 
         if ($report->status === ReportStatus::CommunityVerified) {
             $score += (int) $config['community_verified_bonus'];
+        }
+
+        if ($report->reporter !== null) {
+            $score += $this->reputation->reporterConfidenceBonus($report->reporter);
         }
 
         $lifetimeHours = $report->category?->lifetime_hours;

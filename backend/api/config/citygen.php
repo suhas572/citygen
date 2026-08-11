@@ -87,4 +87,20 @@ return [
         'daily_cap' => (int) env('CITYGEN_XP_DAILY_CAP', 200),
     ],
 
+    'reputation' => [
+        'reporter_confidence_bonus_max' => (int) env('CITYGEN_REPUTATION_REPORTER_CONFIDENCE_BONUS_MAX', 10),
+        'weights' => [
+            'report_created' => (int) env('CITYGEN_REPUTATION_WEIGHT_REPORT', 3),
+            'verification_submitted' => (int) env('CITYGEN_REPUTATION_WEIGHT_VERIFICATION', 2),
+            'helpful_verification' => (int) env('CITYGEN_REPUTATION_WEIGHT_HELPFUL_VERIFICATION', 1),
+            'community_verified_report' => (int) env('CITYGEN_REPUTATION_WEIGHT_COMMUNITY_VERIFIED', 5),
+            'resolved_report' => (int) env('CITYGEN_REPUTATION_WEIGHT_RESOLVED', 8),
+        ],
+        'tiers' => [
+            'reliable' => (int) env('CITYGEN_REPUTATION_TIER_RELIABLE', 25),
+            'trusted' => (int) env('CITYGEN_REPUTATION_TIER_TRUSTED', 50),
+            'highly_trusted' => (int) env('CITYGEN_REPUTATION_TIER_HIGHLY_TRUSTED', 75),
+        ],
+    ],
+
 ];

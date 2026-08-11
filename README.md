@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 26 — XP + Levels (complete).
+**Current phase:** Phase 27 — Reputation (complete).
 
-**Next:** Phase 27 — Reputation.
+**Next:** Phase 28 — Badges.
 
 ---
 

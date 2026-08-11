@@ -51,6 +51,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Report::class, 'reporter_id');
     }
 
+    public function reputation(): HasOne
+    {
+        return $this->hasOne(UserReputation::class);
+    }
+
     public function hasProvider(AuthProviderType $provider): bool
     {
         return $this->authProviders()

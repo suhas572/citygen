@@ -69,6 +69,23 @@ class CitizenAccount {
   }
 }
 
+class CitizenReputation {
+  const CitizenReputation({
+    required this.score,
+    required this.tier,
+  });
+
+  final int score;
+  final String tier;
+
+  factory CitizenReputation.fromJson(Map<String, dynamic> json) {
+    return CitizenReputation(
+      score: json['score'] as int? ?? 0,
+      tier: json['tier'] as String? ?? 'newbie',
+    );
+  }
+}
+
 class CitizenImpact {
   const CitizenImpact({
     required this.reportsCount,
@@ -82,6 +99,7 @@ class CitizenImpact {
     required this.xpToNext,
     required this.progress,
     this.leaderboardRank,
+    this.reputation,
   });
 
   final int reportsCount;
@@ -95,9 +113,11 @@ class CitizenImpact {
   final int xpToNext;
   final double progress;
   final int? leaderboardRank;
+  final CitizenReputation? reputation;
 
   factory CitizenImpact.fromJson(Map<String, dynamic> json) {
     final level = json['level'] as Map<String, dynamic>? ?? {};
+    final reputationJson = json['reputation'] as Map<String, dynamic>?;
 
     return CitizenImpact(
       reportsCount: json['reports_count'] as int? ?? 0,
@@ -111,6 +131,9 @@ class CitizenImpact {
       xpToNext: level['xp_to_next'] as int? ?? 100,
       progress: (level['progress'] as num?)?.toDouble() ?? 0,
       leaderboardRank: json['leaderboard_rank'] as int?,
+      reputation: reputationJson == null
+          ? null
+          : CitizenReputation.fromJson(reputationJson),
     );
   }
 }

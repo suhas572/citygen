@@ -7,6 +7,7 @@ use App\Enums\VerificationResponse;
 use App\Models\ReportVerification;
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Services\Reputation\ReputationService;
 use App\Services\Rewards\XpService;
 use Illuminate\Support\Facades\DB;
 
@@ -14,6 +15,7 @@ final class ProfileService
 {
     public function __construct(
         private readonly XpService $xp,
+        private readonly ReputationService $reputation,
     ) {}
 
     public function ensureProfile(User $user): UserProfile
@@ -67,13 +69,18 @@ final class ProfileService
             ->count();
 
         $level = $this->xp->levelSummary($user);
+        $reputation = $this->reputation->forUser($user);
 
         return [
             'reports_count' => $reportsCount,
             'verifications_count' => $verificationsCount,
             'resolved_count' => $resolvedCount,
             'people_helped' => $peopleHelped,
-            'trust_label' => 'New citizen',
+            'trust_label' => $reputation->trust_label,
+            'reputation' => [
+                'score' => $reputation->score,
+                'tier' => $reputation->tier->value,
+            ],
             'level' => [
                 'number' => $level['number'],
                 'name' => $level['name'],
