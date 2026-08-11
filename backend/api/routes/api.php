@@ -7,9 +7,12 @@ use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\DevicePushTokenController;
 use App\Http\Controllers\Api\V1\NavigationPlaceController;
 use App\Http\Controllers\Api\V1\NavigationRouteController;
 use App\Http\Controllers\Api\V1\NavigationSessionController;
+use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\NotificationPreferenceController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
 use App\Http\Controllers\Api\V1\ReportCommentController;
@@ -75,6 +78,16 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.navigation.sessions.hazards-ahead');
         Route::patch('/navigation/sessions/{session}', [NavigationSessionController::class, 'end'])
             ->name('api.v1.navigation.sessions.end');
+        Route::get('/notifications', [NotificationController::class, 'index'])
+            ->name('api.v1.notifications.index');
+        Route::post('/notifications/read', [NotificationController::class, 'markRead'])
+            ->name('api.v1.notifications.read');
+        Route::get('/notification-preferences', [NotificationPreferenceController::class, 'show'])
+            ->name('api.v1.notification-preferences.show');
+        Route::patch('/notification-preferences', [NotificationPreferenceController::class, 'update'])
+            ->name('api.v1.notification-preferences.update');
+        Route::post('/devices/push-tokens', [DevicePushTokenController::class, 'store'])
+            ->name('api.v1.devices.push-tokens.store');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])

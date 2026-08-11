@@ -3,15 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/design/design.dart';
+import 'package:citygen_mobile/features/map/application/map_reports_controller.dart';
+import 'package:citygen_mobile/features/notifications/application/notifications_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
-import 'package:citygen_mobile/shared/mock/providers.dart';
 
 class ActivityScreen extends ConsumerWidget {
   const ActivityScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final items = ref.watch(activityProvider);
+    final items = ref.watch(notificationsControllerProvider).valueOrNull ?? const [];
     final colors = context.cgColors;
 
     return Scaffold(
@@ -44,7 +45,9 @@ class ActivityScreen extends ConsumerWidget {
                   onTap: () {
                     if (item.kind == ActivityKind.verificationRequest ||
                         item.kind == ActivityKind.myReport) {
-                      final reports = ref.read(reportsProvider);
+                      final reports =
+                          ref.read(mapReportsControllerProvider).valueOrNull ??
+                          const [];
                       if (reports.isNotEmpty) {
                         context.push('/reports/${reports.first.id}');
                       }

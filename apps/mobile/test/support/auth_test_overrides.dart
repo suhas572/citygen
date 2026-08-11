@@ -12,6 +12,7 @@ import 'package:citygen_mobile/features/map/application/map_reports_controller.d
 import 'package:citygen_mobile/features/navigation/application/destination_search_controller.dart';
 import 'package:citygen_mobile/features/navigation/application/navigation_repository_provider.dart';
 import 'package:citygen_mobile/features/navigation/application/recent_destinations_controller.dart';
+import 'package:citygen_mobile/features/notifications/application/notifications_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/profile/domain/citizen_profile.dart';
 import 'package:citygen_mobile/features/report/application/categories_controller.dart';
@@ -78,6 +79,16 @@ class UnauthenticatedAuthController extends AuthController {
   Future<void> bootstrap() async {
     state = const AuthState(status: AuthStatus.unauthenticated);
   }
+}
+
+class TestNotificationsController extends NotificationsController {
+  @override
+  Future<List<ActivityItem>> build() async {
+    return List.unmodifiable(MockCity.activity());
+  }
+
+  @override
+  Future<void> refresh() async {}
 }
 
 class TestProfileController extends ProfileController {
@@ -225,6 +236,9 @@ List<Override> authenticatedAppOverrides() {
     ),
     navigationRepositoryProvider.overrideWith(
       (ref) => TestNavigationRepository(),
+    ),
+    notificationsControllerProvider.overrideWith(
+      TestNotificationsController.new,
     ),
     locationPrimerSeenProvider.overrideWith((ref) => true),
   ];

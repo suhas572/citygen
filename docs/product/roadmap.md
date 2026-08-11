@@ -37,8 +37,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 22 | Alternative Routes + Safer Route Selector | **Complete** |
 | 23 | Active Navigation | **Complete** |
 | 24 | Live Hazard Warnings + Rerouting | **Complete** |
-| 25 | Notifications | Next |
-| 26 | XP + Levels | Pending |
+| 25 | Notifications | **Complete** |
+| 26 | XP + Levels | Next |
 | 27 | Reputation | Pending |
 | 28 | Badges | Pending |
 | 29 | Leaderboard + Your Impact | Pending |

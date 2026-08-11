@@ -8,6 +8,7 @@ use App\Models\Report;
 use App\Models\ReportStatusHistory;
 use App\Models\ReportVerification;
 use App\Models\User;
+use App\Services\Notifications\NotificationDispatcher;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -18,6 +19,7 @@ final class ReportVerificationService
     public function __construct(
         private readonly ReportService $reports,
         private readonly ReportConfidenceService $confidence,
+        private readonly NotificationDispatcher $notifications,
     ) {}
 
     /**
@@ -79,6 +81,8 @@ final class ReportVerificationService
         }
 
         $this->confidence->recalculate($report->fresh(['category', 'media', 'verifications']));
+
+        $this->notifications->verificationOnReport($report->fresh(), $verifier);
 
         return $verification;
     }

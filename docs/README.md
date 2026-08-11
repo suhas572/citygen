@@ -28,7 +28,8 @@ Greenfield product and technical foundations.
 **Phase 22 — Safer Route Selector:** complete  
 **Phase 23 — Active Navigation:** complete  
 **Phase 24 — Live Hazard Warnings + Rerouting:** complete  
-**Phase 25 — Notifications:** in progress
+**Phase 25 — Notifications:** complete  
+**Phase 26 — XP + Levels:** in progress
 
 ## Index
 
@@ -92,4 +93,5 @@ Greenfield product and technical foundations.
 - [Phase 22 Safer Route Selector](phase-22-safer-route-selector.md)
 - [Phase 23 Active Navigation](phase-23-active-navigation.md)
 - [Phase 24 Live Hazard Warnings + Rerouting](phase-24-live-hazard-warnings.md)
+- [Phase 25 Notifications](phase-25-notifications.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

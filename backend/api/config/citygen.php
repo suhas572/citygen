@@ -76,4 +76,8 @@ return [
         'hazard_warning_cooldown_seconds' => (int) env('CITYGEN_NAVIGATION_HAZARD_COOLDOWN_SECONDS', 120),
     ],
 
+    'notifications' => [
+        'list_limit' => (int) env('CITYGEN_NOTIFICATIONS_LIST_LIMIT', 50),
+    ],
+
 ];

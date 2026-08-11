@@ -5,6 +5,7 @@ namespace App\Services\Reports;
 use App\Models\Report;
 use App\Models\ReportComment;
 use App\Models\User;
+use App\Services\Notifications\NotificationDispatcher;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
@@ -12,6 +13,7 @@ final class ReportCommentService
 {
     public function __construct(
         private readonly ReportService $reports,
+        private readonly NotificationDispatcher $notifications,
     ) {}
 
     /**
@@ -33,11 +35,15 @@ final class ReportCommentService
         $this->reports->findVisibleReport($author, $report);
         $this->validateBody($body);
 
-        return ReportComment::query()->create([
+        $comment = ReportComment::query()->create([
             'report_id' => $report->id,
             'author_id' => $author->id,
             'body' => trim($body),
         ])->load(['author.profile']);
+
+        $this->notifications->commentOnReport($comment);
+
+        return $comment;
     }
 
     public function update(User $author, ReportComment $comment, string $body): ReportComment

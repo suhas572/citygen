@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 24 — Live Hazard Warnings + Rerouting (complete).
+**Current phase:** Phase 25 — Notifications (complete).
 
-**Next:** Phase 25 — Notifications.
+**Next:** Phase 26 — XP + Levels.
 
 ---
 
