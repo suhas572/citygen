@@ -2,11 +2,13 @@
 
 namespace App\Services\Profile;
 
+use App\Enums\LeaderboardPeriod;
 use App\Enums\ReportStatus;
 use App\Enums\VerificationResponse;
 use App\Models\ReportVerification;
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Services\Leaderboards\LeaderboardService;
 use App\Services\Reputation\ReputationService;
 use App\Services\Rewards\XpService;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +18,7 @@ final class ProfileService
     public function __construct(
         private readonly XpService $xp,
         private readonly ReputationService $reputation,
+        private readonly LeaderboardService $leaderboards,
     ) {}
 
     public function ensureProfile(User $user): UserProfile
@@ -89,7 +92,7 @@ final class ProfileService
                 'progress' => $level['progress'],
                 'total_xp' => $level['total_xp'],
             ],
-            'leaderboard_rank' => null,
+            'leaderboard_rank' => $this->leaderboards->rankForUser($user, LeaderboardPeriod::Week),
         ];
     }
 }

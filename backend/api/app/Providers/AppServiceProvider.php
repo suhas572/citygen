@@ -13,6 +13,7 @@ use App\Services\Admin\AuditLogService;
 use App\Services\Admin\RoleAssignmentService;
 use App\Services\Auth\LogOtpSender;
 use App\Services\Auth\SocialIdentityVerifierService;
+use App\Services\Leaderboards\LeaderboardService;
 use App\Services\Badges\BadgeProgressCalculator;
 use App\Services\Badges\BadgeService;
 use App\Services\Categories\CategoryService;
@@ -73,8 +74,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(ReputationService::class);
         $this->app->singleton(BadgeProgressCalculator::class);
         $this->app->singleton(BadgeService::class);
-        $this->app->singleton(BadgeProgressCalculator::class);
-        $this->app->singleton(BadgeService::class);
+        $this->app->singleton(LeaderboardService::class);
         $this->app->singleton(PlaceSearchProvider::class, MockPlaceSearchProvider::class);
         $this->app->singleton(RouteProvider::class, MockRouteProvider::class);
         $this->app->singleton(NavigationPlaceService::class);

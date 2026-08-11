@@ -41,8 +41,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 26 | XP + Levels | **Complete** |
 | 27 | Reputation | **Complete** |
 | 28 | Badges | **Complete** |
-| 29 | Leaderboard + Your Impact | Next |
-| 30 | Weekly Challenges + Civic Coins | Pending |
+| 29 | Leaderboard + Your Impact | **Complete** |
+| 30 | Weekly Challenges + Civic Coins | Next |
 | 31 | Moderation System | Pending |
 | 32 | Complete Super Admin Configuration | Pending |
 | 33 | Government Organization System | Pending |

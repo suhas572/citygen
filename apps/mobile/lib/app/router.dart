@@ -11,6 +11,7 @@ import 'package:citygen_mobile/features/auth/presentation/phone_otp_screen.dart'
 import 'package:citygen_mobile/features/auth/presentation/sign_in_screen.dart';
 import 'package:citygen_mobile/features/auth/presentation/sign_up_screen.dart';
 import 'package:citygen_mobile/features/design_gallery/design_gallery_screen.dart';
+import 'package:citygen_mobile/features/leaderboard/presentation/leaderboard_screen.dart';
 import 'package:citygen_mobile/features/map/presentation/map_home_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/active_navigation_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/destination_search_screen.dart';

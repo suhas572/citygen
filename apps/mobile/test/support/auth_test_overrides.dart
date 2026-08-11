@@ -13,6 +13,8 @@ import 'package:citygen_mobile/features/navigation/application/destination_searc
 import 'package:citygen_mobile/features/navigation/application/navigation_repository_provider.dart';
 import 'package:citygen_mobile/features/navigation/application/recent_destinations_controller.dart';
 import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
+import 'package:citygen_mobile/features/leaderboard/application/leaderboard_controller.dart';
+import 'package:citygen_mobile/features/leaderboard/domain/leaderboard_snapshot.dart';
 import 'package:citygen_mobile/features/notifications/application/notifications_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/profile/domain/citizen_profile.dart';
@@ -80,6 +82,20 @@ class UnauthenticatedAuthController extends AuthController {
   Future<void> bootstrap() async {
     state = const AuthState(status: AuthStatus.unauthenticated);
   }
+}
+
+class TestLeaderboardController extends LeaderboardController {
+  @override
+  Future<LeaderboardSnapshot> build(LeaderboardPeriod period) async {
+    return LeaderboardSnapshot(
+      period: period,
+      entries: List.unmodifiable(MockCity.leaderboard),
+      currentUserRank: MockCity.profile.leaderboardRank,
+    );
+  }
+
+  @override
+  Future<void> refresh() async {}
 }
 
 class TestBadgesController extends BadgesController {
@@ -252,6 +268,7 @@ List<Override> authenticatedAppOverrides() {
       TestNotificationsController.new,
     ),
     badgesControllerProvider.overrideWith(TestBadgesController.new),
+    leaderboardControllerProvider.overrideWith(TestLeaderboardController.new),
     locationPrimerSeenProvider.overrideWith((ref) => true),
   ];
 }

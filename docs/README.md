@@ -32,7 +32,8 @@ Greenfield product and technical foundations.
 **Phase 26 — XP + Levels:** complete  
 **Phase 27 — Reputation:** complete  
 **Phase 28 — Badges:** complete  
-**Phase 29 — Leaderboard + Your Impact:** in progress
+**Phase 29 — Leaderboard + Your Impact:** complete  
+**Phase 30 — Weekly Challenges + Civic Coins:** in progress
 
 ## Index
 
@@ -100,4 +101,5 @@ Greenfield product and technical foundations.
 - [Phase 26 XP + Levels](phase-26-xp-levels.md)
 - [Phase 27 Reputation](phase-27-reputation.md)
 - [Phase 28 Badges](phase-28-badges.md)
+- [Phase 29 Leaderboard + Your Impact](phase-29-leaderboard-your-impact.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

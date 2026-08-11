@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\DevicePushTokenController;
+use App\Http\Controllers\Api\V1\LeaderboardController;
 use App\Http\Controllers\Api\V1\NavigationPlaceController;
 use App\Http\Controllers\Api\V1\NavigationRouteController;
 use App\Http\Controllers\Api\V1\NavigationSessionController;
@@ -82,6 +83,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.navigation.sessions.end');
         Route::get('/badges', [BadgeController::class, 'index'])
             ->name('api.v1.badges.index');
+        Route::get('/leaderboards', [LeaderboardController::class, 'index'])
+            ->name('api.v1.leaderboards.index');
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('api.v1.notifications.index');
         Route::post('/notifications/read', [NotificationController::class, 'markRead'])

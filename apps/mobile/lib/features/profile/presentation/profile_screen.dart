@@ -7,7 +7,6 @@ import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
-import 'package:citygen_mobile/shared/mock/providers.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -241,62 +240,6 @@ class _ImpactStat extends StatelessWidget {
           Text(value, style: Theme.of(context).textTheme.headlineMedium),
           Text(label, style: Theme.of(context).textTheme.bodySmall),
         ],
-      ),
-    );
-  }
-}
-
-class LeaderboardScreen extends ConsumerWidget {
-  const LeaderboardScreen({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final entries = ref.watch(leaderboardProvider);
-    final colors = context.cgColors;
-
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Leaderboard'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'This week'),
-              Tab(text: 'This month'),
-              Tab(text: 'All time'),
-            ],
-          ),
-        ),
-        body: TabBarView(
-          children: List.generate(3, (_) {
-            return ListView.builder(
-              padding: const EdgeInsets.all(CgSpacing.lg),
-              itemCount: entries.length,
-              itemBuilder: (context, index) {
-                final entry = entries[index];
-                return ListTile(
-                  shape: entry.isCurrentUser
-                      ? RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(CgRadius.sm),
-                          side: BorderSide(color: colors.primary),
-                        )
-                      : null,
-                  leading: Text(
-                    '${entry.rank}',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  title: Text(
-                    entry.isCurrentUser ? 'You · ${entry.name}' : entry.name,
-                  ),
-                  trailing: Text(
-                    '${entry.xp} XP',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                );
-              },
-            );
-          }),
-        ),
       ),
     );
   }

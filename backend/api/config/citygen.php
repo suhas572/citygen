@@ -87,6 +87,10 @@ return [
         'daily_cap' => (int) env('CITYGEN_XP_DAILY_CAP', 200),
     ],
 
+    'leaderboard' => [
+        'limit' => (int) env('CITYGEN_LEADERBOARD_LIMIT', 50),
+    ],
+
     'reputation' => [
         'reporter_confidence_bonus_max' => (int) env('CITYGEN_REPUTATION_REPORTER_CONFIDENCE_BONUS_MAX', 10),
         'weights' => [
