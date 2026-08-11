@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             SuperAdminSeeder::class,
             ReportCategoriesSeeder::class,
             LevelsSeeder::class,
+            BadgesSeeder::class,
         ]);
     }
 }

@@ -10,6 +10,7 @@ use App\Models\ReportVerification;
 use App\Models\User;
 use App\Enums\XpAction;
 use App\Services\Notifications\NotificationDispatcher;
+use App\Services\Badges\BadgeService;
 use App\Services\Reputation\ReputationService;
 use App\Services\Rewards\XpService;
 use Illuminate\Support\Facades\DB;
@@ -27,6 +28,7 @@ final class ReportVerificationService
         private readonly NotificationDispatcher $notifications,
         private readonly XpService $xp,
         private readonly ReputationService $reputation,
+        private readonly BadgeService $badges,
     ) {}
 
     public function lastXpAwarded(): int
@@ -109,7 +111,10 @@ final class ReportVerificationService
         $report->loadMissing('reporter');
         if ($report->reporter !== null) {
             $this->reputation->recalculate($report->reporter);
+            $this->badges->evaluateAndAward($report->reporter);
         }
+
+        $this->badges->evaluateAndAward($verifier);
 
         return $verification;
     }

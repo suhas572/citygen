@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\Auth\LogoutController;
 use App\Http\Controllers\Api\V1\Auth\OtpController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
+use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\DevicePushTokenController;
@@ -44,6 +45,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/me', [MeController::class, 'show'])->name('api.v1.me');
         Route::patch('/me', [MeController::class, 'update'])->name('api.v1.me.update');
         Route::get('/me/impact', ImpactController::class)->name('api.v1.me.impact');
+        Route::get('/badges', [BadgeController::class, 'index'])->name('api.v1.badges.index');
 
         Route::post('/reports', [ReportController::class, 'store'])->name('api.v1.reports.store');
         Route::get('/reports/nearby', [ReportController::class, 'nearby'])->name('api.v1.reports.nearby');
@@ -78,6 +80,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.navigation.sessions.hazards-ahead');
         Route::patch('/navigation/sessions/{session}', [NavigationSessionController::class, 'end'])
             ->name('api.v1.navigation.sessions.end');
+        Route::get('/badges', [BadgeController::class, 'index'])
+            ->name('api.v1.badges.index');
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('api.v1.notifications.index');
         Route::post('/notifications/read', [NotificationController::class, 'markRead'])

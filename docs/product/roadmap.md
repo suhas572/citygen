@@ -40,8 +40,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 25 | Notifications | **Complete** |
 | 26 | XP + Levels | **Complete** |
 | 27 | Reputation | **Complete** |
-| 28 | Badges | Next |
-| 29 | Leaderboard + Your Impact | Pending |
+| 28 | Badges | **Complete** |
+| 29 | Leaderboard + Your Impact | Next |
 | 30 | Weekly Challenges + Civic Coins | Pending |
 | 31 | Moderation System | Pending |
 | 32 | Complete Super Admin Configuration | Pending |

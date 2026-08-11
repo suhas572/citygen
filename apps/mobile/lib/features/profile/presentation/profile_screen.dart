@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
+import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
+import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -26,7 +28,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final profileState = ref.watch(profileControllerProvider);
-    final mockRewards = ref.watch(profileProvider);
+    final badges = ref.watch(badgesControllerProvider).valueOrNull ??
+        const <BadgeInfo>[];
     final colors = context.cgColors;
 
     return Scaffold(
@@ -155,7 +158,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ],
                 ),
                 const SizedBox(height: CgSpacing.sm),
-                ...mockRewards.badges.map(
+                ...badges.map(
                   (badge) => ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(
