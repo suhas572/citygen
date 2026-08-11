@@ -98,7 +98,9 @@ class _ActiveNavigationScreenState
                         ),
                         title: const Text('Hazard ahead'),
                         subtitle: Text(
-                          '${session.route.hazardCount} reported on your route',
+                          navigation.hazardsAhead.isNotEmpty
+                              ? '${navigation.hazardsAhead.first.distanceAheadMeters} m ahead'
+                              : '${session.route.hazardCount} reported on your route',
                         ),
                         trailing: IconButton(
                           tooltip: 'Dismiss',
@@ -111,20 +113,31 @@ class _ActiveNavigationScreenState
                       ),
                     ),
                   ],
-                  if (_showReroute) ...[
+                  if (_showReroute || navigation.showRerouteOffer) ...[
                     const SizedBox(height: CgSpacing.sm),
                     SaferRouteCard(
-                      hazardsAvoided: session.route.hazardCount,
+                      hazardsAvoided: navigation.hazardsAhead.isNotEmpty
+                          ? navigation.hazardsAhead.length
+                          : session.route.hazardCount,
                       extraMinutes: 2,
-                      onUseSafer: () {
+                      onUseSafer: () async {
+                        await ref
+                            .read(activeNavigationControllerProvider.notifier)
+                            .rerouteToSafer();
+                        if (!context.mounted) return;
                         setState(() => _showReroute = false);
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Reroute will be available soon'),
+                            content: Text('Rerouted to safer path'),
                           ),
                         );
                       },
-                      onKeepFastest: () => setState(() => _showReroute = false),
+                      onKeepFastest: () {
+                        ref
+                            .read(activeNavigationControllerProvider.notifier)
+                            .dismissRerouteOffer();
+                        setState(() => _showReroute = false);
+                      },
                     ),
                   ],
                   const Spacer(),

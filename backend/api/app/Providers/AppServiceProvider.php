@@ -17,6 +17,7 @@ use App\Services\Media\ReportMediaService;
 use App\Services\Navigation\MockPlaceSearchProvider;
 use App\Services\Navigation\MockRouteProvider;
 use App\Services\Navigation\NavigationPlaceService;
+use App\Services\Navigation\NavigationHazardMonitor;
 use App\Services\Navigation\NavigationRouteService;
 use App\Services\Navigation\NavigationSessionService;
 use App\Services\Navigation\SaferRouteSelector;
@@ -56,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(NavigationPlaceService::class);
         $this->app->singleton(NavigationRouteService::class);
         $this->app->singleton(NavigationSessionService::class);
+        $this->app->singleton(NavigationHazardMonitor::class);
         $this->app->singleton(SaferRouteSelector::class);
         $this->app->singleton(RouteHazardEvaluator::class);
         $this->app->singleton(DuplicateReportDetector::class);

@@ -7,6 +7,8 @@ use App\Http\Requests\Navigation\EndNavigationSessionRequest;
 use App\Http\Requests\Navigation\StartNavigationSessionRequest;
 use App\Http\Resources\NavigationSessionResource;
 use App\Models\NavigationSession;
+use App\Http\Requests\Navigation\NavigationHazardsAheadRequest;
+use App\Services\Navigation\NavigationHazardMonitor;
 use App\Services\Navigation\NavigationSessionService;
 use App\Support\Api\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -50,5 +52,21 @@ class NavigationSessionController extends Controller
         }
 
         return ApiResponse::success(new NavigationSessionResource($session));
+    }
+
+    public function hazardsAhead(
+        NavigationHazardsAheadRequest $request,
+        NavigationHazardMonitor $monitor,
+    ): JsonResponse {
+        $hazards = $monitor->hazardsAhead(
+            (float) $request->validated('latitude'),
+            (float) $request->validated('longitude'),
+            $request->validated('polyline'),
+        );
+
+        return ApiResponse::success([
+            'hazards' => $hazards,
+            'count' => count($hazards),
+        ]);
     }
 }

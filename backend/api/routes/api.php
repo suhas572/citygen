@@ -71,6 +71,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.navigation.sessions.store');
         Route::get('/navigation/sessions/active', [NavigationSessionController::class, 'active'])
             ->name('api.v1.navigation.sessions.active');
+        Route::post('/navigation/sessions/hazards-ahead', [NavigationSessionController::class, 'hazardsAhead'])
+            ->name('api.v1.navigation.sessions.hazards-ahead');
         Route::patch('/navigation/sessions/{session}', [NavigationSessionController::class, 'end'])
             ->name('api.v1.navigation.sessions.end');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])

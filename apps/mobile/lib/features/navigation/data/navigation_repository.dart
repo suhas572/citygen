@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import 'package:citygen_mobile/features/navigation/domain/hazard_ahead.dart';
 import 'package:citygen_mobile/features/navigation/domain/route_calculation_result.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
@@ -135,5 +136,37 @@ class NavigationRepository {
       '/navigation/sessions/$sessionUuid',
       data: {'status': status},
     );
+  }
+
+  Future<List<HazardAhead>> fetchHazardsAhead({
+    required double latitude,
+    required double longitude,
+    required List<GeoPoint> polyline,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/navigation/sessions/hazards-ahead',
+        data: {
+          'latitude': latitude,
+          'longitude': longitude,
+          'polyline': polyline
+              .map(
+                (point) => {
+                  'latitude': point.latitude,
+                  'longitude': point.longitude,
+                },
+              )
+              .toList(),
+        },
+      );
+
+      final data = response.data?['data'] as Map<String, dynamic>? ?? {};
+      final hazards = (data['hazards'] as List<dynamic>? ?? [])
+          .cast<Map<String, dynamic>>();
+
+      return hazards.map(HazardAhead.fromJson).toList(growable: false);
+    } catch (_) {
+      return const [];
+    }
   }
 }
