@@ -91,7 +91,7 @@ class ReportRepository {
     await _dio.delete<void>('/comments/$commentUuid');
   }
 
-  Future<int> verifyReport({
+  Future<VerificationSubmitResult> verifyReport({
     required String reportUuid,
     required bool stillThere,
     double? latitude,
@@ -107,10 +107,15 @@ class ReportRepository {
     );
 
     final data = response.data?['data'] as Map<String, dynamic>? ?? {};
-    return data['confirmations'] as int? ?? 0;
+    final meta = response.data?['meta'] as Map<String, dynamic>? ?? {};
+
+    return VerificationSubmitResult(
+      confirmations: data['confirmations'] as int? ?? 0,
+      xpAwarded: meta['xp_awarded'] as int? ?? 5,
+    );
   }
 
-  Future<SubmittedReport> createReport({
+  Future<ReportCreateResult> createReport({
     required String categorySlug,
     required CgSeverity severity,
     required double latitude,
@@ -140,8 +145,11 @@ class ReportRepository {
       },
     );
 
-    return SubmittedReport.fromJson(
-      response.data?['data'] as Map<String, dynamic>,
+    return ReportCreateResult(
+      report: SubmittedReport.fromJson(
+        response.data?['data'] as Map<String, dynamic>,
+      ),
+      xpAwarded: (response.data?['meta'] as Map<String, dynamic>?)?['xp_awarded'] as int? ?? 10,
     );
   }
 

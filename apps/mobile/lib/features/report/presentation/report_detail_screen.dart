@@ -84,17 +84,17 @@ class _ReportDetailBodyState extends ConsumerState<_ReportDetailBody> {
 
   Future<void> _verify({required bool stillThere}) async {
     try {
-      final confirmations = await ref
+      final result = await ref
           .read(reportVerificationControllerProvider)
           .verify(reportId: widget.reportId, stillThere: stillThere);
       if (!mounted) return;
       if (stillThere) {
-        ref.read(lastXpToastProvider.notifier).state = 5;
+        ref.read(lastXpToastProvider.notifier).state = result.xpAwarded;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Thanks for confirming · +5 XP'
-              '${confirmations > 0 ? ' · $confirmations confirmations' : ''}',
+              'Thanks for confirming · +${result.xpAwarded} XP'
+              '${result.confirmations > 0 ? ' · ${result.confirmations} confirmations' : ''}',
             ),
           ),
         );

@@ -80,4 +80,11 @@ return [
         'list_limit' => (int) env('CITYGEN_NOTIFICATIONS_LIST_LIMIT', 50),
     ],
 
+    'xp' => [
+        'report_created' => (int) env('CITYGEN_XP_REPORT_CREATED', 10),
+        'verification_submitted' => (int) env('CITYGEN_XP_VERIFICATION_SUBMITTED', 5),
+        'comment_created' => (int) env('CITYGEN_XP_COMMENT_CREATED', 2),
+        'daily_cap' => (int) env('CITYGEN_XP_DAILY_CAP', 200),
+    ],
+
 ];

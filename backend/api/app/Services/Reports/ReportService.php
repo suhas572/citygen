@@ -6,20 +6,30 @@ use App\Enums\ReportSource;
 use App\Enums\ReportStatus;
 use App\Enums\ReportVisibility;
 use App\Enums\VerificationResponse;
+use App\Enums\XpAction;
 use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\ReportStatusHistory;
 use App\Models\User;
+use App\Services\Rewards\XpService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 final class ReportService
 {
+    private int $lastXpAwarded = 0;
+
     public function __construct(
         private readonly ReportConfidenceService $confidence,
         private readonly DuplicateReportDetector $duplicates,
+        private readonly XpService $xp,
     ) {}
+
+    public function lastXpAwarded(): int
+    {
+        return $this->lastXpAwarded;
+    }
 
     /**
      * @param  array{
@@ -77,6 +87,15 @@ final class ReportService
                     ->firstOrFail();
                 $this->duplicates->link($reporter, $report, $primary);
             }
+
+            $entry = $this->xp->award(
+                $reporter,
+                XpAction::ReportCreated,
+                'report',
+                $report->id,
+                "report_created:{$report->id}",
+            );
+            $this->lastXpAwarded = $entry?->amount ?? 0;
 
             return $report->fresh(['category', 'reporter', 'media']);
         });

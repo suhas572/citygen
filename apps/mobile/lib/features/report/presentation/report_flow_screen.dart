@@ -31,6 +31,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
   bool _submitting = false;
   bool _showDuplicate = false;
   String? _duplicateReportId;
+  int _xpAwarded = 10;
 
   @override
   void dispose() {
@@ -214,7 +215,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
                   ),
                   const SizedBox(height: CgSpacing.xs),
                   Text(
-                    '+10 XP',
+                    '+$_xpAwarded XP',
                     style: Theme.of(
                       context,
                     ).textTheme.titleLarge?.copyWith(color: colors.primary),
@@ -302,7 +303,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
     final reporterName = ref.read(authControllerProvider).user?.name ?? 'You';
 
     try {
-      final submitted = await repository.createReport(
+      final created = await repository.createReport(
         categorySlug: _category!.id,
         severity: _severity!,
         latitude: position.latitude,
@@ -314,6 +315,8 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
         mediaAttached: _hasPhoto,
         linkedPrimaryUuid: linkedPrimaryUuid,
       );
+      final submitted = created.report;
+      _xpAwarded = created.xpAwarded;
 
       if (_photoFile != null) {
         await repository.uploadReportMedia(
@@ -345,7 +348,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
       _step = 2;
       _showDuplicate = false;
     });
-    ref.read(lastXpToastProvider.notifier).state = 10;
+    ref.read(lastXpToastProvider.notifier).state = _xpAwarded;
     Future<void>.delayed(
       cgDuration(context, const Duration(milliseconds: 1400)),
       () {

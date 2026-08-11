@@ -36,7 +36,11 @@ class ReportCommentController extends Controller
             $request->validated('body'),
         );
 
-        return ApiResponse::success(new ReportCommentResource($comment), status: 201);
+        return ApiResponse::success(
+            new ReportCommentResource($comment),
+            status: 201,
+            meta: ['xp_awarded' => $comments->lastXpAwarded()],
+        );
     }
 
     public function update(

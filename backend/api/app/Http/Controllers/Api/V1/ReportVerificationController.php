@@ -30,6 +30,6 @@ class ReportVerificationController extends Controller
             'verification' => new ReportVerificationResource($verification),
             'report' => new ReportResource($report),
             'confirmations' => $verifications->confirmationCount($report),
-        ], status: 201);
+        ], status: 201, meta: ['xp_awarded' => $verifications->lastXpAwarded()]);
     }
 }

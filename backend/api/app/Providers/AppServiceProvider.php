@@ -32,6 +32,8 @@ use App\Services\Reports\DuplicateReportDetector;
 use App\Services\Reports\ReportAgingService;
 use App\Services\Reports\ReportConfidenceService;
 use App\Services\Reports\ReportService;
+use App\Services\Rewards\LevelService;
+use App\Services\Rewards\XpService;
 use App\Services\Storage\LaravelObjectStorageGateway;
 use App\Support\Rbac\AdminRole;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -63,6 +65,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(NotificationService::class);
         $this->app->singleton(NotificationDispatcher::class);
         $this->app->singleton(DevicePushTokenService::class);
+        $this->app->singleton(LevelService::class);
+        $this->app->singleton(XpService::class);
         $this->app->singleton(PlaceSearchProvider::class, MockPlaceSearchProvider::class);
         $this->app->singleton(RouteProvider::class, MockRouteProvider::class);
         $this->app->singleton(NavigationPlaceService::class);

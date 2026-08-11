@@ -1,3 +1,23 @@
+class VerificationSubmitResult {
+  const VerificationSubmitResult({
+    required this.confirmations,
+    required this.xpAwarded,
+  });
+
+  final int confirmations;
+  final int xpAwarded;
+}
+
+class ReportCreateResult {
+  const ReportCreateResult({
+    required this.report,
+    required this.xpAwarded,
+  });
+
+  final SubmittedReport report;
+  final int xpAwarded;
+}
+
 class SubmittedReport {
   const SubmittedReport({
     required this.uuid,

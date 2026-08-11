@@ -2,19 +2,29 @@
 
 namespace App\Services\Reports;
 
+use App\Enums\XpAction;
 use App\Models\Report;
 use App\Models\ReportComment;
 use App\Models\User;
 use App\Services\Notifications\NotificationDispatcher;
+use App\Services\Rewards\XpService;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
 final class ReportCommentService
 {
+    private int $lastXpAwarded = 0;
+
     public function __construct(
         private readonly ReportService $reports,
         private readonly NotificationDispatcher $notifications,
+        private readonly XpService $xp,
     ) {}
+
+    public function lastXpAwarded(): int
+    {
+        return $this->lastXpAwarded;
+    }
 
     /**
      * @return Collection<int, ReportComment>
@@ -42,6 +52,15 @@ final class ReportCommentService
         ])->load(['author.profile']);
 
         $this->notifications->commentOnReport($comment);
+
+        $entry = $this->xp->award(
+            $author,
+            XpAction::CommentCreated,
+            'report_comment',
+            $comment->id,
+            "comment_created:{$comment->id}",
+        );
+        $this->lastXpAwarded = $entry?->amount ?? 0;
 
         return $comment;
     }

@@ -2,12 +2,20 @@
 
 namespace App\Services\Profile;
 
+use App\Enums\ReportStatus;
+use App\Enums\VerificationResponse;
+use App\Models\ReportVerification;
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Services\Rewards\XpService;
 use Illuminate\Support\Facades\DB;
 
 final class ProfileService
 {
+    public function __construct(
+        private readonly XpService $xp,
+    ) {}
+
     public function ensureProfile(User $user): UserProfile
     {
         return $user->profile()->firstOrCreate([], [
@@ -46,18 +54,33 @@ final class ProfileService
     {
         $this->ensureProfile($user);
 
+        $reportsCount = $user->reports()->count();
+        $verificationsCount = ReportVerification::query()
+            ->where('verifier_id', $user->id)
+            ->count();
+        $resolvedCount = $user->reports()
+            ->where('status', ReportStatus::Resolved)
+            ->count();
+        $peopleHelped = (int) ReportVerification::query()
+            ->where('response', VerificationResponse::StillThere)
+            ->whereHas('report', fn ($query) => $query->where('reporter_id', $user->id))
+            ->count();
+
+        $level = $this->xp->levelSummary($user);
+
         return [
-            'reports_count' => 0,
-            'verifications_count' => 0,
-            'resolved_count' => 0,
-            'people_helped' => 0,
+            'reports_count' => $reportsCount,
+            'verifications_count' => $verificationsCount,
+            'resolved_count' => $resolvedCount,
+            'people_helped' => $peopleHelped,
             'trust_label' => 'New citizen',
             'level' => [
-                'number' => 1,
-                'name' => 'Observer',
-                'xp' => 0,
-                'xp_to_next' => 100,
-                'progress' => 0.0,
+                'number' => $level['number'],
+                'name' => $level['name'],
+                'xp' => $level['xp'],
+                'xp_to_next' => $level['xp_to_next'],
+                'progress' => $level['progress'],
+                'total_xp' => $level['total_xp'],
             ],
             'leaderboard_rank' => null,
         ];

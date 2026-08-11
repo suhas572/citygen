@@ -38,8 +38,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 23 | Active Navigation | **Complete** |
 | 24 | Live Hazard Warnings + Rerouting | **Complete** |
 | 25 | Notifications | **Complete** |
-| 26 | XP + Levels | Next |
-| 27 | Reputation | Pending |
+| 26 | XP + Levels | **Complete** |
+| 27 | Reputation | Next |
 | 28 | Badges | Pending |
 | 29 | Leaderboard + Your Impact | Pending |
 | 30 | Weekly Challenges + Civic Coins | Pending |

@@ -26,7 +26,11 @@ class ReportController extends Controller
             $request->validated(),
         );
 
-        return ApiResponse::success(new ReportResource($report), status: 201);
+        return ApiResponse::success(
+            new ReportResource($report),
+            status: 201,
+            meta: ['xp_awarded' => $reports->lastXpAwarded()],
+        );
     }
 
     public function checkDuplicates(

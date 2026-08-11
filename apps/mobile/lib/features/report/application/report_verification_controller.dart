@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/report/application/report_detail_controller.dart';
 import 'package:citygen_mobile/features/report/application/report_repository_provider.dart';
+import 'package:citygen_mobile/features/report/domain/report_submission.dart';
 import 'package:citygen_mobile/shared/mock/providers.dart';
 
 final reportVerificationControllerProvider = Provider<ReportVerificationController>((ref) {
@@ -15,7 +16,7 @@ class ReportVerificationController {
 
   final Ref _ref;
 
-  Future<int> verify({
+  Future<VerificationSubmitResult> verify({
     required String reportId,
     required bool stillThere,
   }) async {
@@ -24,7 +25,7 @@ class ReportVerificationController {
     final longitude = location.hasFix ? location.position.longitude : null;
 
     try {
-      final confirmations = await _ref.read(reportRepositoryProvider).verifyReport(
+      final result = await _ref.read(reportRepositoryProvider).verifyReport(
         reportUuid: reportId,
         stillThere: stillThere,
         latitude: latitude,
@@ -34,7 +35,7 @@ class ReportVerificationController {
       _ref.read(reportsNotifierProvider).applyVerification(
         reportId,
         stillThere: stillThere,
-        confirmations: confirmations,
+        confirmations: result.confirmations,
       );
 
       final detail = _ref.read(reportDetailControllerProvider(reportId)).valueOrNull;
@@ -44,7 +45,7 @@ class ReportVerificationController {
             .refresh();
       }
 
-      return confirmations;
+      return result;
     } on DioException {
       _ref.read(reportsNotifierProvider).verify(reportId, stillThere: stillThere);
       rethrow;

@@ -29,7 +29,8 @@ Greenfield product and technical foundations.
 **Phase 23 — Active Navigation:** complete  
 **Phase 24 — Live Hazard Warnings + Rerouting:** complete  
 **Phase 25 — Notifications:** complete  
-**Phase 26 — XP + Levels:** in progress
+**Phase 26 — XP + Levels:** complete  
+**Phase 27 — Reputation:** in progress
 
 ## Index
 
@@ -94,4 +95,5 @@ Greenfield product and technical foundations.
 - [Phase 23 Active Navigation](phase-23-active-navigation.md)
 - [Phase 24 Live Hazard Warnings + Rerouting](phase-24-live-hazard-warnings.md)
 - [Phase 25 Notifications](phase-25-notifications.md)
+- [Phase 26 XP + Levels](phase-26-xp-levels.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

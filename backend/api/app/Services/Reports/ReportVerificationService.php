@@ -8,7 +8,9 @@ use App\Models\Report;
 use App\Models\ReportStatusHistory;
 use App\Models\ReportVerification;
 use App\Models\User;
+use App\Enums\XpAction;
 use App\Services\Notifications\NotificationDispatcher;
+use App\Services\Rewards\XpService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -16,11 +18,19 @@ final class ReportVerificationService
 {
     private const PROXIMITY_RADIUS_METERS = 500;
 
+    private int $lastXpAwarded = 0;
+
     public function __construct(
         private readonly ReportService $reports,
         private readonly ReportConfidenceService $confidence,
         private readonly NotificationDispatcher $notifications,
+        private readonly XpService $xp,
     ) {}
+
+    public function lastXpAwarded(): int
+    {
+        return $this->lastXpAwarded;
+    }
 
     /**
      * @param  array{
@@ -83,6 +93,15 @@ final class ReportVerificationService
         $this->confidence->recalculate($report->fresh(['category', 'media', 'verifications']));
 
         $this->notifications->verificationOnReport($report->fresh(), $verifier);
+
+        $entry = $this->xp->award(
+            $verifier,
+            XpAction::VerificationSubmitted,
+            'report_verification',
+            $verification->id,
+            "verification:{$report->id}:{$verifier->id}",
+        );
+        $this->lastXpAwarded = $entry?->amount ?? 0;
 
         return $verification;
     }

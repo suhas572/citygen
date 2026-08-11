@@ -16,11 +16,16 @@ final class ApiResponse
         mixed $data = null,
         ?string $message = null,
         int $status = Response::HTTP_OK,
+        array $meta = [],
     ): JsonResponse {
         $payload = ['data' => $data];
 
         if ($message !== null) {
             $payload['message'] = $message;
+        }
+
+        if ($meta !== []) {
+            $payload['meta'] = $meta;
         }
 
         return response()->json($payload, $status);
