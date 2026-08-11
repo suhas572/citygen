@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 22 — Safer Route Selector (complete).
+**Current phase:** Phase 23 — Active Navigation (complete).
 
-**Next:** Phase 23 — Active Navigation.
+**Next:** Phase 24 — Live Hazard Warnings + Rerouting.
 
 ---
 

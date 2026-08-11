@@ -26,7 +26,8 @@ Greenfield product and technical foundations.
 **Phase 19 — Destination Search:** complete  
 **Phase 20 — Routing Foundation:** complete  
 **Phase 22 — Safer Route Selector:** complete  
-**Phase 23 — Active Navigation:** in progress
+**Phase 23 — Active Navigation:** complete  
+**Phase 24 — Live Hazard Warnings + Rerouting:** in progress
 
 ## Index
 
@@ -88,4 +89,5 @@ Greenfield product and technical foundations.
 - [Phase 20 Routing Foundation](phase-20-routing-foundation.md)
 - [Phase 21 Route Hazard Evaluator](phase-21-route-hazard-evaluator.md)
 - [Phase 22 Safer Route Selector](phase-22-safer-route-selector.md)
+- [Phase 23 Active Navigation](phase-23-active-navigation.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

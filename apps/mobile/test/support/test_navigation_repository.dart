@@ -50,4 +50,18 @@ class TestNavigationRepository extends NavigationRepository {
       recommendedRouteId: recommendedRouteId,
     );
   }
+
+  @override
+  Future<String> startNavigationSession({
+    required PlaceSuggestion destination,
+    required RouteCandidate route,
+  }) async {
+    return 'test-session-uuid';
+  }
+
+  @override
+  Future<void> endNavigationSession({
+    required String sessionUuid,
+    required String status,
+  }) async {}
 }

@@ -7,7 +7,7 @@ import 'package:citygen_mobile/features/map/application/location_controller.dart
 import 'package:citygen_mobile/features/map/presentation/mock_map_canvas.dart';
 import 'package:citygen_mobile/features/navigation/application/route_preview_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
-import 'package:citygen_mobile/shared/mock/providers.dart';
+import 'package:citygen_mobile/features/navigation/application/active_navigation_controller.dart';
 
 class RoutePreviewScreen extends ConsumerStatefulWidget {
   const RoutePreviewScreen({super.key, required this.destination});
@@ -126,13 +126,17 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
                                 const SizedBox(height: CgSpacing.md),
                                 PrimaryButton(
                                   label: 'Start',
-                                  onPressed: () {
-                                    ref
-                                        .read(navigationSessionProvider.notifier)
-                                        .state = NavigationSession(
-                                      destination: widget.destination,
-                                      route: selected,
-                                    );
+                                  onPressed: () async {
+                                    await ref
+                                        .read(
+                                          activeNavigationControllerProvider
+                                              .notifier,
+                                        )
+                                        .start(
+                                          destination: widget.destination,
+                                          route: selected,
+                                        );
+                                    if (!context.mounted) return;
                                     context.push('/navigation');
                                   },
                                 ),

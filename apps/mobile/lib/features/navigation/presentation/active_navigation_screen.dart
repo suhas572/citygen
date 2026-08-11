@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/design/design.dart';
+import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/map/presentation/mock_map_canvas.dart';
-import 'package:citygen_mobile/shared/mock/providers.dart';
+import 'package:citygen_mobile/features/navigation/application/active_navigation_controller.dart';
+import 'package:citygen_mobile/shared/mock/models.dart';
 
 class ActiveNavigationScreen extends ConsumerStatefulWidget {
   const ActiveNavigationScreen({super.key});
@@ -24,21 +26,26 @@ class _ActiveNavigationScreenState
     super.initState();
     Future<void>.delayed(const Duration(milliseconds: 900), () {
       if (!mounted) return;
-      final session = ref.read(navigationSessionProvider);
+      final navigation = ref.read(activeNavigationControllerProvider);
+      final session = navigation.session;
       if (session != null &&
           !session.route.isSafer &&
-          session.route.hazardCount > 0) {
+          session.route.hazardCount > 0 &&
+          !session.warningShown) {
         setState(() => _showHazardWarning = true);
+        ref.read(activeNavigationControllerProvider.notifier).markWarningShown();
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final session = ref.watch(navigationSessionProvider);
+    final navigation = ref.watch(activeNavigationControllerProvider);
+    final session = navigation.session;
     final colors = context.cgColors;
+    final mapCenter = ref.watch(locationControllerProvider).position;
 
-    if (session == null) {
+    if (session == null || navigation.progress == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Navigation')),
         body: ErrorState(
@@ -49,6 +56,9 @@ class _ActiveNavigationScreenState
       );
     }
 
+    final polyline = session.route.displayPolyline(mapCenter);
+    final progress = navigation.progress!;
+
     return Scaffold(
       body: Stack(
         children: [
@@ -56,6 +66,7 @@ class _ActiveNavigationScreenState
             child: MockMapCanvas(
               child: CustomPaint(
                 painter: _NavRoutePainter(
+                  polyline: polyline,
                   color: session.route.isSafer
                       ? colors.saferRoute
                       : colors.navigationRoute,
@@ -70,9 +81,9 @@ class _ActiveNavigationScreenState
               child: Column(
                 children: [
                   NavigationInstructionCard(
-                    instruction: 'Continue on Lake Road',
-                    distanceLabel: '600 m',
-                    etaLabel: '${session.route.durationMinutes} min',
+                    instruction: progress.instruction,
+                    distanceLabel: progress.remainingLabel,
+                    etaLabel: '${progress.etaMinutes} min',
                   ),
                   if (_showHazardWarning) ...[
                     const SizedBox(height: CgSpacing.sm),
@@ -85,8 +96,10 @@ class _ActiveNavigationScreenState
                           Icons.warning_amber_rounded,
                           color: colors.warning,
                         ),
-                        title: const Text('Pothole ahead'),
-                        subtitle: const Text('Reported 600 m ahead'),
+                        title: const Text('Hazard ahead'),
+                        subtitle: Text(
+                          '${session.route.hazardCount} reported on your route',
+                        ),
                         trailing: IconButton(
                           tooltip: 'Dismiss',
                           icon: const Icon(Icons.close),
@@ -107,7 +120,7 @@ class _ActiveNavigationScreenState
                         setState(() => _showReroute = false);
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Rerouted to safer path'),
+                            content: Text('Reroute will be available soon'),
                           ),
                         );
                       },
@@ -120,9 +133,11 @@ class _ActiveNavigationScreenState
                       Expanded(
                         child: SecondaryButton(
                           label: 'Exit',
-                          onPressed: () {
-                            ref.read(navigationSessionProvider.notifier).state =
-                                null;
+                          onPressed: () async {
+                            await ref
+                                .read(activeNavigationControllerProvider.notifier)
+                                .end(completed: false);
+                            if (!context.mounted) return;
                             context.go('/');
                           },
                         ),
@@ -140,20 +155,26 @@ class _ActiveNavigationScreenState
 }
 
 class _NavRoutePainter extends CustomPainter {
-  _NavRoutePainter({required this.color});
+  _NavRoutePainter({required this.polyline, required this.color});
 
+  final List<OffsetPoint> polyline;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (polyline.length < 2) {
+      return;
+    }
+
     final path = Path()
-      ..moveTo(size.width * 0.5, size.height * 0.75)
-      ..quadraticBezierTo(
-        size.width * 0.55,
-        size.height * 0.5,
-        size.width * 0.7,
-        size.height * 0.3,
+      ..moveTo(polyline.first.x * size.width, polyline.first.y * size.height);
+    for (var index = 1; index < polyline.length; index++) {
+      path.lineTo(
+        polyline[index].x * size.width,
+        polyline[index].y * size.height,
       );
+    }
+
     canvas.drawPath(
       path,
       Paint()
@@ -166,5 +187,5 @@ class _NavRoutePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _NavRoutePainter oldDelegate) =>
-      oldDelegate.color != color;
+      oldDelegate.polyline != polyline || oldDelegate.color != color;
 }

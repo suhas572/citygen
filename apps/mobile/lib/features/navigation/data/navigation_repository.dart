@@ -104,4 +104,36 @@ class NavigationRepository {
       );
     }
   }
+
+  Future<String> startNavigationSession({
+    required PlaceSuggestion destination,
+    required RouteCandidate route,
+  }) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/navigation/sessions',
+      data: {
+        'destination_name': destination.name,
+        'destination_latitude': destination.lat,
+        'destination_longitude': destination.lng,
+        'route_id': route.id,
+        'route_label': route.label,
+        'duration_minutes': route.durationMinutes,
+        'distance_km': route.distanceKm,
+      },
+    );
+
+    final data = response.data?['data'] as Map<String, dynamic>? ?? {};
+
+    return data['uuid'] as String;
+  }
+
+  Future<void> endNavigationSession({
+    required String sessionUuid,
+    required String status,
+  }) async {
+    await _dio.patch<Map<String, dynamic>>(
+      '/navigation/sessions/$sessionUuid',
+      data: {'status': status},
+    );
+  }
 }

@@ -46,6 +46,22 @@ class GeolocatorLocationService implements LocationService {
   }
 
   @override
+  Stream<UserPosition> watchPosition() {
+    return Geolocator.getPositionStream(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 5,
+      ),
+    ).map(
+      (position) => UserPosition(
+        latitude: position.latitude,
+        longitude: position.longitude,
+        accuracyMeters: position.accuracy,
+      ),
+    );
+  }
+
+  @override
   Future<void> openAppSettings() => Geolocator.openAppSettings();
 
   @override

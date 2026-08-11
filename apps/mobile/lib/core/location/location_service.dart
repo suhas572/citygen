@@ -9,6 +9,8 @@ abstract class LocationService {
 
   Future<UserPosition> getCurrentPosition();
 
+  Stream<UserPosition> watchPosition();
+
   Future<void> openAppSettings();
 
   Future<void> openLocationSettings();

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\NavigationPlaceController;
 use App\Http\Controllers\Api\V1\NavigationRouteController;
+use App\Http\Controllers\Api\V1\NavigationSessionController;
 use App\Http\Controllers\Api\V1\Profile\ImpactController;
 use App\Http\Controllers\Api\V1\Profile\MeController;
 use App\Http\Controllers\Api\V1\ReportCommentController;
@@ -66,6 +67,12 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.navigation.routes.store');
         Route::post('/navigation/routes/evaluate', [NavigationRouteController::class, 'evaluate'])
             ->name('api.v1.navigation.routes.evaluate');
+        Route::post('/navigation/sessions', [NavigationSessionController::class, 'store'])
+            ->name('api.v1.navigation.sessions.store');
+        Route::get('/navigation/sessions/active', [NavigationSessionController::class, 'active'])
+            ->name('api.v1.navigation.sessions.active');
+        Route::patch('/navigation/sessions/{session}', [NavigationSessionController::class, 'end'])
+            ->name('api.v1.navigation.sessions.end');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])

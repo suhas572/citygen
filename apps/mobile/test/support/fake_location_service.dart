@@ -12,6 +12,11 @@ class FakeLocationService implements LocationService {
   Future<UserPosition> getCurrentPosition() async => position;
 
   @override
+  Stream<UserPosition> watchPosition() async* {
+    yield position;
+  }
+
+  @override
   Future<bool> isServiceEnabled() async =>
       access != LocationAccessState.serviceDisabled;
 
