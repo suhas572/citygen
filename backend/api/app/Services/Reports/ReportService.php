@@ -12,6 +12,7 @@ use App\Models\ReportCategory;
 use App\Models\ReportStatusHistory;
 use App\Models\User;
 use App\Services\Badges\BadgeService;
+use App\Services\Challenges\ChallengeService;
 use App\Services\Reputation\ReputationService;
 use App\Services\Rewards\XpService;
 use Illuminate\Support\Collection;
@@ -28,6 +29,7 @@ final class ReportService
         private readonly XpService $xp,
         private readonly ReputationService $reputation,
         private readonly BadgeService $badges,
+        private readonly ChallengeService $challenges,
     ) {}
 
     public function lastXpAwarded(): int
@@ -102,6 +104,7 @@ final class ReportService
             $this->lastXpAwarded = $entry?->amount ?? 0;
             $this->reputation->recalculate($reporter);
             $this->badges->evaluateAndAward($reporter);
+            $this->challenges->recordReport($reporter);
 
             return $report->fresh(['category', 'reporter', 'media']);
         });

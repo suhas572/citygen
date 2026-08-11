@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Enums\XpAction;
 use App\Services\Notifications\NotificationDispatcher;
 use App\Services\Badges\BadgeService;
+use App\Services\Challenges\ChallengeService;
 use App\Services\Reputation\ReputationService;
 use App\Services\Rewards\XpService;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +30,7 @@ final class ReportVerificationService
         private readonly XpService $xp,
         private readonly ReputationService $reputation,
         private readonly BadgeService $badges,
+        private readonly ChallengeService $challenges,
     ) {}
 
     public function lastXpAwarded(): int
@@ -115,6 +117,7 @@ final class ReportVerificationService
         }
 
         $this->badges->evaluateAndAward($verifier);
+        $this->challenges->recordVerification($verifier);
 
         return $verification;
     }

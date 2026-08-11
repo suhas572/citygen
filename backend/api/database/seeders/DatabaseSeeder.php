@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ReportCategoriesSeeder::class,
             LevelsSeeder::class,
             BadgesSeeder::class,
+            ChallengesSeeder::class,
         ]);
     }
 }

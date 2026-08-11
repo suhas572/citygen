@@ -8,6 +8,8 @@ use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\ChallengeController;
+use App\Http\Controllers\Api\V1\CivicCoinController;
 use App\Http\Controllers\Api\V1\DevicePushTokenController;
 use App\Http\Controllers\Api\V1\LeaderboardController;
 use App\Http\Controllers\Api\V1\NavigationPlaceController;
@@ -85,6 +87,10 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.badges.index');
         Route::get('/leaderboards', [LeaderboardController::class, 'index'])
             ->name('api.v1.leaderboards.index');
+        Route::get('/challenges/active', [ChallengeController::class, 'active'])
+            ->name('api.v1.challenges.active');
+        Route::get('/coins/balance', [CivicCoinController::class, 'balance'])
+            ->name('api.v1.coins.balance');
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('api.v1.notifications.index');
         Route::post('/notifications/read', [NotificationController::class, 'markRead'])

@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 29 — Leaderboard + Your Impact (complete).
+**Current phase:** Phase 30 — Weekly Challenges + Civic Coins (complete).
 
-**Next:** Phase 30 — Weekly Challenges + Civic Coins.
+**Next:** Phase 31 — Moderation System.
 
 ---
 

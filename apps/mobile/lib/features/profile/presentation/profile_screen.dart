@@ -6,6 +6,7 @@ import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
+import 'package:citygen_mobile/features/rewards/application/rewards_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -19,9 +20,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(
-      () => ref.read(profileControllerProvider.notifier).refresh(),
-    );
+    Future.microtask(() {
+      ref.read(profileControllerProvider.notifier).refresh();
+      ref.read(rewardsControllerProvider.notifier).refresh();
+    });
   }
 
   @override
@@ -29,6 +31,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final profileState = ref.watch(profileControllerProvider);
     final badges = ref.watch(badgesControllerProvider).valueOrNull ??
         const <BadgeInfo>[];
+    final rewards = ref.watch(rewardsControllerProvider).valueOrNull;
     final colors = context.cgColors;
 
     return Scaffold(
@@ -73,7 +76,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           final trust = _trustTierFromLabel(impact.trustLabel);
 
           return RefreshIndicator(
-            onRefresh: () => ref.read(profileControllerProvider.notifier).refresh(),
+            onRefresh: () async {
+              await ref.read(profileControllerProvider.notifier).refresh();
+              await ref.read(rewardsControllerProvider.notifier).refresh();
+            },
             child: ListView(
               padding: const EdgeInsets.all(CgSpacing.lg),
               children: [
@@ -117,6 +123,51 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   progress: impact.progress,
                 ),
                 const SizedBox(height: CgSpacing.lg),
+                if (rewards != null) ...[
+                  Row(
+                    children: [
+                      Text(
+                        'Weekly challenges',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const Spacer(),
+                      Chip(
+                        avatar: Icon(Icons.monetization_on_outlined, color: colors.primary),
+                        label: Text('${rewards.coinBalance} coins'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: CgSpacing.sm),
+                  ...rewards.challenges.map(
+                    (challenge) => Card(
+                      margin: const EdgeInsets.only(bottom: CgSpacing.sm),
+                      child: ListTile(
+                        title: Text(challenge.title),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(height: CgSpacing.xxs),
+                            Text(challenge.description),
+                            const SizedBox(height: CgSpacing.xs),
+                            LinearProgressIndicator(
+                              value: challenge.completed ? 1 : challenge.progressRatio,
+                            ),
+                            const SizedBox(height: CgSpacing.xxs),
+                            Text(
+                              challenge.completed
+                                  ? 'Completed · +${challenge.coinReward} coins'
+                                  : '${challenge.progress}/${challenge.target} · +${challenge.coinReward} coins',
+                            ),
+                          ],
+                        ),
+                        trailing: challenge.completed
+                            ? Icon(Icons.check_circle, color: colors.success)
+                            : null,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: CgSpacing.lg),
+                ],
                 Text('Your impact', style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: CgSpacing.sm),
                 Wrap(

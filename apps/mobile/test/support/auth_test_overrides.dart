@@ -13,6 +13,8 @@ import 'package:citygen_mobile/features/navigation/application/destination_searc
 import 'package:citygen_mobile/features/navigation/application/navigation_repository_provider.dart';
 import 'package:citygen_mobile/features/navigation/application/recent_destinations_controller.dart';
 import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
+import 'package:citygen_mobile/features/rewards/application/rewards_controller.dart';
+import 'package:citygen_mobile/features/rewards/domain/rewards_models.dart';
 import 'package:citygen_mobile/features/leaderboard/application/leaderboard_controller.dart';
 import 'package:citygen_mobile/features/leaderboard/domain/leaderboard_snapshot.dart';
 import 'package:citygen_mobile/features/notifications/application/notifications_controller.dart';
@@ -82,6 +84,29 @@ class UnauthenticatedAuthController extends AuthController {
   Future<void> bootstrap() async {
     state = const AuthState(status: AuthStatus.unauthenticated);
   }
+}
+
+class TestRewardsController extends RewardsController {
+  @override
+  Future<RewardsSnapshot> build() async {
+    return const RewardsSnapshot(
+      challenges: [
+        WeeklyChallenge(
+          slug: 'weekly-reporter',
+          title: 'Weekly Reporter',
+          description: 'Submit 3 hazard reports this week.',
+          target: 3,
+          progress: 1,
+          coinReward: 15,
+          completed: false,
+        ),
+      ],
+      coinBalance: 24,
+    );
+  }
+
+  @override
+  Future<void> refresh() async {}
 }
 
 class TestLeaderboardController extends LeaderboardController {
@@ -269,6 +294,7 @@ List<Override> authenticatedAppOverrides() {
     ),
     badgesControllerProvider.overrideWith(TestBadgesController.new),
     leaderboardControllerProvider.overrideWith(TestLeaderboardController.new),
+    rewardsControllerProvider.overrideWith(TestRewardsController.new),
     locationPrimerSeenProvider.overrideWith((ref) => true),
   ];
 }
