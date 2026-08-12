@@ -18,6 +18,7 @@ import 'package:citygen_mobile/features/navigation/presentation/destination_sear
 import 'package:citygen_mobile/features/navigation/presentation/route_preview_screen.dart';
 import 'package:citygen_mobile/features/profile/presentation/edit_profile_screen.dart';
 import 'package:citygen_mobile/features/profile/presentation/profile_screen.dart';
+import 'package:citygen_mobile/features/sos/presentation/sos_screen.dart';
 import 'package:citygen_mobile/features/report/presentation/report_detail_screen.dart';
 import 'package:citygen_mobile/features/report/presentation/report_flow_screen.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
@@ -152,6 +153,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/navigation',
         parentNavigatorKey: _rootKey,
         builder: (context, state) => const ActiveNavigationScreen(),
+      ),
+      GoRoute(
+        path: '/sos',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => const SosScreen(),
       ),
       GoRoute(
         path: '/leaderboard',

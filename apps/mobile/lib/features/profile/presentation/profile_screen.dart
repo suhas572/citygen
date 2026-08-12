@@ -7,6 +7,7 @@ import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
 import 'package:citygen_mobile/features/rewards/application/rewards_controller.dart';
+import 'package:citygen_mobile/features/sos/application/sos_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -23,6 +24,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     Future.microtask(() {
       ref.read(profileControllerProvider.notifier).refresh();
       ref.read(rewardsControllerProvider.notifier).refresh();
+      ref.read(sosControllerProvider.notifier).refresh();
     });
   }
 
@@ -32,6 +34,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final badges = ref.watch(badgesControllerProvider).valueOrNull ??
         const <BadgeInfo>[];
     final rewards = ref.watch(rewardsControllerProvider).valueOrNull;
+    final sos = ref.watch(sosControllerProvider).valueOrNull;
     final colors = context.cgColors;
 
     return Scaffold(
@@ -115,6 +118,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   Text(account.profile.bio!),
                 ],
                 const SizedBox(height: CgSpacing.lg),
+                if (sos?.config.enabled == true) ...[
+                  Card(
+                    color: colors.danger.withValues(alpha: 0.08),
+                    child: ListTile(
+                      leading: Icon(Icons.emergency_share, color: colors.danger),
+                      title: const Text('Emergency SOS'),
+                      subtitle: const Text(
+                        'Share your location with city responders in an emergency.',
+                      ),
+                      trailing: Icon(Icons.chevron_right, color: colors.danger),
+                      onTap: () => context.push('/sos'),
+                    ),
+                  ),
+                  const SizedBox(height: CgSpacing.lg),
+                ],
                 XPProgress(
                   levelName: impact.levelName,
                   levelNumber: impact.levelNumber,

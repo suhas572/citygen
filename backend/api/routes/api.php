@@ -15,6 +15,8 @@ use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ConfigController;
 use App\Http\Controllers\Api\V1\TransparencyController;
+use App\Http\Controllers\Api\V1\SosController;
+use App\Http\Controllers\Api\V1\Admin\SosAdminController;
 use App\Http\Controllers\Api\V1\Admin\TransparencyDashboardController;
 use App\Http\Controllers\Api\V1\ChallengeController;
 use App\Http\Controllers\Api\V1\CivicCoinController;
@@ -40,6 +42,7 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/config', [ConfigController::class, 'show'])->name('api.v1.config');
     Route::get('/transparency/summary', [TransparencyController::class, 'summary'])
         ->name('api.v1.transparency.summary');
+    Route::get('/sos/config', [SosController::class, 'config'])->name('api.v1.sos.config');
     Route::get('/categories', [CategoryController::class, 'index'])->name('api.v1.categories.index');
 
     Route::prefix('auth')->group(function (): void {
@@ -103,6 +106,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.challenges.active');
         Route::get('/coins/balance', [CivicCoinController::class, 'balance'])
             ->name('api.v1.coins.balance');
+        Route::post('/sos', [SosController::class, 'store'])->name('api.v1.sos.store');
+        Route::get('/sos/mine', [SosController::class, 'mine'])->name('api.v1.sos.mine');
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('api.v1.notifications.index');
         Route::post('/notifications/read', [NotificationController::class, 'markRead'])
@@ -195,5 +200,16 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/admin/transparency/dashboard', [TransparencyDashboardController::class, 'show'])
             ->middleware('admin.permission:'.AdminPermission::ANALYTICS_VIEW)
             ->name('api.v1.admin.transparency.dashboard');
+
+        Route::prefix('admin/sos')
+            ->middleware('admin.permission:'.AdminPermission::GOVERNMENT_MANAGE)
+            ->group(function (): void {
+                Route::get('/active', [SosAdminController::class, 'active'])
+                    ->name('api.v1.admin.sos.active');
+                Route::post('/{sosEvent}/acknowledge', [SosAdminController::class, 'acknowledge'])
+                    ->name('api.v1.admin.sos.acknowledge');
+                Route::post('/{sosEvent}/close', [SosAdminController::class, 'close'])
+                    ->name('api.v1.admin.sos.close');
+            });
     });
 });

@@ -40,7 +40,8 @@ Greenfield product and technical foundations.
 **Phase 34 — Departments + Officers + Jurisdictions:** complete  
 **Phase 35 — Government Report Workflow:** complete  
 **Phase 36 — Public Transparency:** complete  
-**Phase 37 — SOS:** in progress
+**Phase 37 — SOS:** complete  
+**Phase 38 — Adopt-a-Street:** in progress
 
 ## Index
 
@@ -116,4 +117,5 @@ Greenfield product and technical foundations.
 - [Phase 34 Departments + Officers + Jurisdictions](phase-34-departments-officers-jurisdictions.md)
 - [Phase 35 Government Report Workflow](phase-35-government-report-workflow.md)
 - [Phase 36 Public Transparency](phase-36-public-transparency.md)
+- [Phase 37 SOS](phase-37-sos.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

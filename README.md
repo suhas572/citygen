@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 36 — Public Transparency (complete).
+**Current phase:** Phase 37 — SOS (complete).
 
-**Next:** Phase 37 — SOS.
+**Next:** Phase 38 — Adopt-a-Street.
 
 ---
 

@@ -49,8 +49,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 34 | Departments + Officers + Jurisdictions | **Complete** |
 | 35 | Government Report Workflow | **Complete** |
 | 36 | Public Transparency | **Complete** |
-| 37 | SOS | Next |
-| 38 | Adopt-a-Street | Pending |
+| 37 | SOS | **Complete** |
+| 38 | Adopt-a-Street | Next |
 | 39 | Civic Polls | Pending |
 | 40 | AI Enhancements | Pending |
 | 41 | Security Hardening | Pending |
