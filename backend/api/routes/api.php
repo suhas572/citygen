@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\V1\Admin\GovernmentStructureController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ConfigController;
+use App\Http\Controllers\Api\V1\TransparencyController;
+use App\Http\Controllers\Api\V1\Admin\TransparencyDashboardController;
 use App\Http\Controllers\Api\V1\ChallengeController;
 use App\Http\Controllers\Api\V1\CivicCoinController;
 use App\Http\Controllers\Api\V1\DevicePushTokenController;
@@ -36,6 +38,8 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', [HealthController::class, 'show'])->name('api.v1.health');
     Route::get('/config', [ConfigController::class, 'show'])->name('api.v1.config');
+    Route::get('/transparency/summary', [TransparencyController::class, 'summary'])
+        ->name('api.v1.transparency.summary');
     Route::get('/categories', [CategoryController::class, 'index'])->name('api.v1.categories.index');
 
     Route::prefix('auth')->group(function (): void {
@@ -185,6 +189,11 @@ Route::prefix('v1')->group(function (): void {
                         Route::post('/official-updates', [GovernmentReportController::class, 'storeOfficialUpdate'])
                             ->name('api.v1.admin.government.reports.official-updates.store');
                     });
+
             });
+
+        Route::get('/admin/transparency/dashboard', [TransparencyDashboardController::class, 'show'])
+            ->middleware('admin.permission:'.AdminPermission::ANALYTICS_VIEW)
+            ->name('api.v1.admin.transparency.dashboard');
     });
 });

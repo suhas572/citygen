@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 35 — Government Report Workflow (complete).
+**Current phase:** Phase 36 — Public Transparency (complete).
 
-**Next:** Phase 36 — Public Transparency.
+**Next:** Phase 37 — SOS.
 
 ---
 

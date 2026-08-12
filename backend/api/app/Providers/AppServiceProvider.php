@@ -20,7 +20,7 @@ use App\Services\Badges\BadgeService;
 use App\Services\Categories\CategoryService;
 use App\Services\Media\ReportMediaService;
 use App\Services\Government\GovOrganizationService;
-use App\Services\Government\GovernmentReportWorkflowService;
+use App\Services\Government\TransparencyService;
 use App\Services\Government\GovernmentStructureService;
 use App\Services\Moderation\ModerationService;
 use App\Services\Platform\AppSettingsService;
@@ -103,6 +103,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(GovOrganizationService::class);
         $this->app->singleton(GovernmentStructureService::class);
         $this->app->singleton(GovernmentReportWorkflowService::class);
+        $this->app->singleton(TransparencyService::class);
     }
 
     public function boot(): void

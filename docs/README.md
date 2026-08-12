@@ -39,7 +39,8 @@ Greenfield product and technical foundations.
 **Phase 33 — Government Organization System:** complete  
 **Phase 34 — Departments + Officers + Jurisdictions:** complete  
 **Phase 35 — Government Report Workflow:** complete  
-**Phase 36 — Public Transparency:** in progress
+**Phase 36 — Public Transparency:** complete  
+**Phase 37 — SOS:** in progress
 
 ## Index
 
@@ -114,4 +115,5 @@ Greenfield product and technical foundations.
 - [Phase 33 Government Organization System](phase-33-government-organization-system.md)
 - [Phase 34 Departments + Officers + Jurisdictions](phase-34-departments-officers-jurisdictions.md)
 - [Phase 35 Government Report Workflow](phase-35-government-report-workflow.md)
+- [Phase 36 Public Transparency](phase-36-public-transparency.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)
