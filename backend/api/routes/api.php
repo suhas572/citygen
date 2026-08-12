@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Admin\GovOrganizationController;
+use App\Http\Controllers\Api\V1\Admin\GovernmentReportController;
 use App\Http\Controllers\Api\V1\Admin\GovernmentStructureController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
@@ -168,6 +169,22 @@ Route::prefix('v1')->group(function (): void {
                     ->name('api.v1.admin.government.category-maps.store');
                 Route::get('/category-routing', [GovernmentStructureController::class, 'resolveCategoryRouting'])
                     ->name('api.v1.admin.government.category-routing');
+
+                Route::prefix('reports/{report}')
+                    ->group(function (): void {
+                        Route::post('/send-to-department', [GovernmentReportController::class, 'sendToDepartment'])
+                            ->name('api.v1.admin.government.reports.send-to-department');
+                        Route::post('/assign-officer', [GovernmentReportController::class, 'assignOfficer'])
+                            ->name('api.v1.admin.government.reports.assign-officer');
+                        Route::post('/in-progress', [GovernmentReportController::class, 'markInProgress'])
+                            ->name('api.v1.admin.government.reports.in-progress');
+                        Route::post('/resolve', [GovernmentReportController::class, 'resolve'])
+                            ->name('api.v1.admin.government.reports.resolve');
+                        Route::post('/reassign', [GovernmentReportController::class, 'reassign'])
+                            ->name('api.v1.admin.government.reports.reassign');
+                        Route::post('/official-updates', [GovernmentReportController::class, 'storeOfficialUpdate'])
+                            ->name('api.v1.admin.government.reports.official-updates.store');
+                    });
             });
     });
 });

@@ -50,6 +50,8 @@ class ReportResource extends JsonResource
             'created_at' => $this->created_at?->toIso8601String(),
             'media' => ReportMediaResource::collection($this->whenLoaded('media')),
             'comments' => ReportCommentResource::collection($this->whenLoaded('comments')),
+            'assignment' => new ReportAssignmentResource($this->whenLoaded('assignment')),
+            'official_updates' => OfficialUpdateResource::collection($this->whenLoaded('officialUpdates')),
         ];
     }
 
@@ -59,6 +61,8 @@ class ReportResource extends JsonResource
             ReportStatus::Reported => 'Reported',
             ReportStatus::NeedsVerification => 'Needs verification',
             ReportStatus::CommunityVerified => 'Community verified',
+            ReportStatus::SentToDepartment => 'Sent to department',
+            ReportStatus::InProgress => 'In progress',
             ReportStatus::Resolved => 'Resolved',
             ReportStatus::Expired => 'Expired',
             default => 'Reported',

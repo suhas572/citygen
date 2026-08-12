@@ -70,4 +70,14 @@ class Report extends BaseModel
     {
         return $this->hasMany(ReportDuplicate::class, 'primary_report_id');
     }
+
+    public function assignment(): HasOne
+    {
+        return $this->hasOne(ReportAssignment::class);
+    }
+
+    public function officialUpdates(): HasMany
+    {
+        return $this->hasMany(OfficialUpdate::class);
+    }
 }

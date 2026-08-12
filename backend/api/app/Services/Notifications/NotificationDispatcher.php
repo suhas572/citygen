@@ -62,4 +62,24 @@ final class NotificationDispatcher
             ],
         );
     }
+
+    public function governmentUpdate(Report $report, string $title, string $body): void
+    {
+        $report->loadMissing('reporter');
+        $reporter = $report->reporter;
+
+        if ($reporter === null) {
+            return;
+        }
+
+        $this->notifications->notify(
+            $reporter,
+            NotificationType::GovernmentUpdate,
+            $title,
+            $body,
+            [
+                'report_uuid' => $report->uuid,
+            ],
+        );
+    }
 }

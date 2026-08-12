@@ -134,6 +134,8 @@ final class ReportService
                 ReportStatus::Reported,
                 ReportStatus::NeedsVerification,
                 ReportStatus::CommunityVerified,
+                ReportStatus::SentToDepartment,
+                ReportStatus::InProgress,
             ])
             ->where(function ($query): void {
                 $query->whereNull('expires_at')

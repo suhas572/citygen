@@ -40,6 +40,8 @@ final class RouteHazardEvaluator
                 ReportStatus::Reported,
                 ReportStatus::NeedsVerification,
                 ReportStatus::CommunityVerified,
+                ReportStatus::SentToDepartment,
+                ReportStatus::InProgress,
             ])
             ->where('confidence', '>=', $minConfidence)
             ->whereDoesntHave('duplicateOf')

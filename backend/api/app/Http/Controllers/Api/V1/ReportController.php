@@ -79,6 +79,11 @@ class ReportController extends Controller
         $report->load([
             'category',
             'reporter.profile',
+            'assignment.department',
+            'officialUpdates' => fn ($query) => $query
+                ->where('is_public', true)
+                ->with('author')
+                ->latest(),
             'comments' => fn ($query) => $query
                 ->with(['author.profile'])
                 ->whereNull('parent_id')

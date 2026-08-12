@@ -47,8 +47,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 32 | Complete Super Admin Configuration | **Complete** |
 | 33 | Government Organization System | **Complete** |
 | 34 | Departments + Officers + Jurisdictions | **Complete** |
-| 35 | Government Report Workflow | Next |
-| 36 | Public Transparency | Pending |
+| 35 | Government Report Workflow | **Complete** |
+| 36 | Public Transparency | Next |
 | 37 | SOS | Pending |
 | 38 | Adopt-a-Street | Pending |
 | 39 | Civic Polls | Pending |
