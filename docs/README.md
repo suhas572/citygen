@@ -37,7 +37,8 @@ Greenfield product and technical foundations.
 **Phase 31 — Moderation System:** complete  
 **Phase 32 — Complete Super Admin Configuration:** complete  
 **Phase 33 — Government Organization System:** complete  
-**Phase 34 — Departments + Officers + Jurisdictions:** in progress
+**Phase 34 — Departments + Officers + Jurisdictions:** complete  
+**Phase 35 — Government Report Workflow:** in progress
 
 ## Index
 
@@ -110,4 +111,5 @@ Greenfield product and technical foundations.
 - [Phase 31 Moderation System](phase-31-moderation-system.md)
 - [Phase 32 Super Admin Configuration](phase-32-super-admin-configuration.md)
 - [Phase 33 Government Organization System](phase-33-government-organization-system.md)
+- [Phase 34 Departments + Officers + Jurisdictions](phase-34-departments-officers-jurisdictions.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

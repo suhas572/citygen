@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Admin\GovOrganizationController;
+use App\Http\Controllers\Api\V1\Admin\GovernmentStructureController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ConfigController;
@@ -152,6 +153,21 @@ Route::prefix('v1')->group(function (): void {
                     ->name('api.v1.admin.government.organizations.archive');
                 Route::post('/organizations/{organization}/municipalities', [GovOrganizationController::class, 'storeMunicipality'])
                     ->name('api.v1.admin.government.organizations.municipalities.store');
+
+                Route::get('/departments', [GovernmentStructureController::class, 'indexDepartments'])
+                    ->name('api.v1.admin.government.departments.index');
+                Route::post('/departments', [GovernmentStructureController::class, 'storeDepartment'])
+                    ->name('api.v1.admin.government.departments.store');
+                Route::post('/municipalities/{municipality}/jurisdictions', [GovernmentStructureController::class, 'storeJurisdiction'])
+                    ->name('api.v1.admin.government.jurisdictions.store');
+                Route::post('/departments/{department}/jurisdictions/{jurisdiction}', [GovernmentStructureController::class, 'linkJurisdiction'])
+                    ->name('api.v1.admin.government.departments.jurisdictions.link');
+                Route::post('/officers', [GovernmentStructureController::class, 'assignOfficer'])
+                    ->name('api.v1.admin.government.officers.store');
+                Route::post('/category-maps', [GovernmentStructureController::class, 'storeCategoryMap'])
+                    ->name('api.v1.admin.government.category-maps.store');
+                Route::get('/category-routing', [GovernmentStructureController::class, 'resolveCategoryRouting'])
+                    ->name('api.v1.admin.government.category-routing');
             });
     });
 });

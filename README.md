@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 33 — Government Organization System (complete).
+**Current phase:** Phase 34 — Departments + Officers + Jurisdictions (complete).
 
-**Next:** Phase 34 — Departments + Officers + Jurisdictions.
+**Next:** Phase 35 — Government Report Workflow.
 
 ---
 
