@@ -91,6 +91,10 @@ return [
         'limit' => (int) env('CITYGEN_LEADERBOARD_LIMIT', 50),
     ],
 
+    'adopt_a_street' => [
+        'check_in_cooldown_hours' => (int) env('CITYGEN_ADOPT_CHECK_IN_COOLDOWN_HOURS', 24),
+    ],
+
     'reputation' => [
         'reporter_confidence_bonus_max' => (int) env('CITYGEN_REPUTATION_REPORTER_CONFIDENCE_BONUS_MAX', 10),
         'weights' => [

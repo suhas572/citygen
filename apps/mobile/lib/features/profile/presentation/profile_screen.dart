@@ -6,6 +6,7 @@ import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
+import 'package:citygen_mobile/features/adopt/application/adopt_controller.dart';
 import 'package:citygen_mobile/features/rewards/application/rewards_controller.dart';
 import 'package:citygen_mobile/features/sos/application/sos_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
@@ -25,6 +26,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ref.read(profileControllerProvider.notifier).refresh();
       ref.read(rewardsControllerProvider.notifier).refresh();
       ref.read(sosControllerProvider.notifier).refresh();
+      ref.read(adoptControllerProvider.notifier).refresh();
     });
   }
 
@@ -35,6 +37,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         const <BadgeInfo>[];
     final rewards = ref.watch(rewardsControllerProvider).valueOrNull;
     final sos = ref.watch(sosControllerProvider).valueOrNull;
+    final adopt = ref.watch(adoptControllerProvider).valueOrNull;
     final colors = context.cgColors;
 
     return Scaffold(
@@ -129,6 +132,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                       trailing: Icon(Icons.chevron_right, color: colors.danger),
                       onTap: () => context.push('/sos'),
+                    ),
+                  ),
+                  const SizedBox(height: CgSpacing.lg),
+                ],
+                if (adopt?.enabled == true) ...[
+                  Card(
+                    child: ListTile(
+                      leading: Icon(Icons.cleaning_services_outlined, color: colors.primary),
+                      title: const Text('Adopt-a-Street'),
+                      subtitle: const Text(
+                        'Steward a neighborhood block and check in when you visit.',
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/adopt-a-street'),
                     ),
                   ),
                   const SizedBox(height: CgSpacing.lg),

@@ -14,8 +14,10 @@ use App\Http\Controllers\Api\V1\Admin\GovernmentStructureController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ConfigController;
+use App\Http\Controllers\Api\V1\AdoptAreaController;
 use App\Http\Controllers\Api\V1\TransparencyController;
 use App\Http\Controllers\Api\V1\SosController;
+use App\Http\Controllers\Api\V1\Admin\AdoptAreaAdminController;
 use App\Http\Controllers\Api\V1\Admin\SosAdminController;
 use App\Http\Controllers\Api\V1\Admin\TransparencyDashboardController;
 use App\Http\Controllers\Api\V1\ChallengeController;
@@ -108,6 +110,14 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.coins.balance');
         Route::post('/sos', [SosController::class, 'store'])->name('api.v1.sos.store');
         Route::get('/sos/mine', [SosController::class, 'mine'])->name('api.v1.sos.mine');
+        Route::get('/adopt-areas', [AdoptAreaController::class, 'index'])->name('api.v1.adopt-areas.index');
+        Route::get('/adopt-areas/mine', [AdoptAreaController::class, 'mine'])->name('api.v1.adopt-areas.mine');
+        Route::post('/adopt-areas/{adoptArea}/adopt', [AdoptAreaController::class, 'adopt'])
+            ->name('api.v1.adopt-areas.adopt');
+        Route::post('/adopt-area-memberships/{adoptAreaMembership}/check-in', [AdoptAreaController::class, 'checkIn'])
+            ->name('api.v1.adopt-area-memberships.check-in');
+        Route::post('/adopt-area-memberships/{adoptAreaMembership}/abandon', [AdoptAreaController::class, 'abandon'])
+            ->name('api.v1.adopt-area-memberships.abandon');
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('api.v1.notifications.index');
         Route::post('/notifications/read', [NotificationController::class, 'markRead'])
@@ -210,6 +220,17 @@ Route::prefix('v1')->group(function (): void {
                     ->name('api.v1.admin.sos.acknowledge');
                 Route::post('/{sosEvent}/close', [SosAdminController::class, 'close'])
                     ->name('api.v1.admin.sos.close');
+            });
+
+        Route::prefix('admin/adopt-areas')
+            ->middleware('admin.permission:'.AdminPermission::GOVERNMENT_MANAGE)
+            ->group(function (): void {
+                Route::get('/', [AdoptAreaAdminController::class, 'index'])
+                    ->name('api.v1.admin.adopt-areas.index');
+                Route::post('/', [AdoptAreaAdminController::class, 'store'])
+                    ->name('api.v1.admin.adopt-areas.store');
+                Route::patch('/{adoptArea}', [AdoptAreaAdminController::class, 'update'])
+                    ->name('api.v1.admin.adopt-areas.update');
             });
     });
 });

@@ -21,6 +21,7 @@ use App\Services\Categories\CategoryService;
 use App\Services\Media\ReportMediaService;
 use App\Services\Government\GovOrganizationService;
 use App\Services\Sos\SosService;
+use App\Services\Adopt\AdoptAreaService;
 use App\Services\Government\TransparencyService;
 use App\Services\Government\GovernmentStructureService;
 use App\Services\Moderation\ModerationService;
@@ -106,6 +107,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(GovernmentReportWorkflowService::class);
         $this->app->singleton(TransparencyService::class);
         $this->app->singleton(SosService::class);
+        $this->app->singleton(AdoptAreaService::class);
     }
 
     public function boot(): void
