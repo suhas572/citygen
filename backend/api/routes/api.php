@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Admin\GovOrganizationController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ConfigController;
@@ -134,6 +135,23 @@ Route::prefix('v1')->group(function (): void {
                     ->name('api.v1.admin.moderation.comments.decide');
                 Route::post('/reports/merge-duplicates', [ModerationController::class, 'mergeDuplicates'])
                     ->name('api.v1.admin.reports.merge-duplicates');
+            });
+
+        Route::prefix('admin/government')
+            ->middleware('admin.permission:'.AdminPermission::GOVERNMENT_MANAGE)
+            ->group(function (): void {
+                Route::get('/organizations', [GovOrganizationController::class, 'index'])
+                    ->name('api.v1.admin.government.organizations.index');
+                Route::post('/organizations', [GovOrganizationController::class, 'store'])
+                    ->name('api.v1.admin.government.organizations.store');
+                Route::get('/organizations/{organization}', [GovOrganizationController::class, 'show'])
+                    ->name('api.v1.admin.government.organizations.show');
+                Route::patch('/organizations/{organization}', [GovOrganizationController::class, 'update'])
+                    ->name('api.v1.admin.government.organizations.update');
+                Route::post('/organizations/{organization}/archive', [GovOrganizationController::class, 'archive'])
+                    ->name('api.v1.admin.government.organizations.archive');
+                Route::post('/organizations/{organization}/municipalities', [GovOrganizationController::class, 'storeMunicipality'])
+                    ->name('api.v1.admin.government.organizations.municipalities.store');
             });
     });
 });

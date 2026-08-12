@@ -19,6 +19,7 @@ use App\Services\Badges\BadgeProgressCalculator;
 use App\Services\Badges\BadgeService;
 use App\Services\Categories\CategoryService;
 use App\Services\Media\ReportMediaService;
+use App\Services\Government\GovOrganizationService;
 use App\Services\Moderation\ModerationService;
 use App\Services\Platform\AppSettingsService;
 use App\Services\Platform\ConfigDeliveryService;
@@ -97,6 +98,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(AppSettingsService::class);
         $this->app->singleton(FeatureFlagService::class);
         $this->app->singleton(ConfigDeliveryService::class);
+        $this->app->singleton(GovOrganizationService::class);
     }
 
     public function boot(): void

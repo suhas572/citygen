@@ -32,6 +32,10 @@ final class AdminPermission
 
     public const ANALYTICS_VIEW = 'analytics.view';
 
+    public const GOVERNMENT_VIEW = 'government.view';
+
+    public const GOVERNMENT_MANAGE = 'government.manage';
+
     /**
      * @return list<string>
      */
@@ -52,6 +56,8 @@ final class AdminPermission
             self::FLAGS_MANAGE,
             self::SETTINGS_MANAGE,
             self::ANALYTICS_VIEW,
+            self::GOVERNMENT_VIEW,
+            self::GOVERNMENT_MANAGE,
         ];
     }
 }

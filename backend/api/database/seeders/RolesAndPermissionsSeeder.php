@@ -36,6 +36,8 @@ class RolesAndPermissionsSeeder extends Seeder
                     AdminPermission::FLAGS_MANAGE,
                     AdminPermission::SETTINGS_MANAGE,
                     AdminPermission::ANALYTICS_VIEW,
+                    AdminPermission::GOVERNMENT_VIEW,
+                    AdminPermission::GOVERNMENT_MANAGE,
                 ],
                 AdminRole::MODERATOR => [
                     AdminPermission::ACCESS,
@@ -49,6 +51,8 @@ class RolesAndPermissionsSeeder extends Seeder
                     AdminPermission::REPORTS_VIEW,
                     AdminPermission::REPORTS_RESOLVE,
                     AdminPermission::ANALYTICS_VIEW,
+                    AdminPermission::GOVERNMENT_VIEW,
+                    AdminPermission::GOVERNMENT_MANAGE,
                 ],
                 AdminRole::DEPARTMENT_ADMIN => [
                     AdminPermission::ACCESS,
