@@ -22,6 +22,7 @@ use App\Services\Media\ReportMediaService;
 use App\Services\Government\GovOrganizationService;
 use App\Services\Sos\SosService;
 use App\Services\Adopt\AdoptAreaService;
+use App\Services\Ai\AiAssistService;
 use App\Services\Polls\PollService;
 use App\Services\Government\TransparencyService;
 use App\Services\Government\GovernmentStructureService;
@@ -110,6 +111,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(SosService::class);
         $this->app->singleton(AdoptAreaService::class);
         $this->app->singleton(PollService::class);
+        $this->app->singleton(AiAssistService::class);
     }
 
     public function boot(): void

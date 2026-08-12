@@ -52,10 +52,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 37 | SOS | **Complete** |
 | 38 | Adopt-a-Street | **Complete** |
 | 39 | Civic Polls | **Complete** |
-| 40 | AI Enhancements | Next |
-| 39 | Civic Polls | Pending |
-| 40 | AI Enhancements | Pending |
-| 41 | Security Hardening | Pending |
+| 40 | AI Enhancements | **Complete** |
+| 41 | Security Hardening | Next |
 | 42 | Performance + Scalability | Pending |
 | 43 | Complete Regression | Pending |
 | 44 | Production Preparation | Pending |

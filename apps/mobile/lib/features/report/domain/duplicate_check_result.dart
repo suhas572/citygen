@@ -4,8 +4,10 @@ class DuplicateCheckResult {
   const DuplicateCheckResult({
     required this.hasDuplicates,
     required this.candidates,
+    this.aiDuplicateRisk,
   });
 
   final bool hasDuplicates;
   final List<SubmittedReport> candidates;
+  final int? aiDuplicateRisk;
 }

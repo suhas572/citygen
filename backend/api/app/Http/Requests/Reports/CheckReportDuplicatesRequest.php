@@ -20,6 +20,7 @@ class CheckReportDuplicatesRequest extends FormRequest
             'category_slug' => ['required', 'string', 'max:255'],
             'latitude' => ['required', 'numeric', 'between:-90,90'],
             'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'description' => ['nullable', 'string', 'max:500'],
         ];
     }
 }

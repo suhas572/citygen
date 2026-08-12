@@ -43,7 +43,8 @@ Greenfield product and technical foundations.
 **Phase 37 — SOS:** complete  
 **Phase 38 — Adopt-a-Street:** complete  
 **Phase 39 — Civic Polls:** complete  
-**Phase 40 — AI Enhancements:** in progress
+**Phase 40 — AI Enhancements:** complete  
+**Phase 41 — Security Hardening:** in progress
 
 ## Index
 
@@ -122,4 +123,5 @@ Greenfield product and technical foundations.
 - [Phase 37 SOS](phase-37-sos.md)
 - [Phase 38 Adopt-a-Street](phase-38-adopt-a-street.md)
 - [Phase 39 Civic Polls](phase-39-civic-polls.md)
+- [Phase 40 AI Enhancements](phase-40-ai-enhancements.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

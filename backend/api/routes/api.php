@@ -14,10 +14,12 @@ use App\Http\Controllers\Api\V1\Admin\GovernmentStructureController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ConfigController;
+use App\Http\Controllers\Api\V1\AiController;
 use App\Http\Controllers\Api\V1\PollController;
 use App\Http\Controllers\Api\V1\AdoptAreaController;
 use App\Http\Controllers\Api\V1\TransparencyController;
 use App\Http\Controllers\Api\V1\SosController;
+use App\Http\Controllers\Api\V1\Admin\AiAdminController;
 use App\Http\Controllers\Api\V1\Admin\PollAdminController;
 use App\Http\Controllers\Api\V1\Admin\AdoptAreaAdminController;
 use App\Http\Controllers\Api\V1\Admin\SosAdminController;
@@ -123,6 +125,10 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/polls/active', [PollController::class, 'active'])->name('api.v1.polls.active');
         Route::get('/polls/{poll}', [PollController::class, 'show'])->name('api.v1.polls.show');
         Route::post('/polls/{poll}/vote', [PollController::class, 'vote'])->name('api.v1.polls.vote');
+        Route::post('/ai/category-suggestion', [AiController::class, 'suggestCategory'])
+            ->name('api.v1.ai.category-suggestion');
+        Route::post('/ai/duplicate-analysis', [AiController::class, 'duplicateAnalysis'])
+            ->name('api.v1.ai.duplicate-analysis');
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('api.v1.notifications.index');
         Route::post('/notifications/read', [NotificationController::class, 'markRead'])
@@ -251,6 +257,13 @@ Route::prefix('v1')->group(function (): void {
                     ->name('api.v1.admin.polls.options.store');
                 Route::post('/{poll}/close', [PollAdminController::class, 'close'])
                     ->name('api.v1.admin.polls.close');
+            });
+
+        Route::prefix('admin/ai')
+            ->middleware('admin.permission:'.AdminPermission::REPORTS_MODERATE)
+            ->group(function (): void {
+                Route::post('/moderation-hint', [AiAdminController::class, 'moderationHint'])
+                    ->name('api.v1.admin.ai.moderation-hint');
             });
     });
 });

@@ -12,6 +12,7 @@ use App\Http\Requests\Reports\NearbyReportsRequest;
 use App\Http\Resources\MapReportResource;
 use App\Http\Resources\ReportResource;
 use App\Models\Report;
+use App\Services\Ai\AiAssistService;
 use App\Services\Reports\ReportService;
 use App\Support\Api\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -36,17 +37,36 @@ class ReportController extends Controller
     public function checkDuplicates(
         CheckReportDuplicatesRequest $request,
         ReportService $reports,
+        AiAssistService $ai,
     ): JsonResponse {
+        $categorySlug = $request->validated('category_slug');
+        $latitude = (float) $request->validated('latitude');
+        $longitude = (float) $request->validated('longitude');
+        $description = $request->validated('description');
+
         $candidates = $reports->findDuplicateCandidates(
-            $request->validated('category_slug'),
-            (float) $request->validated('latitude'),
-            (float) $request->validated('longitude'),
+            $categorySlug,
+            $latitude,
+            $longitude,
         );
 
-        return ApiResponse::success([
+        $payload = [
             'has_duplicates' => $candidates->isNotEmpty(),
             'candidates' => ReportResource::collection($candidates),
-        ]);
+        ];
+
+        if ($ai->isEnabled()) {
+            $analysis = $ai->duplicateAnalysis(
+                $categorySlug,
+                $latitude,
+                $longitude,
+                $description,
+            );
+            $payload['ai_duplicate_risk'] = $analysis['ai_duplicate_risk'];
+            $payload['ai_candidates'] = $analysis['candidates'];
+        }
+
+        return ApiResponse::success($payload);
     }
 
     public function mine(Request $request): JsonResponse

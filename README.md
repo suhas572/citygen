@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 39 — Civic Polls (complete).
+**Current phase:** Phase 40 — AI Enhancements (complete).
 
-**Next:** Phase 40 — AI Enhancements.
+**Next:** Phase 41 — Security Hardening.
 
 ---
 

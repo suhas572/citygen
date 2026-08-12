@@ -95,6 +95,19 @@ return [
         'check_in_cooldown_hours' => (int) env('CITYGEN_ADOPT_CHECK_IN_COOLDOWN_HOURS', 24),
     ],
 
+    'ai' => [
+        'category_keywords' => [
+            'pothole' => ['pothole', 'hole', 'crack', 'bump', 'road'],
+            'flood' => ['flood', 'flooding', 'water', 'drain'],
+            'accident' => ['accident', 'crash', 'collision', 'wreck'],
+            'garbage' => ['garbage', 'trash', 'litter', 'dump'],
+            'streetlight' => ['light', 'lamp', 'dark', 'streetlight'],
+            'tree' => ['tree', 'branch', 'fallen', 'obstruction'],
+            'construction' => ['construction', 'blocked', 'work zone'],
+        ],
+        'moderation_terms' => ['spam', 'scam', 'idiot', 'hate'],
+    ],
+
     'reputation' => [
         'reporter_confidence_bonus_max' => (int) env('CITYGEN_REPUTATION_REPORTER_CONFIDENCE_BONUS_MAX', 10),
         'weights' => [

@@ -31,6 +31,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
   bool _submitting = false;
   bool _showDuplicate = false;
   String? _duplicateReportId;
+  int? _aiDuplicateRisk;
   int _xpAwarded = 10;
 
   @override
@@ -171,6 +172,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
               const SizedBox(height: CgSpacing.md),
               _DuplicatePanel(
                 categoryName: _category!.name,
+                aiDuplicateRisk: _aiDuplicateRisk,
                 onView: () {
                   final reportId = _duplicateReportId ??
                       ref.read(reportsProvider).firstOrNull?.id;
@@ -267,6 +269,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
         categorySlug: _category!.id,
         latitude: position.latitude,
         longitude: position.longitude,
+        description: _description.text.trim(),
       );
 
       if (!mounted) return;
@@ -276,6 +279,7 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
           _submitting = false;
           _showDuplicate = true;
           _duplicateReportId = duplicates.candidates.firstOrNull?.uuid;
+          _aiDuplicateRisk = duplicates.aiDuplicateRisk;
         });
         return;
       }
@@ -361,12 +365,14 @@ class _ReportFlowScreenState extends ConsumerState<ReportFlowScreen> {
 class _DuplicatePanel extends StatelessWidget {
   const _DuplicatePanel({
     required this.categoryName,
+    this.aiDuplicateRisk,
     required this.onView,
     required this.onConfirm,
     required this.onReportAnyway,
   });
 
   final String categoryName;
+  final int? aiDuplicateRisk;
   final VoidCallback onView;
   final VoidCallback onConfirm;
   final VoidCallback onReportAnyway;
@@ -395,6 +401,13 @@ class _DuplicatePanel extends StatelessWidget {
               context,
             ).textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
           ),
+          if (aiDuplicateRisk != null && aiDuplicateRisk! >= 70) ...[
+            const SizedBox(height: CgSpacing.xs),
+            Text(
+              'AI check: high similarity (${aiDuplicateRisk}%).',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
           const SizedBox(height: CgSpacing.sm),
           SecondaryButton(label: 'View existing', onPressed: onView),
           const SizedBox(height: CgSpacing.xs),

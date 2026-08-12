@@ -18,6 +18,7 @@ class ReportRepository {
     required String categorySlug,
     required double latitude,
     required double longitude,
+    String? description,
   }) async {
     final response = await _dio.post<Map<String, dynamic>>(
       '/reports/duplicate-check',
@@ -25,6 +26,7 @@ class ReportRepository {
         'category_slug': categorySlug,
         'latitude': latitude,
         'longitude': longitude,
+        if (description != null && description.isNotEmpty) 'description': description,
       },
     );
 
@@ -35,6 +37,7 @@ class ReportRepository {
     return DuplicateCheckResult(
       hasDuplicates: data['has_duplicates'] as bool? ?? false,
       candidates: candidates.map(SubmittedReport.fromJson).toList(),
+      aiDuplicateRisk: (data['ai_duplicate_risk'] as num?)?.toInt(),
     );
   }
 
