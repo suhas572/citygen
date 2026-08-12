@@ -35,7 +35,8 @@ Greenfield product and technical foundations.
 **Phase 29 — Leaderboard + Your Impact:** complete  
 **Phase 30 — Weekly Challenges + Civic Coins:** complete  
 **Phase 31 — Moderation System:** complete  
-**Phase 32 — Complete Super Admin Configuration:** in progress
+**Phase 32 — Complete Super Admin Configuration:** complete  
+**Phase 33 — Government Organization System:** in progress
 
 ## Index
 
@@ -106,4 +107,5 @@ Greenfield product and technical foundations.
 - [Phase 29 Leaderboard + Your Impact](phase-29-leaderboard-your-impact.md)
 - [Phase 30 Weekly Challenges + Civic Coins](phase-30-weekly-challenges-civic-coins.md)
 - [Phase 31 Moderation System](phase-31-moderation-system.md)
+- [Phase 32 Super Admin Configuration](phase-32-super-admin-configuration.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

@@ -44,8 +44,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 29 | Leaderboard + Your Impact | **Complete** |
 | 30 | Weekly Challenges + Civic Coins | **Complete** |
 | 31 | Moderation System | **Complete** |
-| 32 | Complete Super Admin Configuration | Next |
-| 33 | Government Organization System | Pending |
+| 32 | Complete Super Admin Configuration | **Complete** |
+| 33 | Government Organization System | Next |
 | 34 | Departments + Officers + Jurisdictions | Pending |
 | 35 | Government Report Workflow | Pending |
 | 36 | Public Transparency | Pending |

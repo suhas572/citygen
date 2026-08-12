@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
+use App\Http\Controllers\Api\V1\ConfigController;
 use App\Http\Controllers\Api\V1\ChallengeController;
 use App\Http\Controllers\Api\V1\CivicCoinController;
 use App\Http\Controllers\Api\V1\DevicePushTokenController;
@@ -31,6 +32,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
     Route::get('/health', [HealthController::class, 'show'])->name('api.v1.health');
+    Route::get('/config', [ConfigController::class, 'show'])->name('api.v1.config');
     Route::get('/categories', [CategoryController::class, 'index'])->name('api.v1.categories.index');
 
     Route::prefix('auth')->group(function (): void {
