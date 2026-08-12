@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 30 — Weekly Challenges + Civic Coins (complete).
+**Current phase:** Phase 31 — Moderation System (complete).
 
-**Next:** Phase 31 — Moderation System.
+**Next:** Phase 32 — Complete Super Admin Configuration.
 
 ---
 

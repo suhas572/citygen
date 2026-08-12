@@ -19,6 +19,7 @@ use App\Services\Badges\BadgeProgressCalculator;
 use App\Services\Badges\BadgeService;
 use App\Services\Categories\CategoryService;
 use App\Services\Media\ReportMediaService;
+use App\Services\Moderation\ModerationService;
 use App\Services\Notifications\DevicePushTokenService;
 use App\Services\Notifications\LogPushGateway;
 use App\Services\Notifications\NotificationDispatcher;
@@ -89,6 +90,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(RouteHazardEvaluator::class);
         $this->app->singleton(DuplicateReportDetector::class);
         $this->app->singleton(ReportMediaService::class);
+        $this->app->singleton(ModerationService::class);
     }
 
     public function boot(): void

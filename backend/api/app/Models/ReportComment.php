@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MediaModerationState;
 use App\Models\Concerns\HasPublicUuid;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,6 +13,8 @@ class ReportComment extends BaseModel
 
     protected $casts = [
         'is_official' => 'boolean',
+        'moderation_state' => MediaModerationState::class,
+        'moderated_at' => 'datetime',
     ];
 
     public function report(): BelongsTo
@@ -22,6 +25,11 @@ class ReportComment extends BaseModel
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
+    }
+
+    public function moderator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'moderated_by_id');
     }
 
     public function parent(): BelongsTo

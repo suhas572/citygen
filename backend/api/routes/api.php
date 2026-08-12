@@ -8,6 +8,8 @@ use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Admin\ModerationController;
+use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ChallengeController;
 use App\Http\Controllers\Api\V1\CivicCoinController;
 use App\Http\Controllers\Api\V1\DevicePushTokenController;
@@ -24,6 +26,7 @@ use App\Http\Controllers\Api\V1\ReportVerificationController;
 use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\ReportDuplicateController;
 use App\Http\Controllers\Api\V1\ReportMediaController;
+use App\Support\Rbac\AdminPermission;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -101,6 +104,8 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.notification-preferences.update');
         Route::post('/devices/push-tokens', [DevicePushTokenController::class, 'store'])
             ->name('api.v1.devices.push-tokens.store');
+        Route::post('/flags', [ContentFlagController::class, 'store'])
+            ->name('api.v1.flags.store');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])
@@ -111,5 +116,22 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.reports.media.index');
         Route::get('/reports/{report}/media/{media}', [ReportMediaController::class, 'show'])
             ->name('api.v1.reports.media.show');
+
+        Route::prefix('admin')
+            ->middleware('admin.permission:'.AdminPermission::REPORTS_MODERATE)
+            ->group(function (): void {
+                Route::get('/moderation/summary', [ModerationController::class, 'summary'])
+                    ->name('api.v1.admin.moderation.summary');
+                Route::get('/moderation/media', [ModerationController::class, 'mediaQueue'])
+                    ->name('api.v1.admin.moderation.media');
+                Route::get('/moderation/comments', [ModerationController::class, 'commentQueue'])
+                    ->name('api.v1.admin.moderation.comments');
+                Route::post('/moderation/media/{media}', [ModerationController::class, 'moderateMedia'])
+                    ->name('api.v1.admin.moderation.media.decide');
+                Route::post('/moderation/comments/{comment}', [ModerationController::class, 'moderateComment'])
+                    ->name('api.v1.admin.moderation.comments.decide');
+                Route::post('/reports/merge-duplicates', [ModerationController::class, 'mergeDuplicates'])
+                    ->name('api.v1.admin.reports.merge-duplicates');
+            });
     });
 });

@@ -6,11 +6,16 @@ use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\ReportDuplicate;
 use App\Models\User;
+use App\Services\Admin\AuditLogService;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
 final class DuplicateReportDetector
 {
+    public function __construct(
+        private readonly AuditLogService $audit,
+    ) {}
+
     /**
      * @return Collection<int, Report>
      */
@@ -54,8 +59,12 @@ final class DuplicateReportDetector
             ->values();
     }
 
-    public function link(User $actor, Report $duplicate, Report $primary): ReportDuplicate
-    {
+    public function link(
+        User $actor,
+        Report $duplicate,
+        Report $primary,
+        string $source = 'citizen',
+    ): ReportDuplicate {
         if ($duplicate->id === $primary->id) {
             throw ValidationException::withMessages([
                 'primary_report_uuid' => ['A report cannot be linked to itself.'],
@@ -84,8 +93,24 @@ final class DuplicateReportDetector
             'primary_report_id' => $primary->id,
             'duplicate_report_id' => $duplicate->id,
             'linked_by_user_id' => $actor->id,
-            'source' => 'citizen',
+            'source' => $source,
         ]);
+    }
+
+    public function mergeAsAdmin(User $admin, Report $duplicate, Report $primary): ReportDuplicate
+    {
+        $link = $this->link($admin, $duplicate, $primary, 'admin');
+
+        $this->audit->record(
+            'report.duplicate.merged',
+            Report::class,
+            (string) $primary->id,
+            before: ['duplicate_report_id' => $duplicate->id],
+            after: ['duplicate_report_id' => $duplicate->id, 'source' => 'admin'],
+            actor: $admin,
+        );
+
+        return $link;
     }
 
     private function distanceMeters(

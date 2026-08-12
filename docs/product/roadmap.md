@@ -43,8 +43,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 28 | Badges | **Complete** |
 | 29 | Leaderboard + Your Impact | **Complete** |
 | 30 | Weekly Challenges + Civic Coins | **Complete** |
-| 31 | Moderation System | Next |
-| 32 | Complete Super Admin Configuration | Pending |
+| 31 | Moderation System | **Complete** |
+| 32 | Complete Super Admin Configuration | Next |
 | 33 | Government Organization System | Pending |
 | 34 | Departments + Officers + Jurisdictions | Pending |
 | 35 | Government Report Workflow | Pending |

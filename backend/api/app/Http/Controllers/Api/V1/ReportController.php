@@ -82,6 +82,10 @@ class ReportController extends Controller
             'comments' => fn ($query) => $query
                 ->with(['author.profile'])
                 ->whereNull('parent_id')
+                ->whereNotIn('moderation_state', [
+                    MediaModerationState::Rejected,
+                    MediaModerationState::Flagged,
+                ])
                 ->oldest(),
             'media' => fn ($query) => $query
                 ->where('processing_state', MediaProcessingState::Ready)

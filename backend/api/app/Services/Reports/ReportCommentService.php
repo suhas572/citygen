@@ -36,6 +36,10 @@ final class ReportCommentService
         return $report->comments()
             ->with(['author.profile'])
             ->whereNull('parent_id')
+            ->whereNotIn('moderation_state', [
+                \App\Enums\MediaModerationState::Rejected,
+                \App\Enums\MediaModerationState::Flagged,
+            ])
             ->oldest()
             ->get();
     }
@@ -49,6 +53,7 @@ final class ReportCommentService
             'report_id' => $report->id,
             'author_id' => $author->id,
             'body' => trim($body),
+            'moderation_state' => \App\Enums\MediaModerationState::Pending,
         ])->load(['author.profile']);
 
         $this->notifications->commentOnReport($comment);
