@@ -16,6 +16,7 @@ import 'package:citygen_mobile/features/map/presentation/map_home_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/active_navigation_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/destination_search_screen.dart';
 import 'package:citygen_mobile/features/navigation/presentation/route_preview_screen.dart';
+import 'package:citygen_mobile/features/polls/presentation/polls_screen.dart';
 import 'package:citygen_mobile/features/adopt/application/adopt_controller.dart';
 import 'package:citygen_mobile/features/adopt/presentation/adopt_street_screen.dart';
 import 'package:citygen_mobile/features/profile/presentation/edit_profile_screen.dart';
@@ -155,6 +156,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/navigation',
         parentNavigatorKey: _rootKey,
         builder: (context, state) => const ActiveNavigationScreen(),
+      ),
+      GoRoute(
+        path: '/polls',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => const PollsScreen(),
       ),
       GoRoute(
         path: '/adopt-a-street',

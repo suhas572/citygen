@@ -42,7 +42,8 @@ Greenfield product and technical foundations.
 **Phase 36 — Public Transparency:** complete  
 **Phase 37 — SOS:** complete  
 **Phase 38 — Adopt-a-Street:** complete  
-**Phase 39 — Civic Polls:** in progress
+**Phase 39 — Civic Polls:** complete  
+**Phase 40 — AI Enhancements:** in progress
 
 ## Index
 
@@ -120,4 +121,5 @@ Greenfield product and technical foundations.
 - [Phase 36 Public Transparency](phase-36-public-transparency.md)
 - [Phase 37 SOS](phase-37-sos.md)
 - [Phase 38 Adopt-a-Street](phase-38-adopt-a-street.md)
+- [Phase 39 Civic Polls](phase-39-civic-polls.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

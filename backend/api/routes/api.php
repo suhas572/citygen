@@ -14,9 +14,11 @@ use App\Http\Controllers\Api\V1\Admin\GovernmentStructureController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\ContentFlagController;
 use App\Http\Controllers\Api\V1\ConfigController;
+use App\Http\Controllers\Api\V1\PollController;
 use App\Http\Controllers\Api\V1\AdoptAreaController;
 use App\Http\Controllers\Api\V1\TransparencyController;
 use App\Http\Controllers\Api\V1\SosController;
+use App\Http\Controllers\Api\V1\Admin\PollAdminController;
 use App\Http\Controllers\Api\V1\Admin\AdoptAreaAdminController;
 use App\Http\Controllers\Api\V1\Admin\SosAdminController;
 use App\Http\Controllers\Api\V1\Admin\TransparencyDashboardController;
@@ -118,6 +120,9 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.adopt-area-memberships.check-in');
         Route::post('/adopt-area-memberships/{adoptAreaMembership}/abandon', [AdoptAreaController::class, 'abandon'])
             ->name('api.v1.adopt-area-memberships.abandon');
+        Route::get('/polls/active', [PollController::class, 'active'])->name('api.v1.polls.active');
+        Route::get('/polls/{poll}', [PollController::class, 'show'])->name('api.v1.polls.show');
+        Route::post('/polls/{poll}/vote', [PollController::class, 'vote'])->name('api.v1.polls.vote');
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('api.v1.notifications.index');
         Route::post('/notifications/read', [NotificationController::class, 'markRead'])
@@ -231,6 +236,21 @@ Route::prefix('v1')->group(function (): void {
                     ->name('api.v1.admin.adopt-areas.store');
                 Route::patch('/{adoptArea}', [AdoptAreaAdminController::class, 'update'])
                     ->name('api.v1.admin.adopt-areas.update');
+            });
+
+        Route::prefix('admin/polls')
+            ->middleware('admin.permission:'.AdminPermission::GOVERNMENT_MANAGE)
+            ->group(function (): void {
+                Route::get('/', [PollAdminController::class, 'index'])
+                    ->name('api.v1.admin.polls.index');
+                Route::post('/', [PollAdminController::class, 'store'])
+                    ->name('api.v1.admin.polls.store');
+                Route::patch('/{poll}', [PollAdminController::class, 'update'])
+                    ->name('api.v1.admin.polls.update');
+                Route::post('/{poll}/options', [PollAdminController::class, 'storeOption'])
+                    ->name('api.v1.admin.polls.options.store');
+                Route::post('/{poll}/close', [PollAdminController::class, 'close'])
+                    ->name('api.v1.admin.polls.close');
             });
     });
 });

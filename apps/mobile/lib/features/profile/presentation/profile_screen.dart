@@ -6,6 +6,7 @@ import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/features/auth/application/auth_controller.dart';
 import 'package:citygen_mobile/features/badges/application/badges_controller.dart';
 import 'package:citygen_mobile/features/profile/application/profile_controller.dart';
+import 'package:citygen_mobile/features/polls/application/polls_controller.dart';
 import 'package:citygen_mobile/features/adopt/application/adopt_controller.dart';
 import 'package:citygen_mobile/features/rewards/application/rewards_controller.dart';
 import 'package:citygen_mobile/features/sos/application/sos_controller.dart';
@@ -27,6 +28,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ref.read(rewardsControllerProvider.notifier).refresh();
       ref.read(sosControllerProvider.notifier).refresh();
       ref.read(adoptControllerProvider.notifier).refresh();
+      ref.read(pollsControllerProvider.notifier).refresh();
     });
   }
 
@@ -38,6 +40,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final rewards = ref.watch(rewardsControllerProvider).valueOrNull;
     final sos = ref.watch(sosControllerProvider).valueOrNull;
     final adopt = ref.watch(adoptControllerProvider).valueOrNull;
+    final polls = ref.watch(pollsControllerProvider).valueOrNull;
     final colors = context.cgColors;
 
     return Scaffold(
@@ -146,6 +149,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => context.push('/adopt-a-street'),
+                    ),
+                  ),
+                  const SizedBox(height: CgSpacing.lg),
+                ],
+                if (polls?.enabled == true) ...[
+                  Card(
+                    child: ListTile(
+                      leading: Icon(Icons.how_to_vote_outlined, color: colors.primary),
+                      title: const Text('Civic Polls'),
+                      subtitle: const Text(
+                        'Vote on neighborhood questions from your city.',
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/polls'),
                     ),
                   ),
                   const SizedBox(height: CgSpacing.lg),

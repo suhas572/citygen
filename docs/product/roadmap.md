@@ -51,7 +51,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 36 | Public Transparency | **Complete** |
 | 37 | SOS | **Complete** |
 | 38 | Adopt-a-Street | **Complete** |
-| 39 | Civic Polls | Next |
+| 39 | Civic Polls | **Complete** |
+| 40 | AI Enhancements | Next |
 | 39 | Civic Polls | Pending |
 | 40 | AI Enhancements | Pending |
 | 41 | Security Hardening | Pending |
