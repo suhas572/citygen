@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\AuthProviderType;
 use App\Enums\UserStatus;
 use App\Models\User;
 use App\Support\Rbac\AdminRole;
@@ -27,6 +28,11 @@ class SuperAdminSeeder extends Seeder
                 'password' => $password,
                 'status' => UserStatus::Active,
             ],
+        );
+
+        $user->authProviders()->firstOrCreate(
+            ['provider' => AuthProviderType::Email->value],
+            ['provider_user_id' => $email],
         );
 
         if (! $user->hasRole(AdminRole::SUPER_ADMIN, 'admin')) {

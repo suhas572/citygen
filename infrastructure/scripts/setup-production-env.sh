@@ -52,7 +52,9 @@ replace AWS_USE_PATH_STYLE_ENDPOINT "true"
 replace CITYGEN_SUPER_ADMIN_EMAIL "admin@citygen.local"
 replace CITYGEN_SUPER_ADMIN_PASSWORD "$ADMIN_PASSWORD"
 replace SANCTUM_STATEFUL_DOMAINS "$PUBLIC_HOST"
-replace SESSION_DOMAIN "$PUBLIC_HOST"
+# Leave SESSION_DOMAIN empty — "localhost" breaks cookies in some browsers
+replace SESSION_DOMAIN ""
+replace SESSION_SECURE_COOKIE "true"
 
 rm -f "$ENV_FILE.bak"
 
