@@ -46,7 +46,8 @@ Greenfield product and technical foundations.
 **Phase 40 — AI Enhancements:** complete  
 **Phase 41 — Security Hardening:** complete  
 **Phase 42 — Performance + Scalability:** complete  
-**Phase 43 — Complete Regression:** in progress
+**Phase 43 — Complete Regression:** complete  
+**Phase 44 — Production Preparation:** in progress
 
 ## Index
 
@@ -128,4 +129,5 @@ Greenfield product and technical foundations.
 - [Phase 40 AI Enhancements](phase-40-ai-enhancements.md)
 - [Phase 41 Security Hardening](phase-41-security-hardening.md)
 - [Phase 42 Performance + Scalability](phase-42-performance-scalability.md)
+- [Phase 43 Complete Regression](phase-43-complete-regression.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)
