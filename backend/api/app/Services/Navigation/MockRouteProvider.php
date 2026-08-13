@@ -56,6 +56,7 @@ final class MockRouteProvider implements RouteProvider
                 'hazard_count' => min(3, (int) round($directDistanceKm / 2)),
                 'is_safer' => false,
                 'polyline' => $fastPolyline,
+                'steps' => $this->buildSteps($fastPolyline),
             ],
             [
                 'id' => 'safer',
@@ -65,8 +66,62 @@ final class MockRouteProvider implements RouteProvider
                 'hazard_count' => 0,
                 'is_safer' => true,
                 'polyline' => $saferPolyline,
+                'steps' => $this->buildSteps($saferPolyline),
             ],
         ]);
+    }
+
+    /**
+     * @param  list<array{latitude: float, longitude: float}>  $polyline
+     * @return list<array{
+     *     instruction: string,
+     *     distance_meters: int,
+     *     latitude: float,
+     *     longitude: float
+     * }>
+     */
+    private function buildSteps(array $polyline): array
+    {
+        if ($polyline === []) {
+            return [];
+        }
+
+        $steps = [];
+        $segmentCount = max(count($polyline) - 1, 1);
+
+        for ($index = 0; $index < count($polyline); $index++) {
+            $point = $polyline[$index];
+            $distanceMeters = 0;
+
+            if ($index < count($polyline) - 1) {
+                $next = $polyline[$index + 1];
+                $distanceMeters = (int) round(
+                    $this->distanceKm(
+                        $point['latitude'],
+                        $point['longitude'],
+                        $next['latitude'],
+                        $next['longitude'],
+                    ) * 1000,
+                );
+            }
+
+            $instruction = match (true) {
+                $index === 0 => 'Head toward your destination',
+                $index === count($polyline) - 1 => 'Arrive at your destination',
+                $index === (int) floor($segmentCount / 2) => 'Continue straight',
+                $index < (int) floor($segmentCount / 2) => 'Follow the route',
+                default => 'Continue toward your destination',
+            };
+
+            $steps[] = [
+                'instruction' => $instruction,
+                'distance_meters' => $distanceMeters,
+                'latitude' => $point['latitude'],
+                'longitude' => $point['longitude'],
+            ];
+        }
+
+        return $steps;
     }
 
     /**

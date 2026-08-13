@@ -81,6 +81,13 @@ class _ActiveNavigationScreenState
                     distanceLabel: progress.remainingLabel,
                     etaLabel: '${progress.etaMinutes} min',
                   ),
+                  if (session.route.steps.length > 1) ...[
+                    const SizedBox(height: CgSpacing.sm),
+                    _UpcomingTurnsPanel(
+                      steps: session.route.steps,
+                      currentInstruction: progress.instruction,
+                    ),
+                  ],
                   if (_showHazardWarning) ...[
                     const SizedBox(height: CgSpacing.sm),
                     Material(
@@ -157,6 +164,67 @@ class _ActiveNavigationScreenState
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _UpcomingTurnsPanel extends StatelessWidget {
+  const _UpcomingTurnsPanel({
+    required this.steps,
+    required this.currentInstruction,
+  });
+
+  final List<NavigationStep> steps;
+  final String currentInstruction;
+
+  @override
+  Widget build(BuildContext context) {
+    final currentIndex = steps.indexWhere(
+      (step) => step.instruction == currentInstruction,
+    );
+    final startIndex = currentIndex >= 0 ? currentIndex + 1 : 1;
+    final upcoming = steps.skip(startIndex).take(3).toList();
+
+    if (upcoming.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    final colors = context.cgColors;
+
+    return Container(
+      padding: const EdgeInsets.all(CgSpacing.md),
+      decoration: BoxDecoration(
+        color: colors.surfaceElevated.withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(CgRadius.lg),
+        border: Border.all(color: colors.borderSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Then', style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: CgSpacing.xs),
+          for (final step in upcoming) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.subdirectory_arrow_right,
+                  size: 18,
+                  color: colors.textSecondary,
+                ),
+                const SizedBox(width: CgSpacing.xs),
+                Expanded(
+                  child: Text(
+                    step.instruction,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: CgSpacing.xs),
+          ],
         ],
       ),
     );

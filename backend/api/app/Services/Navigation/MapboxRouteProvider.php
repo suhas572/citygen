@@ -99,7 +99,12 @@ final class MapboxRouteProvider implements RouteProvider
 
                 $maneuver = $step['maneuver'] ?? [];
                 $location = $maneuver['location'] ?? null;
+                $maneuverType = (string) ($maneuver['type'] ?? '');
                 $instruction = (string) ($maneuver['instruction'] ?? $maneuver['type'] ?? 'Continue');
+
+                if ($maneuverType === 'depart' && $instruction === 'depart') {
+                    $instruction = 'Head toward your destination';
+                }
 
                 if (! is_array($location) || count($location) < 2) {
                     continue;
