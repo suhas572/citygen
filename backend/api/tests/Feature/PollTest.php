@@ -1,9 +1,10 @@
 <?php
 
+use App\Models\FeatureFlag;
 use App\Models\Poll;
-use App\Models\PollOption;
 use App\Models\PollVote;
 use App\Models\User;
+use App\Services\Platform\FeatureFlagService;
 use App\Support\Rbac\AdminRole;
 use Database\Seeders\FeatureFlagsSeeder;
 use Database\Seeders\PollSeeder;
@@ -13,7 +14,7 @@ beforeEach(function () {
     $this->seed(RolesAndPermissionsSeeder::class);
     $this->seed(FeatureFlagsSeeder::class);
     $this->seed(PollSeeder::class);
-    app(\App\Services\Platform\FeatureFlagService::class)->forgetCache();
+    app(FeatureFlagService::class)->forgetCache();
 });
 
 it('lists active civic polls when feature is enabled', function () {
@@ -31,8 +32,8 @@ it('rejects poll listing when feature flag is off', function () {
     $user = User::factory()->create();
     $token = $user->createToken('test')->plainTextToken;
 
-    \App\Models\FeatureFlag::query()->where('key', 'polls')->update(['enabled' => false]);
-    app(\App\Services\Platform\FeatureFlagService::class)->forgetCache();
+    FeatureFlag::query()->where('key', 'polls')->update(['enabled' => false]);
+    app(FeatureFlagService::class)->forgetCache();
 
     $this->withToken($token)
         ->getJson('/api/v1/polls/active')

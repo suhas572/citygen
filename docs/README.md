@@ -47,7 +47,7 @@ Greenfield product and technical foundations.
 **Phase 41 — Security Hardening:** complete  
 **Phase 42 — Performance + Scalability:** complete  
 **Phase 43 — Complete Regression:** complete  
-**Phase 44 — Production Preparation:** in progress
+**Phase 44 — Production Preparation:** complete
 
 ## Index
 
@@ -130,4 +130,5 @@ Greenfield product and technical foundations.
 - [Phase 41 Security Hardening](phase-41-security-hardening.md)
 - [Phase 42 Performance + Scalability](phase-42-performance-scalability.md)
 - [Phase 43 Complete Regression](phase-43-complete-regression.md)
+- [Phase 44 Production Preparation](phase-44-production-preparation.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

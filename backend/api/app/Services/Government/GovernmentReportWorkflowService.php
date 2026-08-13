@@ -2,7 +2,6 @@
 
 namespace App\Services\Government;
 
-use App\Enums\NotificationType;
 use App\Enums\ReportAssignmentAction;
 use App\Enums\ReportStatus;
 use App\Models\Department;
@@ -225,7 +224,7 @@ final class GovernmentReportWorkflowService
     ): ReportAssignment {
         $assignment = ReportAssignment::query()->where('report_id', $report->id)->first();
 
-        return DB::transaction(function () use ($actor, $report, $department, $reason, $assignment): ReportAssignment {
+        return DB::transaction(function () use ($actor, $report, $department, $reason): ReportAssignment {
             $updated = ReportAssignment::query()->updateOrCreate(
                 ['report_id' => $report->id],
                 [

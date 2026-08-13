@@ -5,6 +5,7 @@ use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\User;
 use App\Models\UserReputation;
+use App\Services\Reports\ReportConfidenceService;
 use App\Services\Reputation\ReputationService;
 use Database\Seeders\LevelsSeeder;
 use Database\Seeders\ReportCategoriesSeeder;
@@ -101,7 +102,7 @@ it('adds reporter reputation bonus to report confidence', function () {
         'confidence' => 25,
     ]);
 
-    $score = app(\App\Services\Reports\ReportConfidenceService::class)->recalculate($report);
+    $score = app(ReportConfidenceService::class)->recalculate($report);
 
     expect($score)->toBeGreaterThan(25);
 });

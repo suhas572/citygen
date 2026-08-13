@@ -12,6 +12,7 @@ final class ReportAgingService
     public function __construct(
         private readonly ReportConfidenceService $confidence,
     ) {}
+
     /**
      * @return array{expired: int, revalidation_flagged: int}
      */

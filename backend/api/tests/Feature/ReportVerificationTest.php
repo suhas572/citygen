@@ -3,9 +3,10 @@
 use App\Enums\ReportStatus;
 use App\Enums\VerificationResponse;
 use App\Models\Report;
-use App\Models\ReportVerification;
 use App\Models\ReportCategory;
+use App\Models\ReportVerification;
 use App\Models\User;
+use App\Services\Reports\ReportVerificationService;
 use Database\Seeders\ReportCategoriesSeeder;
 
 it('requires authentication to verify a report', function () {
@@ -59,7 +60,7 @@ it('records still there verifications and promotes community verified status', f
     $report->refresh();
 
     expect(ReportVerification::query()->where('report_id', $report->id)->count())->toBe(3);
-    expect(app(\App\Services\Reports\ReportVerificationService::class)->confirmationCount($report))->toBe(3);
+    expect(app(ReportVerificationService::class)->confirmationCount($report))->toBe(3);
     expect($report->status)->toBe(ReportStatus::CommunityVerified);
     expect($report->verifications()->where('response', VerificationResponse::StillThere)->count())->toBe(3);
 });

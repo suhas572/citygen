@@ -6,7 +6,6 @@ use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Services\Platform\FeatureFlagService;
 use App\Services\Reports\DuplicateReportDetector;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 

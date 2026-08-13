@@ -5,7 +5,6 @@ namespace App\Services\Reports;
 use App\Enums\ReportStatus;
 use App\Enums\VerificationResponse;
 use App\Models\Report;
-
 use App\Services\Reputation\ReputationService;
 
 final class ReportConfidenceService

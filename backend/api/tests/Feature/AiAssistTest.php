@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\FeatureFlag;
 use App\Models\User;
+use App\Services\Platform\FeatureFlagService;
 use App\Support\Rbac\AdminRole;
 use Database\Seeders\AiSeeder;
 use Database\Seeders\FeatureFlagsSeeder;
@@ -12,7 +14,7 @@ beforeEach(function () {
     $this->seed(FeatureFlagsSeeder::class);
     $this->seed(ReportCategoriesSeeder::class);
     $this->seed(AiSeeder::class);
-    app(\App\Services\Platform\FeatureFlagService::class)->forgetCache();
+    app(FeatureFlagService::class)->forgetCache();
 });
 
 it('suggests a report category from description keywords', function () {
@@ -34,8 +36,8 @@ it('rejects ai endpoints when feature flag is off', function () {
     $user = User::factory()->create();
     $token = $user->createToken('test')->plainTextToken;
 
-    \App\Models\FeatureFlag::query()->where('key', 'ai')->update(['enabled' => false]);
-    app(\App\Services\Platform\FeatureFlagService::class)->forgetCache();
+    FeatureFlag::query()->where('key', 'ai')->update(['enabled' => false]);
+    app(FeatureFlagService::class)->forgetCache();
 
     $this->withToken($token)
         ->postJson('/api/v1/ai/category-suggestion', [

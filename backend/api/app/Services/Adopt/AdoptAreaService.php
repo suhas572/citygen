@@ -257,7 +257,7 @@ final class AdoptAreaService
         return $area->fresh();
     }
 
-  /**
+    /**
      * @return Collection<int, AdoptArea>
      */
     public function listAllAreas(): Collection

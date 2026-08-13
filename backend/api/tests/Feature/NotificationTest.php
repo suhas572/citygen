@@ -7,6 +7,7 @@ use App\Models\NotificationPreference;
 use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\User;
+use App\Services\Notifications\NotificationService;
 use Database\Seeders\ReportCategoriesSeeder;
 use Illuminate\Support\Facades\Log;
 
@@ -126,7 +127,7 @@ it('creates a notification when someone comments on a report', function () {
     expect($notification->title)->toBe('New comment on your report');
 
     Log::shouldHaveReceived('info')
-        ->with('push.notification', \Mockery::type('array'));
+        ->with('push.notification', Mockery::type('array'));
 });
 
 it('skips notifications when preferences are disabled', function () {
@@ -137,7 +138,7 @@ it('skips notifications when preferences are disabled', function () {
         'comments' => false,
     ]);
 
-    $notification = app(\App\Services\Notifications\NotificationService::class)->notify(
+    $notification = app(NotificationService::class)->notify(
         $user,
         NotificationType::Comment,
         'Should not appear',

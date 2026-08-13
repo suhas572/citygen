@@ -51,7 +51,7 @@ class _LeaderboardTab extends ConsumerWidget {
 
     return snapshot.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, __) => const ErrorState(
+      error: (_, _) => const ErrorState(
         title: 'Could not load leaderboard',
         message: 'Pull to refresh and try again.',
       ),

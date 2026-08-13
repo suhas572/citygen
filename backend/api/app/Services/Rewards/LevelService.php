@@ -28,6 +28,7 @@ final class LevelService
         foreach ($levels as $level) {
             if ($totalXp >= $level->min_xp) {
                 $current = $level;
+
                 continue;
             }
 

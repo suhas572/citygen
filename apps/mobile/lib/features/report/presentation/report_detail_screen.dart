@@ -24,7 +24,7 @@ class ReportDetailScreen extends ConsumerWidget {
         appBar: AppBar(title: const Text('Report')),
         body: const LoadingState(message: 'Loading report…'),
       ),
-      error: (_, __) => Scaffold(
+      error: (_, _) => Scaffold(
         appBar: AppBar(title: const Text('Report')),
         body: const ErrorState(
           title: 'Report not found',
@@ -132,7 +132,7 @@ class _ReportDetailBodyState extends ConsumerState<_ReportDetailBody> {
               child: photo?.url != null
                   ? AuthNetworkImage(
                       url: photo!.url!,
-                      errorBuilder: (_, __, ___) => _EvidencePlaceholder(
+                      errorBuilder: (_, _, _) => _EvidencePlaceholder(
                         iconKey: report.iconKey,
                       ),
                     )

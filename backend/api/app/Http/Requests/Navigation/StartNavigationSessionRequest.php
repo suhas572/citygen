@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Navigation;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StartNavigationSessionRequest extends FormRequest
 {

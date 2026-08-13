@@ -9,9 +9,9 @@ use App\Models\SosConfig;
 use App\Models\SosEvent;
 use App\Models\User;
 use App\Services\Admin\AuditLogService;
-use App\Support\Rbac\AdminRole;
 use App\Services\Notifications\NotificationService;
 use App\Services\Platform\FeatureFlagService;
+use App\Support\Rbac\AdminRole;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -33,7 +33,7 @@ final class SosService
         }
     }
 
-  /**
+    /**
      * @return array<string, mixed>|null
      */
     public function publicConfig(): ?array

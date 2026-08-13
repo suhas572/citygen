@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:citygen_mobile/core/network/dio_provider.dart';
 import 'package:citygen_mobile/features/badges/data/badges_repository.dart';
-import 'package:citygen_mobile/features/badges/domain/citizen_badge.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 

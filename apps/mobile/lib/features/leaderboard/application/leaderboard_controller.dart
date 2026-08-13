@@ -4,7 +4,6 @@ import 'package:citygen_mobile/core/network/dio_provider.dart';
 import 'package:citygen_mobile/features/leaderboard/data/leaderboard_repository.dart';
 import 'package:citygen_mobile/features/leaderboard/domain/leaderboard_snapshot.dart';
 import 'package:citygen_mobile/shared/mock/mock_city.dart';
-import 'package:citygen_mobile/shared/mock/models.dart';
 
 final leaderboardRepositoryProvider = Provider<LeaderboardRepository>((ref) {
   return LeaderboardRepository(ref.watch(dioProvider));

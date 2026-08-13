@@ -2,6 +2,7 @@
 
 namespace App\Services\Reports;
 
+use App\Enums\MediaModerationState;
 use App\Enums\XpAction;
 use App\Models\Report;
 use App\Models\ReportComment;
@@ -37,8 +38,8 @@ final class ReportCommentService
             ->with(['author.profile'])
             ->whereNull('parent_id')
             ->whereNotIn('moderation_state', [
-                \App\Enums\MediaModerationState::Rejected,
-                \App\Enums\MediaModerationState::Flagged,
+                MediaModerationState::Rejected,
+                MediaModerationState::Flagged,
             ])
             ->oldest()
             ->get();
@@ -53,7 +54,7 @@ final class ReportCommentService
             'report_id' => $report->id,
             'author_id' => $author->id,
             'body' => trim($body),
-            'moderation_state' => \App\Enums\MediaModerationState::Pending,
+            'moderation_state' => MediaModerationState::Pending,
         ])->load(['author.profile']);
 
         $this->notifications->commentOnReport($comment);

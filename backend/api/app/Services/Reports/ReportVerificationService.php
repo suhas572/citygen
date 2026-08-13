@@ -4,14 +4,14 @@ namespace App\Services\Reports;
 
 use App\Enums\ReportStatus;
 use App\Enums\VerificationResponse;
+use App\Enums\XpAction;
 use App\Models\Report;
 use App\Models\ReportStatusHistory;
 use App\Models\ReportVerification;
 use App\Models\User;
-use App\Enums\XpAction;
-use App\Services\Notifications\NotificationDispatcher;
 use App\Services\Badges\BadgeService;
 use App\Services\Challenges\ChallengeService;
+use App\Services\Notifications\NotificationDispatcher;
 use App\Services\Reputation\ReputationService;
 use App\Services\Rewards\XpService;
 use Illuminate\Support\Facades\DB;

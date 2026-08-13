@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\ContentFlagReason;
 use App\Enums\ContentFlagTargetType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Moderation\StoreContentFlagRequest;
@@ -40,7 +41,7 @@ class ContentFlagController extends Controller
             $request->user(),
             $targetType,
             (int) $targetId,
-            \App\Enums\ContentFlagReason::from($request->validated('reason')),
+            ContentFlagReason::from($request->validated('reason')),
             $request->validated('details'),
         );
 

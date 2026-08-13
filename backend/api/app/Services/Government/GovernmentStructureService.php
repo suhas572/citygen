@@ -129,7 +129,7 @@ final class GovernmentStructureService
         );
     }
 
-  /**
+    /**
      * @param  array<string, mixed>  $attributes
      */
     public function assignOfficer(User $actor, array $attributes): GovOfficer

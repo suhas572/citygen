@@ -1,7 +1,6 @@
 <?php
 
 use App\Services\Navigation\SaferRouteSelector;
-use Illuminate\Support\Collection;
 
 it('recommends a safer route when hazards improve within time budget', function () {
     $selector = app(SaferRouteSelector::class);

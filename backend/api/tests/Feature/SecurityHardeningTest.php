@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\ReportStatus;
+use App\Enums\UserStatus;
 use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\ReportComment;
@@ -104,7 +105,7 @@ it('revokes tokens when an admin suspends a user', function () {
     $user = User::factory()->create();
     $token = $user->createToken('test')->plainTextToken;
 
-    $user->update(['status' => \App\Enums\UserStatus::Suspended]);
+    $user->update(['status' => UserStatus::Suspended]);
     $user->tokens()->delete();
 
     app('auth')->forgetGuards();

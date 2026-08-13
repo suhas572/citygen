@@ -1,8 +1,10 @@
 <?php
 
 use App\Enums\SosEventStatus;
+use App\Models\FeatureFlag;
 use App\Models\SosEvent;
 use App\Models\User;
+use App\Services\Platform\FeatureFlagService;
 use App\Support\Rbac\AdminRole;
 use Database\Seeders\FeatureFlagsSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -12,7 +14,7 @@ beforeEach(function () {
     $this->seed(RolesAndPermissionsSeeder::class);
     $this->seed(FeatureFlagsSeeder::class);
     $this->seed(SosSeeder::class);
-    app(\App\Services\Platform\FeatureFlagService::class)->forgetCache();
+    app(FeatureFlagService::class)->forgetCache();
 });
 
 it('returns sos config when feature is enabled', function () {
@@ -25,8 +27,8 @@ it('returns sos config when feature is enabled', function () {
 });
 
 it('returns disabled sos config when feature flag is off', function () {
-    \App\Models\FeatureFlag::query()->where('key', 'sos')->update(['enabled' => false]);
-    app(\App\Services\Platform\FeatureFlagService::class)->forgetCache();
+    FeatureFlag::query()->where('key', 'sos')->update(['enabled' => false]);
+    app(FeatureFlagService::class)->forgetCache();
 
     $this->getJson('/api/v1/sos/config')
         ->assertOk()

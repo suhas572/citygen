@@ -404,7 +404,7 @@ class _DuplicatePanel extends StatelessWidget {
           if (aiDuplicateRisk != null && aiDuplicateRisk! >= 70) ...[
             const SizedBox(height: CgSpacing.xs),
             Text(
-              'AI check: high similarity (${aiDuplicateRisk}%).',
+              'AI check: high similarity ($aiDuplicateRisk%).',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

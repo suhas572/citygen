@@ -46,8 +46,15 @@ Developers
 - Queue failure alerts
 - Maintenance notices via admin content/flags
 
-## Phase 44 deliverables (later)
+## Phase 44 deliverables
 
-Full CI/CD docs, runbooks, staging/prod checklists, app signing, monitoring dashboards, backup drills.
+| Asset | Purpose |
+|-------|---------|
+| `citygen:readiness-check` | Pre-deploy env/infra validation |
+| `.env.production.example` | Staging/production env template |
+| `infrastructure/docker/api.Dockerfile` | API container image |
+| `production-readiness-check.sh` | Deploy gate script |
+| [staging-runbook.md](staging-runbook.md) | Staging deploy + smoke |
+| [production-checklist.md](production-checklist.md) | Go-live checklist |
 
-Infrastructure folder `infrastructure/` holds Compose, CI workflows, and scripts as they are introduced (not all in Phase 0).
+Infrastructure folder `infrastructure/` holds Compose, CI workflows, Docker images, and scripts.

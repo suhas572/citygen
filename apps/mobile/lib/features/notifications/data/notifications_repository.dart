@@ -25,8 +25,8 @@ class NotificationsRepository {
     await _dio.post<Map<String, dynamic>>(
       '/notifications/read',
       data: {
-        if (uuids != null) 'uuids': uuids,
-        if (all) 'all': true,
+        'uuids?': uuids,
+        'all?': all ? true : null,
       },
     );
   }
@@ -48,8 +48,8 @@ class NotificationsRepository {
     final response = await _dio.patch<Map<String, dynamic>>(
       '/notification-preferences',
       data: {
-        if (comments != null) 'comments': comments,
-        if (pushEnabled != null) 'push_enabled': pushEnabled,
+        'comments?': comments,
+        'push_enabled?': pushEnabled,
       },
     );
 

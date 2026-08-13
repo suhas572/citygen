@@ -3,6 +3,7 @@
 use App\Models\Badge;
 use App\Models\User;
 use App\Models\UserBadge;
+use App\Services\Badges\BadgeService;
 use Database\Seeders\BadgesSeeder;
 use Database\Seeders\LevelsSeeder;
 use Database\Seeders\ReportCategoriesSeeder;
@@ -72,7 +73,7 @@ it('does not double award the same badge', function () {
         'earned_at' => now(),
     ]);
 
-    app(\App\Services\Badges\BadgeService::class)->evaluateAndAward($user);
+    app(BadgeService::class)->evaluateAndAward($user);
 
     expect(UserBadge::query()->where('user_id', $user->id)->count())->toBe(1);
 });

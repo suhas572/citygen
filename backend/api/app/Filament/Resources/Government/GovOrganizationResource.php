@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Government;
 
-use App\Enums\GovOrganizationType;
 use App\Filament\Concerns\AuthorizesAdminAccess;
 use App\Filament\Resources\Government\Pages\CreateGovOrganization;
 use App\Filament\Resources\Government\Pages\EditGovOrganization;

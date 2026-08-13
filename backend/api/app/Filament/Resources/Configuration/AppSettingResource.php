@@ -5,6 +5,8 @@ namespace App\Filament\Resources\Configuration;
 use App\Filament\Concerns\AuthorizesAdminAccess;
 use App\Filament\Resources\Configuration\Pages\EditAppSetting;
 use App\Filament\Resources\Configuration\Pages\ListAppSettings;
+use App\Filament\Resources\Configuration\Schemas\AppSettingForm;
+use App\Filament\Resources\Configuration\Tables\AppSettingsTable;
 use App\Models\AppSetting;
 use App\Support\Rbac\AdminPermission;
 use BackedEnum;
@@ -12,8 +14,6 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Resources\Configuration\Schemas\AppSettingForm;
-use App\Filament\Resources\Configuration\Tables\AppSettingsTable;
 
 class AppSettingResource extends Resource
 {

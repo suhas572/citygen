@@ -7,6 +7,7 @@ use App\Models\Department;
 use App\Models\Municipality;
 use App\Models\Report;
 use App\Models\ReportAssignment;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -177,7 +178,7 @@ final class TransparencyService
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Builder<Report>
+     * @return Builder<Report>
      */
     private function scopedReportsQuery(?Municipality $municipality)
     {

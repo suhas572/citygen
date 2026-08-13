@@ -101,9 +101,9 @@ final class ChallengeService
         );
     }
 
-  /**
-   * @return array<string, mixed>
-   */
+    /**
+     * @return array<string, mixed>
+     */
     private function formatChallenge(Challenge $challenge, UserChallengeProgress $progress): array
     {
         return [

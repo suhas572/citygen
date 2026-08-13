@@ -9,7 +9,6 @@ use App\Services\Reports\DuplicateReportDetector;
 use App\Services\Reports\ReportService;
 use App\Support\Api\ApiResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class ReportDuplicateController extends Controller
 {

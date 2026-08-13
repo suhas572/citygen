@@ -5,6 +5,7 @@ use App\Models\GovOrganization;
 use App\Models\User;
 use App\Support\Rbac\AdminPermission;
 use App\Support\Rbac\AdminRole;
+use Database\Seeders\GovernmentOrganizationsSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
 
 beforeEach(function () {
@@ -60,7 +61,7 @@ it('lists active organizations with municipalities', function () {
     $admin->assignAdminRole(AdminRole::GOVERNMENT_ADMIN);
     $token = $admin->createToken('test')->plainTextToken;
 
-    $this->seed(\Database\Seeders\GovernmentOrganizationsSeeder::class);
+    $this->seed(GovernmentOrganizationsSeeder::class);
 
     $this->withToken($token)
         ->getJson('/api/v1/admin/government/organizations')

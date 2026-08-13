@@ -21,4 +21,22 @@ Health: `GET http://localhost:8080/api/v1/health`
 
 ## CI
 
-GitHub Actions workflow: `.github/workflows/api.yml`
+| Workflow | Scope |
+|----------|-------|
+| `.github/workflows/api.yml` | API tests on `backend/api/**` changes |
+| `.github/workflows/mobile.yml` | Flutter analyze + test |
+| `.github/workflows/regression.yml` | Full suite on `main` |
+
+## Production readiness
+
+```bash
+./infrastructure/scripts/production-readiness-check.sh
+```
+
+See [docs/deployment/production-checklist.md](../docs/deployment/production-checklist.md) and [staging-runbook.md](../docs/deployment/staging-runbook.md).
+
+## Docker image (API)
+
+```bash
+docker build -f infrastructure/docker/api.Dockerfile -t citygen-api .
+```

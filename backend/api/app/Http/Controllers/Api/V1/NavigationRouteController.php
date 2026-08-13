@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Navigation\EvaluateRouteHazardsRequest;
 use App\Http\Requests\Navigation\CalculateRoutesRequest;
+use App\Http\Requests\Navigation\EvaluateRouteHazardsRequest;
 use App\Http\Resources\RouteCandidateResource;
 use App\Services\Navigation\NavigationRouteService;
 use App\Support\Api\ApiResponse;

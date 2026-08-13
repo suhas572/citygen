@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Navigation\EndNavigationSessionRequest;
+use App\Http\Requests\Navigation\NavigationHazardsAheadRequest;
 use App\Http\Requests\Navigation\StartNavigationSessionRequest;
 use App\Http\Resources\NavigationSessionResource;
 use App\Models\NavigationSession;
-use App\Http\Requests\Navigation\NavigationHazardsAheadRequest;
 use App\Services\Navigation\NavigationHazardMonitor;
 use App\Services\Navigation\NavigationSessionService;
 use App\Support\Api\ApiResponse;

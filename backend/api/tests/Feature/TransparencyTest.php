@@ -5,6 +5,7 @@ use App\Models\Department;
 use App\Models\Municipality;
 use App\Models\Report;
 use App\Models\ReportAssignment;
+use App\Models\ReportCategory;
 use App\Models\User;
 use App\Support\Rbac\AdminRole;
 use Database\Seeders\GovernmentOrganizationsSeeder;
@@ -20,7 +21,7 @@ beforeEach(function () {
 });
 
 it('returns public transparency summary without authentication', function () {
-    $category = \App\Models\ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
+    $category = ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
 
     Report::query()->create([
         'reporter_id' => User::factory()->create()->id,
@@ -56,7 +57,7 @@ it('returns public transparency summary without authentication', function () {
 });
 
 it('scopes transparency summary by municipality via department assignments', function () {
-    $category = \App\Models\ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
+    $category = ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
     $municipality = Municipality::query()->where('slug', 'bengaluru')->firstOrFail();
     $department = Department::query()->where('slug', 'roads')->firstOrFail();
 

@@ -13,6 +13,7 @@
 .env
 .env.*
 !.env.example
+!.env.production.example
 credentials.json
 **/google-services.json
 **/GoogleService-Info.plist

@@ -5,7 +5,6 @@ namespace App\Services\Rewards;
 use App\Enums\XpAction;
 use App\Models\User;
 use App\Models\XpLedgerEntry;
-use Illuminate\Support\Facades\DB;
 
 final class XpService
 {

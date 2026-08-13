@@ -9,7 +9,6 @@ use App\Http\Requests\Government\UpdateGovOrganizationRequest;
 use App\Http\Resources\GovOrganizationResource;
 use App\Http\Resources\MunicipalityResource;
 use App\Models\GovOrganization;
-use App\Models\Municipality;
 use App\Services\Government\GovOrganizationService;
 use App\Support\Api\ApiResponse;
 use Illuminate\Http\JsonResponse;

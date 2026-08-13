@@ -36,7 +36,7 @@ class SosRepository {
         'sos_type': sosType,
         'latitude': latitude,
         'longitude': longitude,
-        if (locationAccuracy != null) 'location_accuracy': locationAccuracy,
+        'location_accuracy?': locationAccuracy,
         if (description != null && description.isNotEmpty) 'description': description,
       },
     );

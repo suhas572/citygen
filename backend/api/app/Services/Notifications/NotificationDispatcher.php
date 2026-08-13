@@ -3,6 +3,7 @@
 namespace App\Services\Notifications;
 
 use App\Enums\NotificationType;
+use App\Enums\VerificationResponse;
 use App\Models\Report;
 use App\Models\ReportComment;
 use App\Models\User;
@@ -49,7 +50,7 @@ final class NotificationDispatcher
         }
 
         $confirmations = $report->verifications()
-            ->where('response', \App\Enums\VerificationResponse::StillThere->value)
+            ->where('response', VerificationResponse::StillThere->value)
             ->count();
 
         $this->notifications->notify(

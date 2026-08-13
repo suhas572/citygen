@@ -8,11 +8,11 @@ use App\Models\ReportCategory;
 use App\Models\ReportComment;
 use App\Models\ReportMedia;
 use App\Models\User;
-use App\Support\Rbac\AdminPermission;
 use App\Support\Rbac\AdminRole;
 use Database\Seeders\ReportCategoriesSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
@@ -24,7 +24,7 @@ beforeEach(function () {
 it('requires authentication to flag content', function () {
     $this->postJson('/api/v1/flags', [
         'target_type' => 'report_comment',
-        'target_uuid' => (string) \Illuminate\Support\Str::uuid(),
+        'target_uuid' => (string) Str::uuid(),
         'reason' => 'spam',
     ])->assertUnauthorized();
 });

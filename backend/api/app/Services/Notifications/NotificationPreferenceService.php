@@ -39,9 +39,9 @@ final class NotificationPreferenceService
         return $preferences->fresh();
     }
 
-  /**
-   * @return array<string, bool>
-   */
+    /**
+     * @return array<string, bool>
+     */
     public function defaults(): array
     {
         return [

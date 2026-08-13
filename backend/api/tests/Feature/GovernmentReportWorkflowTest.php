@@ -5,6 +5,7 @@ use App\Models\Department;
 use App\Models\GovOfficer;
 use App\Models\Municipality;
 use App\Models\Report;
+use App\Models\ReportCategory;
 use App\Models\User;
 use App\Support\Rbac\AdminRole;
 use Database\Seeders\GovernmentOrganizationsSeeder;
@@ -23,7 +24,7 @@ it('sends a community verified report to the mapped department', function () {
     $admin = User::factory()->create();
     $admin->assignAdminRole(AdminRole::GOVERNMENT_ADMIN);
     $token = $admin->createToken('test')->plainTextToken;
-    $category = \App\Models\ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
+    $category = ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
     $municipality = Municipality::query()->where('slug', 'bengaluru')->firstOrFail();
 
     $report = Report::query()->create([
@@ -50,7 +51,7 @@ it('marks assigned reports in progress and resolves them', function () {
     $admin = User::factory()->create();
     $admin->assignAdminRole(AdminRole::GOVERNMENT_ADMIN);
     $token = $admin->createToken('test')->plainTextToken;
-    $category = \App\Models\ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
+    $category = ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
     $municipality = Municipality::query()->where('slug', 'bengaluru')->firstOrFail();
 
     $report = Report::query()->create([
@@ -91,7 +92,7 @@ it('assigns officers and posts official updates visible on report detail', funct
     $token = $admin->createToken('test')->plainTextToken;
     $reporter = User::factory()->create();
     $reporterToken = $reporter->createToken('test')->plainTextToken;
-    $category = \App\Models\ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
+    $category = ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
     $department = Department::query()->where('slug', 'roads')->firstOrFail();
     $municipality = Municipality::query()->where('slug', 'bengaluru')->firstOrFail();
 
@@ -142,7 +143,7 @@ it('records assignment history when reassigning departments', function () {
     $admin = User::factory()->create();
     $admin->assignAdminRole(AdminRole::GOVERNMENT_ADMIN);
     $token = $admin->createToken('test')->plainTextToken;
-    $category = \App\Models\ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
+    $category = ReportCategory::query()->where('slug', 'pothole')->firstOrFail();
     $roads = Department::query()->where('slug', 'roads')->firstOrFail();
     $water = Department::query()->where('slug', 'water')->firstOrFail();
     $municipality = Municipality::query()->where('slug', 'bengaluru')->firstOrFail();

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:citygen_mobile/core/location/location_service.dart';
 import 'package:citygen_mobile/core/location/user_position.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
 import 'package:citygen_mobile/features/navigation/application/navigation_repository_provider.dart';

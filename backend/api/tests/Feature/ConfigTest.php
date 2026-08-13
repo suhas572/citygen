@@ -1,7 +1,12 @@
 <?php
 
+use App\Models\FeatureFlag;
+use App\Services\Platform\AppSettingsService;
+use App\Services\Platform\ConfigDeliveryService;
+use App\Services\Platform\FeatureFlagService;
 use Database\Seeders\AppSettingsSeeder;
 use Database\Seeders\FeatureFlagsSeeder;
+use Illuminate\Support\Facades\Cache;
 
 beforeEach(function () {
     $this->seed(FeatureFlagsSeeder::class);
@@ -26,13 +31,13 @@ it('returns public app config without authentication', function () {
 });
 
 it('reflects disabled feature flags in public config', function () {
-    \App\Models\FeatureFlag::query()
+    FeatureFlag::query()
         ->where('key', 'comments')
         ->update(['enabled' => false]);
 
-    app(\App\Services\Platform\FeatureFlagService::class)->forgetCache();
-    app(\App\Services\Platform\ConfigDeliveryService::class);
-    \Illuminate\Support\Facades\Cache::forget('citygen.public_config');
+    app(FeatureFlagService::class)->forgetCache();
+    app(ConfigDeliveryService::class);
+    Cache::forget('citygen.public_config');
 
     $this->getJson('/api/v1/config')
         ->assertOk()
@@ -47,7 +52,7 @@ it('includes navigation policy from app settings', function () {
 });
 
 it('seeds default feature flags', function () {
-    expect(\App\Models\FeatureFlag::query()->count())->toBeGreaterThanOrEqual(10);
+    expect(FeatureFlag::query()->count())->toBeGreaterThanOrEqual(10);
 
     $this->assertDatabaseHas('feature_flags', [
         'key' => 'navigation',
@@ -56,7 +61,7 @@ it('seeds default feature flags', function () {
 });
 
 it('allows super admin to manage settings via service', function () {
-    $service = app(\App\Services\Platform\AppSettingsService::class);
+    $service = app(AppSettingsService::class);
 
     $setting = $service->upsert(
         'test.setting',

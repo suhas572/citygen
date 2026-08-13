@@ -104,8 +104,8 @@ class ReportRepository {
       '/reports/$reportUuid/verifications',
       data: {
         'response': stillThere ? 'still_there' : 'not_there',
-        if (latitude != null) 'latitude': latitude,
-        if (longitude != null) 'longitude': longitude,
+        'latitude?': latitude,
+        'longitude?': longitude,
       },
     );
 

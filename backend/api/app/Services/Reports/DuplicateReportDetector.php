@@ -2,6 +2,7 @@
 
 namespace App\Services\Reports;
 
+use App\Enums\ReportStatus;
 use App\Models\Report;
 use App\Models\ReportCategory;
 use App\Models\ReportDuplicate;
@@ -45,9 +46,9 @@ final class DuplicateReportDetector
             ->where('report_category_id', $category->id)
             ->where('created_at', '>=', $since)
             ->whereIn('status', [
-                \App\Enums\ReportStatus::Reported,
-                \App\Enums\ReportStatus::NeedsVerification,
-                \App\Enums\ReportStatus::CommunityVerified,
+                ReportStatus::Reported,
+                ReportStatus::NeedsVerification,
+                ReportStatus::CommunityVerified,
             ])
             ->whereDoesntHave('duplicateOf')
             ->whereBetween('latitude', [$latitude - $latDelta, $latitude + $latDelta])
