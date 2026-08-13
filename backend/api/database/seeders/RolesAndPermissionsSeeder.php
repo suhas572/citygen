@@ -8,17 +8,22 @@ use App\Support\Rbac\AdminPermission;
 use App\Support\Rbac\AdminRole;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\PermissionRegistrar;
 
 class RolesAndPermissionsSeeder extends Seeder
 {
     public function run(): void
     {
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
         DB::transaction(function (): void {
             $guard = 'admin';
 
             foreach (AdminPermission::all() as $permission) {
                 Permission::findOrCreate($permission, $guard);
             }
+
+            app(PermissionRegistrar::class)->forgetCachedPermissions();
 
             $roles = [
                 AdminRole::SUPER_ADMIN => AdminPermission::all(),

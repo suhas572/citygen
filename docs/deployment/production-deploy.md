@@ -2,6 +2,22 @@
 
 One-command production stack for staging/production-like hosting (Docker).
 
+## Troubleshooting
+
+### Error -102 / connection refused on `https://localhost`
+
+This means nothing is listening on port 443. Common causes:
+
+1. **Docker Desktop is not running** — start it (`open -a Docker` on macOS), then redeploy.
+2. **Stack not deployed** — run `./infrastructure/scripts/deploy-production.sh`.
+3. **API still starting** — wait ~2 minutes after deploy; check `docker compose ... ps`.
+
+Verify:
+
+```bash
+curl -fsk https://localhost/api/v1/health
+```
+
 ## Quick start
 
 ```bash

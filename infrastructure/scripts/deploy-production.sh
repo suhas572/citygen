@@ -6,6 +6,12 @@ COMPOSE_FILE="$ROOT/infrastructure/docker/docker-compose.production.yml"
 ENV_FILE="$ROOT/backend/api/.env.production"
 PUBLIC_HOST="${CITYGEN_PUBLIC_HOST:-localhost}"
 
+if ! docker info >/dev/null 2>&1; then
+  echo "Docker is not running. Start Docker Desktop, then re-run this script." >&2
+  echo "On macOS: open -a Docker" >&2
+  exit 1
+fi
+
 export CITYGEN_PUBLIC_HOST="$PUBLIC_HOST"
 
 echo "==> Prepare production environment file"

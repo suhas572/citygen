@@ -11,7 +11,12 @@ if [ "${CITYGEN_SKIP_BOOTSTRAP:-}" != "1" ]; then
   php artisan migrate --force
 
   echo "==> Seeding baseline data"
-  php artisan db:seed --force
+  if php artisan citygen:bootstrap-data --force; then
+    echo "Bootstrap data ready"
+  else
+    echo "Bootstrap data failed" >&2
+    exit 1
+  fi
 fi
 
 if [ "${APP_ENV:-local}" = "production" ]; then

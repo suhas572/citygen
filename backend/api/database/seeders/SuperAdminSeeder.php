@@ -2,10 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserStatus;
 use App\Models\User;
 use App\Support\Rbac\AdminRole;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class SuperAdminSeeder extends Seeder
 {
@@ -21,13 +22,15 @@ class SuperAdminSeeder extends Seeder
         $user = User::query()->firstOrCreate(
             ['email' => $email],
             [
+                'uuid' => (string) Str::uuid(),
                 'name' => 'CityGen Super Admin',
-                'password' => Hash::make($password),
+                'password' => $password,
+                'status' => UserStatus::Active,
             ],
         );
 
         if (! $user->hasRole(AdminRole::SUPER_ADMIN, 'admin')) {
-            $user->assignRole(AdminRole::SUPER_ADMIN);
+            $user->assignAdminRole(AdminRole::SUPER_ADMIN);
         }
     }
 }
