@@ -1,5 +1,6 @@
 # Production stack: TLS proxy, API, workers, scheduler, MySQL, Redis, MinIO (S3).
 # Usage: ./infrastructure/scripts/deploy-production.sh
+# Rebuild API only: ./infrastructure/scripts/docker-prod-compose.sh build api && ./infrastructure/scripts/docker-prod-compose.sh up -d api
 
 name: citygen-production
 
