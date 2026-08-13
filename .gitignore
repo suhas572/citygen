@@ -11,9 +11,13 @@
 
 ## Environment & secrets
 .env
+## Environment & secrets
 .env.*
 !.env.example
 !.env.production.example
+
+## Infrastructure backups (local production stack)
+infrastructure/backups/
 credentials.json
 **/google-services.json
 **/GoogleService-Info.plist

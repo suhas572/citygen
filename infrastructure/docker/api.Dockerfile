@@ -3,7 +3,7 @@
 FROM php:8.3-cli
 
 RUN apt-get update && apt-get install -y \
-    git unzip libzip-dev \
+    curl git unzip libzip-dev \
     && docker-php-ext-install pdo_mysql zip \
     && pecl install redis \
     && docker-php-ext-enable redis \
@@ -17,12 +17,12 @@ COPY backend/api/composer.json backend/api/composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts
 
 COPY backend/api/ .
+COPY infrastructure/docker/api-entrypoint.sh /usr/local/bin/citygen-api-entrypoint
 
 RUN composer dump-autoload --optimize \
-    && php artisan config:cache \
-    && php artisan route:cache \
-    && php artisan view:cache
+    && chmod +x /usr/local/bin/citygen-api-entrypoint
 
 EXPOSE 8080
 
+ENTRYPOINT ["citygen-api-entrypoint"]
 CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8080"]

@@ -87,6 +87,9 @@ Greenfield product and technical foundations.
 - [Security Model](security/security-model.md)
 - [Testing Strategy](testing/testing-strategy.md)
 - [Deployment Architecture](deployment/deployment-architecture.md)
+- [Production deploy](deployment/production-deploy.md)
+- [Production checklist](deployment/production-checklist.md)
+- [Staging runbook](deployment/staging-runbook.md)
 
 ### Phase docs
 - [Phase 0 Foundation](phase-0-foundation.md)

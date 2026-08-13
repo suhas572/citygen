@@ -35,6 +35,14 @@ Health: `GET http://localhost:8080/api/v1/health`
 
 See [docs/deployment/production-checklist.md](../docs/deployment/production-checklist.md) and [staging-runbook.md](../docs/deployment/staging-runbook.md).
 
+## Production deploy
+
+```bash
+./infrastructure/scripts/deploy-production.sh
+```
+
+See [docs/deployment/production-deploy.md](../docs/deployment/production-deploy.md).
+
 ## Docker image (API)
 
 ```bash

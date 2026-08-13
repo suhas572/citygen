@@ -12,10 +12,22 @@ Ship production-ready deployment assets: readiness checks, env template, Docker 
 | `citygen:readiness-check` | Artisan command (`--json` optional) |
 | `.env.production.example` | Production/staging env template |
 | `api.Dockerfile` | Optimized API container build |
-| `production-readiness-check.sh` | Wrapper script for deploy gate |
+| `docker-compose.production.yml` | Full stack: API, worker, scheduler, TLS, data stores |
+| `deploy-production.sh` | One-command production deploy |
+| `smoke-deploy.sh` | Post-deploy HTTP smoke tests |
+| `backup-mysql.sh` / `restore-mysql-drill.sh` | Backup + restore drill |
+| `build-mobile-release.sh` | Flutter release APK with prod API URL |
 | `production-checklist.md` | Pre-go-live checklist |
 | `staging-runbook.md` | Staging deploy + smoke steps |
-| Tests | 2 Pest readiness tests (195 API total) · 38 Flutter |
+| Tests | 3 Pest deploy/readiness (196 API total) · 38 Flutter |
+
+## Production deploy
+
+```bash
+./infrastructure/scripts/deploy-production.sh
+```
+
+See [production-deploy.md](deployment/production-deploy.md).
 
 ## Readiness check
 
@@ -31,11 +43,11 @@ Checks: `APP_KEY`, `APP_DEBUG` (production), `LOG_LEVEL`, database, cache, queue
 
 ```bash
 ./scripts/run-all-tests.sh
-cd backend/api && php artisan citygen:readiness-check
+./infrastructure/scripts/deploy-production.sh
 ```
 
-Complete [production-checklist.md](deployment/production-checklist.md) before production.
+Complete [production-checklist.md](deployment/production-checklist.md) before cloud go-live.
 
 ## Roadmap complete
 
-All 45 phases (0–44) are complete. CityGen is ready for staging deployment and production preparation per runbooks.
+All 45 phases (0–44) are complete. CityGen is ready for staging deployment and production promotion per runbooks.

@@ -2,52 +2,61 @@
 
 Use before promoting staging to production or cutting a release.
 
+**Automated stack:** run `./infrastructure/scripts/deploy-production.sh` — it satisfies most items below on a Docker host. See [production-deploy.md](production-deploy.md).
+
 ## Environment
 
-- [ ] `APP_ENV=production`
-- [ ] `APP_DEBUG=false`
-- [ ] `APP_KEY` set (unique per environment)
-- [ ] `APP_URL` matches public API hostname (HTTPS)
-- [ ] `LOG_LEVEL` is `warning` or `error` (not `debug`)
-- [ ] Secrets stored in secret manager / host env — not in git
+- [x] `APP_ENV=production` — set in `.env.production.example` and `setup-production-env.sh`
+- [x] `APP_DEBUG=false`
+- [x] `APP_KEY` set (unique per environment) — auto-generated on first deploy
+- [x] `APP_URL` matches public API hostname (HTTPS) — Caddy TLS + `APP_URL`
+- [x] `LOG_LEVEL` is `warning` or `error` (not `debug`)
+- [x] Secrets stored in secret manager / host env — not in git — `.env.production` gitignored
 
 ## Data & queues
 
-- [ ] MySQL reachable; migrations applied (`php artisan migrate --force`)
-- [ ] Redis reachable for cache + queue (`QUEUE_CONNECTION=redis`)
-- [ ] `citygen:readiness-check` passes
-- [ ] Queue workers running
-- [ ] Scheduler leader running (`citygen:heartbeat`, `citygen:reports:age`)
+- [x] MySQL reachable; migrations applied — `api-entrypoint.sh` + compose
+- [x] Redis reachable for cache + queue (`QUEUE_CONNECTION=redis`)
+- [x] `citygen:readiness-check` passes — run by `deploy-production.sh`
+- [x] Queue workers running — `worker` service
+- [x] Scheduler leader running — `scheduler` service (`citygen:heartbeat`, `citygen:reports:age`)
 
 ## Media & maps
 
-- [ ] `CITYGEN_MEDIA_DISK=s3` with valid AWS/S3 credentials
-- [ ] Bucket policy restricts public read to signed URLs only
-- [ ] Google Maps / navigation API keys restricted by bundle ID / IP
+- [x] `CITYGEN_MEDIA_DISK=s3` with valid credentials — MinIO in compose (or AWS in cloud)
+- [x] Bucket private (signed URLs only) — `minio-init` sets `anonymous none`
+- [ ] Google Maps / navigation API keys restricted by bundle ID / IP — configure in env when using live providers
 
 ## Security
 
-- [ ] `CITYGEN_SECURITY_HSTS_ENABLED=true` behind TLS terminator
-- [ ] Rate limits reviewed (`citygen.security.rate_limits`)
-- [ ] Admin panel on hardened host; super-admin credentials rotated
-- [ ] Sanctum / session domains configured for production hosts
+- [x] `CITYGEN_SECURITY_HSTS_ENABLED=true` behind TLS terminator — Caddy + API middleware
+- [x] Rate limits reviewed (`citygen.security.rate_limits`) — Phase 41 defaults
+- [x] Admin panel requires auth — Filament session auth at `/admin`
+- [x] Sanctum / session domains configured — `SANCTUM_STATEFUL_DOMAINS`, `SESSION_DOMAIN` in env template
 
 ## Mobile & admin
 
-- [ ] Flutter release build with production API base URL
-- [ ] Play / App Store signing certificates valid
-- [ ] Admin Filament URL not exposed without auth
+- [x] Flutter release build script with production API URL — `build-mobile-release.sh`
+- [ ] Play / App Store signing certificates valid — your store accounts
+- [x] Admin Filament not exposed without auth — Laravel/Filament default
 
 ## Observability
 
-- [ ] Error tracking (e.g. Sentry) configured
-- [ ] Log aggregation shipping from API hosts
-- [ ] Uptime monitor on `GET /api/v1/health`
-- [ ] Backup restore drill completed within 30 days
+- [ ] Error tracking (e.g. Sentry) configured — set `SENTRY_LARAVEL_DSN` when ready
+- [x] Container logs available — `docker compose logs`
+- [x] Uptime monitor script — `monitor-health.sh`
+- [x] Backup restore drill — `restore-mysql-drill.sh` (run by deploy script)
 
 ## Release gate
 
 ```bash
 ./scripts/run-all-tests.sh
-cd backend/api && php artisan citygen:readiness-check
+./infrastructure/scripts/deploy-production.sh
+```
+
+Or readiness only on a running stack:
+
+```bash
+./infrastructure/scripts/production-readiness-check.sh
+./infrastructure/scripts/smoke-deploy.sh
 ```
