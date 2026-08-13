@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/design/design.dart';
-import 'package:citygen_mobile/features/map/application/location_controller.dart';
-import 'package:citygen_mobile/features/map/presentation/mock_map_canvas.dart';
+import 'package:citygen_mobile/features/map/presentation/navigation_map_canvas.dart';
 import 'package:citygen_mobile/features/navigation/application/active_navigation_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
@@ -43,7 +42,6 @@ class _ActiveNavigationScreenState
     final navigation = ref.watch(activeNavigationControllerProvider);
     final session = navigation.session;
     final colors = context.cgColors;
-    final mapCenter = ref.watch(locationControllerProvider).position;
 
     if (session == null || navigation.progress == null) {
       return Scaffold(
@@ -56,22 +54,20 @@ class _ActiveNavigationScreenState
       );
     }
 
-    final polyline = session.route.displayPolyline(mapCenter);
     final progress = navigation.progress!;
 
     return Scaffold(
       body: Stack(
         children: [
           Positioned.fill(
-            child: MockMapCanvas(
-              child: CustomPaint(
-                painter: _NavRoutePainter(
-                  polyline: polyline,
-                  color: session.route.isSafer
-                      ? colors.saferRoute
-                      : colors.navigationRoute,
-                ),
-                child: const SizedBox.expand(),
+            child: NavigationMapCanvas(
+              route: session.route,
+              routeColor: session.route.isSafer
+                  ? colors.saferRoute
+                  : colors.navigationRoute,
+              destination: GeoPoint(
+                latitude: session.destination.lat,
+                longitude: session.destination.lng,
               ),
             ),
           ),
@@ -165,40 +161,4 @@ class _ActiveNavigationScreenState
       ),
     );
   }
-}
-
-class _NavRoutePainter extends CustomPainter {
-  _NavRoutePainter({required this.polyline, required this.color});
-
-  final List<OffsetPoint> polyline;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (polyline.length < 2) {
-      return;
-    }
-
-    final path = Path()
-      ..moveTo(polyline.first.x * size.width, polyline.first.y * size.height);
-    for (var index = 1; index < polyline.length; index++) {
-      path.lineTo(
-        polyline[index].x * size.width,
-        polyline[index].y * size.height,
-      );
-    }
-
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = color
-        ..strokeWidth = 7
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _NavRoutePainter oldDelegate) =>
-      oldDelegate.polyline != polyline || oldDelegate.color != color;
 }

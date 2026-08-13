@@ -14,7 +14,13 @@ final class SaferRouteSelector
      *     distance_km: float,
      *     hazard_count: int,
      *     is_safer: bool,
-     *     polyline: list<array{latitude: float, longitude: float}>
+     *     polyline: list<array{latitude: float, longitude: float}>,
+     *     steps?: list<array{
+     *         instruction: string,
+     *         distance_meters: int,
+     *         latitude: float,
+     *         longitude: float
+     *     }>
      * }>  $routes
      * @return array{
      *     routes: Collection<int, array<string, mixed>>,

@@ -13,7 +13,13 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *     distance_km: float,
  *     hazard_count: int,
  *     is_safer: bool,
- *     polyline: list<array{latitude: float, longitude: float}>
+ *     polyline: list<array{latitude: float, longitude: float}>,
+ *     steps?: list<array{
+ *         instruction: string,
+ *         distance_meters: int,
+ *         latitude: float,
+ *         longitude: float
+ *     }>
  * }
  */
 class RouteCandidateResource extends JsonResource
@@ -31,6 +37,7 @@ class RouteCandidateResource extends JsonResource
             'hazard_count' => $this->resource['hazard_count'],
             'is_safer' => $this->resource['is_safer'],
             'polyline' => $this->resource['polyline'],
+            'steps' => $this->resource['steps'] ?? [],
         ];
     }
 }

@@ -69,6 +69,7 @@ return [
 
     'navigation' => [
         'provider' => env('CITYGEN_NAVIGATION_PROVIDER', 'mock'),
+        'mapbox_access_token' => env('MAPBOX_ACCESS_TOKEN'),
         'places_limit' => (int) env('CITYGEN_NAVIGATION_PLACES_LIMIT', 10),
         'corridor_width_meters' => (int) env('CITYGEN_NAVIGATION_CORRIDOR_WIDTH_METERS', 80),
         'max_safer_extra_minutes' => (int) env('CITYGEN_NAVIGATION_MAX_SAFER_EXTRA_MINUTES', 10),

@@ -41,9 +41,12 @@ class NavigationProgressCalculator {
       (remainingMeters / 500).round(),
     );
 
-    final instruction = remainingMeters <= 200
-        ? 'Arriving at ${destination.name}'
-        : 'Continue toward ${destination.name}';
+    final instruction = _instructionFor(
+      route: route,
+      destination: destination,
+      position: position,
+      remainingMeters: remainingMeters.round(),
+    );
 
     return NavigationProgress(
       instruction: instruction,
@@ -51,6 +54,47 @@ class NavigationProgressCalculator {
       etaMinutes: etaMinutes,
       progress: progress,
     );
+  }
+
+  String _instructionFor({
+    required RouteCandidate route,
+    required PlaceSuggestion destination,
+    required UserPosition position,
+    required int remainingMeters,
+  }) {
+    if (remainingMeters <= 200) {
+      return 'Arriving at ${destination.name}';
+    }
+
+    final steps = route.steps;
+    if (steps.isEmpty) {
+      return 'Continue toward ${destination.name}';
+    }
+
+    var closestIndex = 0;
+    var closestDistance = double.infinity;
+
+    for (var index = 0; index < steps.length; index++) {
+      final step = steps[index];
+      final distance = _distanceMeters(
+        position.latitude,
+        position.longitude,
+        step.latitude,
+        step.longitude,
+      );
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    }
+
+    var stepIndex = closestIndex;
+    if (closestDistance < 30 && closestIndex < steps.length - 1) {
+      stepIndex = closestIndex + 1;
+    }
+
+    return steps[stepIndex].instruction;
   }
 
   int _remainingMeters(

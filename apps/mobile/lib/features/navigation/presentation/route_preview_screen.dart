@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:citygen_mobile/core/design/design.dart';
-import 'package:citygen_mobile/features/map/application/location_controller.dart';
-import 'package:citygen_mobile/features/map/presentation/mock_map_canvas.dart';
+import 'package:citygen_mobile/features/map/presentation/navigation_map_canvas.dart';
 import 'package:citygen_mobile/features/navigation/application/route_preview_controller.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 import 'package:citygen_mobile/features/navigation/application/active_navigation_controller.dart';
@@ -26,7 +25,6 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
   Widget build(BuildContext context) {
     final colors = context.cgColors;
     final routesAsync = ref.watch(routePreviewProvider(widget.destination));
-    final center = ref.watch(locationControllerProvider).position;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.destination.name)),
@@ -59,20 +57,18 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
           final meaningfulSafer = safer != null &&
               safer.hazardCount < selected.hazardCount &&
               (safer.durationMinutes - selected.durationMinutes) <= 10;
-          final polyline = selected.displayPolyline(center);
 
           return Stack(
             children: [
               Positioned.fill(
-                child: MockMapCanvas(
-                  child: CustomPaint(
-                    painter: _RoutePainter(
-                      polyline: polyline,
-                      color: selected.isSafer
-                          ? colors.saferRoute
-                          : colors.navigationRoute,
-                    ),
-                    child: const SizedBox.expand(),
+                child: NavigationMapCanvas(
+                  route: selected,
+                  routeColor: selected.isSafer
+                      ? colors.saferRoute
+                      : colors.navigationRoute,
+                  destination: GeoPoint(
+                    latitude: widget.destination.lat,
+                    longitude: widget.destination.lng,
                   ),
                 ),
               ),
@@ -162,31 +158,4 @@ extension<T> on Iterable<T> {
     if (iterator.moveNext()) return iterator.current;
     return null;
   }
-}
-
-class _RoutePainter extends CustomPainter {
-  _RoutePainter({required this.polyline, required this.color});
-
-  final List<OffsetPoint> polyline;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (polyline.length < 2) return;
-    final path = Path()
-      ..moveTo(polyline.first.x * size.width, polyline.first.y * size.height);
-    for (var i = 1; i < polyline.length; i++) {
-      path.lineTo(polyline[i].x * size.width, polyline[i].y * size.height);
-    }
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 6
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _RoutePainter oldDelegate) =>
-      oldDelegate.polyline != polyline || oldDelegate.color != color;
 }

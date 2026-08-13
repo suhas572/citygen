@@ -193,6 +193,29 @@ class PlaceSuggestion {
   };
 }
 
+class NavigationStep {
+  const NavigationStep({
+    required this.instruction,
+    required this.distanceMeters,
+    required this.latitude,
+    required this.longitude,
+  });
+
+  final String instruction;
+  final int distanceMeters;
+  final double latitude;
+  final double longitude;
+
+  factory NavigationStep.fromJson(Map<String, dynamic> json) {
+    return NavigationStep(
+      instruction: json['instruction'] as String,
+      distanceMeters: json['distance_meters'] as int? ?? 0,
+      latitude: (json['latitude'] as num).toDouble(),
+      longitude: (json['longitude'] as num).toDouble(),
+    );
+  }
+}
+
 class RouteCandidate {
   const RouteCandidate({
     required this.id,
@@ -203,6 +226,7 @@ class RouteCandidate {
     required this.isSafer,
     required this.polyline,
     this.geoPolyline = const [],
+    this.steps = const [],
   });
 
   final String id;
@@ -213,9 +237,12 @@ class RouteCandidate {
   final bool isSafer;
   final List<OffsetPoint> polyline;
   final List<GeoPoint> geoPolyline;
+  final List<NavigationStep> steps;
 
   factory RouteCandidate.fromJson(Map<String, dynamic> json) {
     final polyline = (json['polyline'] as List<dynamic>? ?? [])
+        .cast<Map<String, dynamic>>();
+    final steps = (json['steps'] as List<dynamic>? ?? [])
         .cast<Map<String, dynamic>>();
 
     return RouteCandidate(
@@ -233,6 +260,9 @@ class RouteCandidate {
               longitude: (point['longitude'] as num).toDouble(),
             ),
           )
+          .toList(growable: false),
+      steps: steps
+          .map(NavigationStep.fromJson)
           .toList(growable: false),
     );
   }

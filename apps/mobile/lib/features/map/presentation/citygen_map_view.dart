@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
 
 import 'package:citygen_mobile/core/design/design.dart';
 import 'package:citygen_mobile/features/map/application/location_controller.dart';
@@ -8,6 +9,7 @@ import 'package:citygen_mobile/features/map/application/map_config.dart';
 import 'package:citygen_mobile/features/map/domain/civic_report_position.dart';
 import 'package:citygen_mobile/features/map/domain/map_coordinate_mapper.dart';
 import 'package:citygen_mobile/features/map/domain/map_report_cluster.dart';
+import 'package:citygen_mobile/features/map/presentation/mapbox_map_canvas.dart';
 import 'package:citygen_mobile/features/map/presentation/mock_map_canvas.dart';
 import 'package:citygen_mobile/shared/mock/models.dart';
 
@@ -30,6 +32,12 @@ class CityGenMapView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final location = ref.watch(locationControllerProvider);
+
+    if (MapConfig.useMapbox) {
+      return MapboxMapCanvas(center: location.position);
+    }
+
     if (MapConfig.useGoogleMaps) {
       return _GoogleCityGenMapView(
         reports: reports,
@@ -66,7 +74,7 @@ class CityGenMapView extends ConsumerWidget {
                     vertical: CgSpacing.xs,
                   ),
                   child: Text(
-                    'Preview map — pass GOOGLE_MAPS_API_KEY for real street maps.',
+                    'Preview map — pass MAPBOX_ACCESS_TOKEN for real street maps.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
@@ -303,10 +311,27 @@ class _ClusterBadge extends StatelessWidget {
 }
 
 Future<void> recenterMapOnUser(WidgetRef ref) async {
-  final controller = ref.read(mapCameraControllerProvider);
   final location = ref.read(locationControllerProvider);
+  if (!location.hasFix) return;
 
-  if (controller == null || !location.hasFix) return;
+  final mapboxMap = ref.read(mapboxMapControllerProvider);
+  if (mapboxMap != null) {
+    await mapboxMap.setCamera(
+      CameraOptions(
+        center: Point(
+          coordinates: Position(
+            location.position.longitude,
+            location.position.latitude,
+          ),
+        ),
+        zoom: MapConfig.defaultZoom,
+      ),
+    );
+    return;
+  }
+
+  final controller = ref.read(mapCameraControllerProvider);
+  if (controller == null) return;
 
   await controller.animateCamera(
     CameraUpdate.newCameraPosition(

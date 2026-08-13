@@ -25,6 +25,9 @@ use App\Services\Government\TransparencyService;
 use App\Services\Leaderboards\LeaderboardService;
 use App\Services\Media\ReportMediaService;
 use App\Services\Moderation\ModerationService;
+use App\Services\Navigation\Mapbox\MapboxClient;
+use App\Services\Navigation\MapboxPlaceSearchProvider;
+use App\Services\Navigation\MapboxRouteProvider;
 use App\Services\Navigation\MockPlaceSearchProvider;
 use App\Services\Navigation\MockRouteProvider;
 use App\Services\Navigation\NavigationHazardMonitor;
@@ -93,8 +96,25 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(LeaderboardService::class);
         $this->app->singleton(ChallengeService::class);
         $this->app->singleton(CivicCoinService::class);
-        $this->app->singleton(PlaceSearchProvider::class, MockPlaceSearchProvider::class);
-        $this->app->singleton(RouteProvider::class, MockRouteProvider::class);
+        $this->app->singleton(MapboxClient::class, function (): MapboxClient {
+            return new MapboxClient((string) config('citygen.navigation.mapbox_access_token'));
+        });
+
+        $this->app->singleton(PlaceSearchProvider::class, function ($app): PlaceSearchProvider {
+            if ($this->usesMapboxNavigation()) {
+                return $app->make(MapboxPlaceSearchProvider::class);
+            }
+
+            return $app->make(MockPlaceSearchProvider::class);
+        });
+
+        $this->app->singleton(RouteProvider::class, function ($app): RouteProvider {
+            if ($this->usesMapboxNavigation()) {
+                return $app->make(MapboxRouteProvider::class);
+            }
+
+            return $app->make(MockRouteProvider::class);
+        });
         $this->app->singleton(NavigationPlaceService::class);
         $this->app->singleton(NavigationRouteService::class);
         $this->app->singleton(NavigationSessionService::class);
@@ -118,6 +138,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(PollService::class);
         $this->app->singleton(AiAssistService::class);
         $this->app->singleton(TokenRevocationService::class);
+    }
+
+    private function usesMapboxNavigation(): bool
+    {
+        $provider = (string) config('citygen.navigation.provider', 'mock');
+        $token = (string) config('citygen.navigation.mapbox_access_token', '');
+
+        return $provider === 'mapbox' && $token !== '';
     }
 
     public function boot(): void
