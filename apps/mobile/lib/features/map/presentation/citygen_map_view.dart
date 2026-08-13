@@ -39,13 +39,42 @@ class CityGenMapView extends ConsumerWidget {
       );
     }
 
-    return MockMapCanvas(
-      child: _MockMarkerOverlay(
-        reports: reports,
-        selectedReportId: selectedReportId,
-        onReportTap: onReportTap,
-        showMarkers: showMarkers,
-      ),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        MockMapCanvas(
+          child: _MockMarkerOverlay(
+            reports: reports,
+            selectedReportId: selectedReportId,
+            onReportTap: onReportTap,
+            showMarkers: showMarkers,
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(CgSpacing.sm),
+              child: Material(
+                color: context.cgColors.surface.withValues(alpha: 0.92),
+                borderRadius: BorderRadius.circular(CgRadius.md),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: CgSpacing.sm,
+                    vertical: CgSpacing.xs,
+                  ),
+                  child: Text(
+                    'Preview map — pass GOOGLE_MAPS_API_KEY for real street maps.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

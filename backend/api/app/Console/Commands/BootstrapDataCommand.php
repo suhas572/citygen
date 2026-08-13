@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Role;
+use Database\Seeders\DemoReportsSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 
@@ -17,12 +18,16 @@ class BootstrapDataCommand extends Command
         $hasRoles = Role::query()->where('guard_name', 'admin')->exists();
 
         if ($hasRoles && ! $this->option('force')) {
-            $this->info('Baseline data already present — skipping seed.');
-
-            return self::SUCCESS;
+            $this->info('Baseline data already present — skipping full seed.');
+        } else {
+            Artisan::call('db:seed', ['--force' => true]);
+            $this->output->write(Artisan::output());
         }
 
-        Artisan::call('db:seed', ['--force' => true]);
+        Artisan::call('db:seed', [
+            '--class' => DemoReportsSeeder::class,
+            '--force' => true,
+        ]);
         $this->output->write(Artisan::output());
 
         return self::SUCCESS;

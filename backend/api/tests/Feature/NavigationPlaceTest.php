@@ -42,7 +42,21 @@ it('returns suggested places', function () {
     $this->withToken($token)
         ->getJson('/api/v1/navigation/places/suggested')
         ->assertOk()
-        ->assertJsonCount(6, 'data.places');
+        ->assertJsonCount(9, 'data.places');
+});
+
+it('searches kengeri in mock place catalog', function () {
+    $user = User::factory()->create();
+    $token = $user->createToken('test')->plainTextToken;
+
+    $this->withToken($token)
+        ->postJson('/api/v1/navigation/places/search', [
+            'query' => 'kengeri',
+            'latitude' => 12.9716,
+            'longitude' => 77.5946,
+        ])
+        ->assertOk()
+        ->assertJsonFragment(['name' => 'Kengeri']);
 });
 
 it('geocodes an address to a place', function () {

@@ -20,8 +20,8 @@ class NavigationRepository {
         '/navigation/places/search',
         data: {
           'query': query,
-          'latitude?': latitude,
-          'longitude?': longitude,
+          if (latitude != null) 'latitude': latitude,
+          if (longitude != null) 'longitude': longitude,
         },
       );
 

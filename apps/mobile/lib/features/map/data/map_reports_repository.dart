@@ -22,7 +22,7 @@ class MapReportsRepository {
       queryParameters: {
         'latitude': latitude,
         'longitude': longitude,
-        'radius_meters?': radiusMeters,
+        if (radiusMeters != null) 'radius_meters': radiusMeters,
         if (categorySlugs != null && categorySlugs.isNotEmpty)
           'category_slugs': categorySlugs,
         if (severities != null && severities.isNotEmpty)

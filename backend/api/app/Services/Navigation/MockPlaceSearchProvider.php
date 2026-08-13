@@ -60,6 +60,27 @@ final class MockPlaceSearchProvider implements PlaceSearchProvider
             'latitude' => 12.9770,
             'longitude' => 77.5713,
         ],
+        [
+            'id' => 'kengeri',
+            'name' => 'Kengeri',
+            'subtitle' => 'Kengeri, Bengaluru',
+            'latitude' => 12.8996,
+            'longitude' => 77.4820,
+        ],
+        [
+            'id' => 'kengeri-railway-station',
+            'name' => 'Kengeri Railway Station',
+            'subtitle' => 'Kengeri, Bengaluru',
+            'latitude' => 12.9170,
+            'longitude' => 77.4870,
+        ],
+        [
+            'id' => 'kengeri-bus-stand',
+            'name' => 'Kengeri Bus Stand',
+            'subtitle' => 'Mysore Road, Bengaluru',
+            'latitude' => 12.9030,
+            'longitude' => 77.4850,
+        ],
     ];
 
     public function search(
@@ -73,8 +94,11 @@ final class MockPlaceSearchProvider implements PlaceSearchProvider
         $results = collect(self::PLACES)
             ->when($needle !== '', function (Collection $places) use ($needle): Collection {
                 return $places->filter(function (array $place) use ($needle): bool {
+                    $id = Str::replace('-', ' ', Str::lower($place['id']));
+
                     return Str::contains(Str::lower($place['name']), $needle)
-                        || Str::contains(Str::lower($place['subtitle']), $needle);
+                        || Str::contains(Str::lower($place['subtitle']), $needle)
+                        || Str::contains($id, $needle);
                 });
             })
             ->values();
