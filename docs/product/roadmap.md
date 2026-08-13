@@ -53,7 +53,8 @@ At the end: format · static analysis · tests · fix · diff review · docs · 
 | 38 | Adopt-a-Street | **Complete** |
 | 39 | Civic Polls | **Complete** |
 | 40 | AI Enhancements | **Complete** |
-| 41 | Security Hardening | Next |
+| 41 | Security Hardening | **Complete** |
+| 42 | Performance + Scalability | Next |
 | 42 | Performance + Scalability | Pending |
 | 43 | Complete Regression | Pending |
 | 44 | Production Preparation | Pending |

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\EnsureAdminPermission;
+use App\Http\Middleware\SecurityHeaders;
 use App\Support\Api\ApiResponse;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(prepend: [
             AssignRequestId::class,
+            SecurityHeaders::class,
         ]);
         $middleware->alias([
             'admin.permission' => EnsureAdminPermission::class,

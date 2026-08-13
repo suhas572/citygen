@@ -22,6 +22,7 @@ use App\Services\Media\ReportMediaService;
 use App\Services\Government\GovOrganizationService;
 use App\Services\Sos\SosService;
 use App\Services\Adopt\AdoptAreaService;
+use App\Services\Security\TokenRevocationService;
 use App\Services\Ai\AiAssistService;
 use App\Services\Polls\PollService;
 use App\Services\Government\TransparencyService;
@@ -112,6 +113,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(AdoptAreaService::class);
         $this->app->singleton(PollService::class);
         $this->app->singleton(AiAssistService::class);
+        $this->app->singleton(TokenRevocationService::class);
     }
 
     public function boot(): void
@@ -127,6 +129,38 @@ class AppServiceProvider extends ServiceProvider
             $key = $request->ip().'|'.$request->input('email', $request->input('phone', 'guest'));
 
             return Limit::perMinute(10)->by($key);
+        });
+
+        RateLimiter::for('reports', function (Request $request) {
+            $limit = (int) config('citygen.security.rate_limits.reports_per_minute', 20);
+
+            return Limit::perMinute($limit)->by(
+                $request->user()?->id ?: $request->ip(),
+            );
+        });
+
+        RateLimiter::for('verifications', function (Request $request) {
+            $limit = (int) config('citygen.security.rate_limits.verifications_per_minute', 30);
+
+            return Limit::perMinute($limit)->by(
+                $request->user()?->id ?: $request->ip(),
+            );
+        });
+
+        RateLimiter::for('media', function (Request $request) {
+            $limit = (int) config('citygen.security.rate_limits.media_per_minute', 15);
+
+            return Limit::perMinute($limit)->by(
+                $request->user()?->id ?: $request->ip(),
+            );
+        });
+
+        RateLimiter::for('writes', function (Request $request) {
+            $limit = (int) config('citygen.security.rate_limits.writes_per_minute', 60);
+
+            return Limit::perMinute($limit)->by(
+                $request->user()?->id ?: $request->ip(),
+            );
         });
     }
 }

@@ -124,4 +124,15 @@ return [
         ],
     ],
 
+    'security' => [
+        'hsts_enabled' => (bool) env('CITYGEN_SECURITY_HSTS_ENABLED', false),
+        'hsts_max_age' => (int) env('CITYGEN_SECURITY_HSTS_MAX_AGE', 31536000),
+        'rate_limits' => [
+            'reports_per_minute' => (int) env('CITYGEN_RATE_LIMIT_REPORTS', 20),
+            'verifications_per_minute' => (int) env('CITYGEN_RATE_LIMIT_VERIFICATIONS', 30),
+            'media_per_minute' => (int) env('CITYGEN_RATE_LIMIT_MEDIA', 15),
+            'writes_per_minute' => (int) env('CITYGEN_RATE_LIMIT_WRITES', 60),
+        ],
+    ],
+
 ];

@@ -44,7 +44,8 @@ Greenfield product and technical foundations.
 **Phase 38 — Adopt-a-Street:** complete  
 **Phase 39 — Civic Polls:** complete  
 **Phase 40 — AI Enhancements:** complete  
-**Phase 41 — Security Hardening:** in progress
+**Phase 41 — Security Hardening:** complete  
+**Phase 42 — Performance + Scalability:** in progress
 
 ## Index
 
@@ -124,4 +125,5 @@ Greenfield product and technical foundations.
 - [Phase 38 Adopt-a-Street](phase-38-adopt-a-street.md)
 - [Phase 39 Civic Polls](phase-39-civic-polls.md)
 - [Phase 40 AI Enhancements](phase-40-ai-enhancements.md)
+- [Phase 41 Security Hardening](phase-41-security-hardening.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

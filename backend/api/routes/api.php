@@ -71,7 +71,9 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/me/impact', ImpactController::class)->name('api.v1.me.impact');
         Route::get('/badges', [BadgeController::class, 'index'])->name('api.v1.badges.index');
 
-        Route::post('/reports', [ReportController::class, 'store'])->name('api.v1.reports.store');
+        Route::post('/reports', [ReportController::class, 'store'])
+            ->middleware('throttle:reports')
+            ->name('api.v1.reports.store');
         Route::get('/reports/nearby', [ReportController::class, 'nearby'])->name('api.v1.reports.nearby');
         Route::post('/reports/duplicate-check', [ReportController::class, 'checkDuplicates'])
             ->name('api.v1.reports.duplicate-check');
@@ -80,8 +82,10 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/reports/{report}/comments', [ReportCommentController::class, 'index'])
             ->name('api.v1.reports.comments.index');
         Route::post('/reports/{report}/comments', [ReportCommentController::class, 'store'])
+            ->middleware('throttle:writes')
             ->name('api.v1.reports.comments.store');
         Route::post('/reports/{report}/verifications', [ReportVerificationController::class, 'store'])
+            ->middleware('throttle:verifications')
             ->name('api.v1.reports.verifications.store');
         Route::post('/reports/{report}/duplicate-link', [ReportDuplicateController::class, 'store'])
             ->name('api.v1.reports.duplicate-link');
@@ -112,19 +116,26 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.challenges.active');
         Route::get('/coins/balance', [CivicCoinController::class, 'balance'])
             ->name('api.v1.coins.balance');
-        Route::post('/sos', [SosController::class, 'store'])->name('api.v1.sos.store');
+        Route::post('/sos', [SosController::class, 'store'])
+            ->middleware('throttle:writes')
+            ->name('api.v1.sos.store');
         Route::get('/sos/mine', [SosController::class, 'mine'])->name('api.v1.sos.mine');
         Route::get('/adopt-areas', [AdoptAreaController::class, 'index'])->name('api.v1.adopt-areas.index');
         Route::get('/adopt-areas/mine', [AdoptAreaController::class, 'mine'])->name('api.v1.adopt-areas.mine');
         Route::post('/adopt-areas/{adoptArea}/adopt', [AdoptAreaController::class, 'adopt'])
+            ->middleware('throttle:writes')
             ->name('api.v1.adopt-areas.adopt');
         Route::post('/adopt-area-memberships/{adoptAreaMembership}/check-in', [AdoptAreaController::class, 'checkIn'])
+            ->middleware('throttle:writes')
             ->name('api.v1.adopt-area-memberships.check-in');
         Route::post('/adopt-area-memberships/{adoptAreaMembership}/abandon', [AdoptAreaController::class, 'abandon'])
+            ->middleware('throttle:writes')
             ->name('api.v1.adopt-area-memberships.abandon');
         Route::get('/polls/active', [PollController::class, 'active'])->name('api.v1.polls.active');
         Route::get('/polls/{poll}', [PollController::class, 'show'])->name('api.v1.polls.show');
-        Route::post('/polls/{poll}/vote', [PollController::class, 'vote'])->name('api.v1.polls.vote');
+        Route::post('/polls/{poll}/vote', [PollController::class, 'vote'])
+            ->middleware('throttle:writes')
+            ->name('api.v1.polls.vote');
         Route::post('/ai/category-suggestion', [AiController::class, 'suggestCategory'])
             ->name('api.v1.ai.category-suggestion');
         Route::post('/ai/duplicate-analysis', [AiController::class, 'duplicateAnalysis'])
@@ -140,12 +151,14 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/devices/push-tokens', [DevicePushTokenController::class, 'store'])
             ->name('api.v1.devices.push-tokens.store');
         Route::post('/flags', [ContentFlagController::class, 'store'])
+            ->middleware('throttle:writes')
             ->name('api.v1.flags.store');
         Route::patch('/comments/{comment}', [ReportCommentController::class, 'update'])
             ->name('api.v1.comments.update');
         Route::delete('/comments/{comment}', [ReportCommentController::class, 'destroy'])
             ->name('api.v1.comments.destroy');
         Route::post('/reports/{report}/media', [ReportMediaController::class, 'store'])
+            ->middleware('throttle:media')
             ->name('api.v1.reports.media.store');
         Route::get('/reports/{report}/media', [ReportMediaController::class, 'index'])
             ->name('api.v1.reports.media.index');
