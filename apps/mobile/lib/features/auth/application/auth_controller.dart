@@ -174,5 +174,8 @@ final authControllerProvider =
     });
 
 final authBootstrapProvider = FutureProvider<void>((ref) async {
-  await ref.read(authControllerProvider.notifier).bootstrap();
+  // Defer auth state updates until after this provider finishes building.
+  await Future<void>(() async {
+    await ref.read(authControllerProvider.notifier).bootstrap();
+  });
 });
