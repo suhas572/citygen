@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import 'package:citygen_mobile/core/network/api_config.dart';
 import 'package:citygen_mobile/features/auth/domain/auth_user.dart';
 
 class AuthRepository {
@@ -97,6 +98,15 @@ class AuthRepository {
   }
 
   String? parseErrorMessage(DioException error) {
+    if (_isConnectionFailure(error)) {
+      final baseUrl = ApiConfig.baseUrl;
+      if (baseUrl.contains('127.0.0.1') || baseUrl.contains('localhost')) {
+        return 'Cannot reach the API. On a real iPhone use your Mac\'s Wi‑Fi IP '
+            '(not 127.0.0.1), e.g. --dart-define=API_BASE_URL=http://192.168.1.10:8080/api/v1';
+      }
+      return 'Cannot reach the API. Check Wi‑Fi and that the server is running.';
+    }
+
     final data = error.response?.data;
     if (data is Map<String, dynamic>) {
       final message = data['message'];
@@ -116,5 +126,12 @@ class AuthRepository {
     }
 
     return 'Something went wrong. Please try again.';
+  }
+
+  bool _isConnectionFailure(DioException error) {
+    return error.type == DioExceptionType.connectionError ||
+        error.type == DioExceptionType.connectionTimeout ||
+        error.response == null &&
+            error.type == DioExceptionType.unknown;
   }
 }
