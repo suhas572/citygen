@@ -45,7 +45,8 @@ Greenfield product and technical foundations.
 **Phase 39 — Civic Polls:** complete  
 **Phase 40 — AI Enhancements:** complete  
 **Phase 41 — Security Hardening:** complete  
-**Phase 42 — Performance + Scalability:** in progress
+**Phase 42 — Performance + Scalability:** complete  
+**Phase 43 — Complete Regression:** in progress
 
 ## Index
 
@@ -126,4 +127,5 @@ Greenfield product and technical foundations.
 - [Phase 39 Civic Polls](phase-39-civic-polls.md)
 - [Phase 40 AI Enhancements](phase-40-ai-enhancements.md)
 - [Phase 41 Security Hardening](phase-41-security-hardening.md)
+- [Phase 42 Performance + Scalability](phase-42-performance-scalability.md)
 - Visual identity: [../design/visual-identity.md](../design/visual-identity.md)

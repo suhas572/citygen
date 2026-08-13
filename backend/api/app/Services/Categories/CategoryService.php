@@ -6,11 +6,14 @@ use App\Models\ReportCategory;
 use App\Models\User;
 use App\Services\Admin\AuditLogService;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 final class CategoryService
 {
+    private const CACHE_KEY = 'citygen.report_categories.client';
+
     public function __construct(
         private readonly AuditLogService $auditLogs,
     ) {}
@@ -20,7 +23,18 @@ final class CategoryService
      */
     public function listForClient(): Collection
     {
-        return ReportCategory::query()->availableForClient()->get();
+        $minutes = (int) config('citygen.performance.categories_cache_minutes', 5);
+
+        return Cache::remember(
+            self::CACHE_KEY,
+            now()->addMinutes($minutes),
+            fn () => ReportCategory::query()->availableForClient()->get(),
+        );
+    }
+
+    public function forgetCache(): void
+    {
+        Cache::forget(self::CACHE_KEY);
     }
 
     /**
@@ -28,7 +42,7 @@ final class CategoryService
      */
     public function create(User $actor, array $attributes): ReportCategory
     {
-        return DB::transaction(function () use ($actor, $attributes): ReportCategory {
+        $category = DB::transaction(function () use ($actor, $attributes): ReportCategory {
             $category = ReportCategory::query()->create($attributes);
 
             $this->auditLogs->record(
@@ -42,6 +56,10 @@ final class CategoryService
 
             return $category;
         });
+
+        $this->forgetCache();
+
+        return $category;
     }
 
     /**
@@ -49,7 +67,7 @@ final class CategoryService
      */
     public function update(User $actor, ReportCategory $category, array $attributes): ReportCategory
     {
-        return DB::transaction(function () use ($actor, $category, $attributes): ReportCategory {
+        $updated = DB::transaction(function () use ($actor, $category, $attributes): ReportCategory {
             $before = $this->snapshot($category);
             $category->fill($attributes);
             $category->save();
@@ -66,6 +84,10 @@ final class CategoryService
 
             return $category->fresh();
         });
+
+        $this->forgetCache();
+
+        return $updated;
     }
 
     public function archive(User $actor, ReportCategory $category): ReportCategory
@@ -76,7 +98,7 @@ final class CategoryService
             ]);
         }
 
-        return DB::transaction(function () use ($actor, $category): ReportCategory {
+        $archived = DB::transaction(function () use ($actor, $category): ReportCategory {
             $before = $this->snapshot($category);
             $category->update([
                 'archived_at' => now(),
@@ -95,6 +117,10 @@ final class CategoryService
 
             return $category->fresh();
         });
+
+        $this->forgetCache();
+
+        return $archived;
     }
 
     /**

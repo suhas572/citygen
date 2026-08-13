@@ -124,6 +124,12 @@ return [
         ],
     ],
 
+    'performance' => [
+        'categories_cache_minutes' => (int) env('CITYGEN_CATEGORIES_CACHE_MINUTES', 5),
+        'discovery_query_cap_multiplier' => (int) env('CITYGEN_DISCOVERY_QUERY_CAP_MULTIPLIER', 5),
+        'slow_request_ms' => (int) env('CITYGEN_SLOW_REQUEST_MS', 1500),
+    ],
+
     'security' => [
         'hsts_enabled' => (bool) env('CITYGEN_SECURITY_HSTS_ENABLED', false),
         'hsts_max_age' => (int) env('CITYGEN_SECURITY_HSTS_MAX_AGE', 31536000),

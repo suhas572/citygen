@@ -3,18 +3,17 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Services\Platform\PlatformHealthService;
 use App\Support\Api\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
 class HealthController extends Controller
 {
-    public function show(): JsonResponse
+    public function show(PlatformHealthService $health): JsonResponse
     {
-        return ApiResponse::success([
-            'status' => 'ok',
-            'service' => 'citygen-api',
-            'version' => 'v1',
-            'environment' => app()->environment(),
-        ]);
+        $snapshot = $health->snapshot();
+        $status = $snapshot['status'] === 'ok' ? 200 : 503;
+
+        return ApiResponse::success($snapshot, status: $status);
     }
 }

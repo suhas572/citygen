@@ -14,7 +14,9 @@ it('returns versioned api health payload', function () {
         ->assertJsonPath('data.status', 'ok')
         ->assertJsonPath('data.service', 'citygen-api')
         ->assertJsonPath('data.version', 'v1')
-        ->assertHeader('X-Request-Id');
+        ->assertJsonStructure(['data' => ['checks' => ['database', 'cache']]])
+        ->assertHeader('X-Request-Id')
+        ->assertHeader('X-Response-Time-Ms');
 });
 
 it('returns api error envelope for unknown routes', function () {

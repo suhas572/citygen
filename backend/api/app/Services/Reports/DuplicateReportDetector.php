@@ -37,6 +37,9 @@ final class DuplicateReportDetector
         $lookbackHours = (int) config('citygen.duplicates.lookback_hours', 48);
         $since = now()->subHours($lookbackHours);
 
+        $latDelta = $radiusMeters / 111_320;
+        $lngDelta = $radiusMeters / (111_320 * max(cos(deg2rad($latitude)), 0.01));
+
         return Report::query()
             ->with('category')
             ->where('report_category_id', $category->id)
@@ -47,6 +50,8 @@ final class DuplicateReportDetector
                 \App\Enums\ReportStatus::CommunityVerified,
             ])
             ->whereDoesntHave('duplicateOf')
+            ->whereBetween('latitude', [$latitude - $latDelta, $latitude + $latDelta])
+            ->whereBetween('longitude', [$longitude - $lngDelta, $longitude + $lngDelta])
             ->get()
             ->filter(function (Report $report) use ($latitude, $longitude, $radiusMeters): bool {
                 return $this->distanceMeters(

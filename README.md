@@ -53,9 +53,9 @@ This is a **greenfield** rebuild. Legacy CityGen projects, databases, screens, a
 
 Work is incremental. See [docs/product/roadmap.md](docs/product/roadmap.md).
 
-**Current phase:** Phase 41 — Security Hardening (complete).
+**Current phase:** Phase 42 — Performance + Scalability (complete).
 
-**Next:** Phase 42 — Performance + Scalability.
+**Next:** Phase 43 — Complete Regression.
 
 ---
 

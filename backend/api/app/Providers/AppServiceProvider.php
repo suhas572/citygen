@@ -30,6 +30,7 @@ use App\Services\Government\GovernmentStructureService;
 use App\Services\Moderation\ModerationService;
 use App\Services\Platform\AppSettingsService;
 use App\Services\Platform\ConfigDeliveryService;
+use App\Services\Platform\PlatformHealthService;
 use App\Services\Platform\FeatureFlagService;
 use App\Services\Notifications\DevicePushTokenService;
 use App\Services\Notifications\LogPushGateway;
@@ -105,6 +106,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(AppSettingsService::class);
         $this->app->singleton(FeatureFlagService::class);
         $this->app->singleton(ConfigDeliveryService::class);
+        $this->app->singleton(PlatformHealthService::class);
         $this->app->singleton(GovOrganizationService::class);
         $this->app->singleton(GovernmentStructureService::class);
         $this->app->singleton(GovernmentReportWorkflowService::class);

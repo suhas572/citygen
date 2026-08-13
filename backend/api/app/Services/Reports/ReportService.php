@@ -156,7 +156,11 @@ final class ReportService
             $builder->whereIn('severity', $query['severities']);
         }
 
+        $multiplier = (int) config('citygen.performance.discovery_query_cap_multiplier', 5);
+        $queryCap = max($maxResults, $maxResults * $multiplier);
+
         return $builder
+            ->limit($queryCap)
             ->get()
             ->map(function (Report $report) use ($latitude, $longitude): Report {
                 $report->distance_meters = $this->distanceMeters(
